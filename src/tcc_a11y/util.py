@@ -57,7 +57,7 @@ def ler_csv(caminho: Path) -> list[dict[str, str]]:
 def acrescentar_csv(caminho: Path, linha: dict, colunas: list[str]) -> None:
     if set(linha) != set(colunas):
         raise ValueError("As chaves da linha devem corresponder às colunas")
-    novo = not caminho.exists()
+    novo = not caminho.exists() or caminho.stat().st_size == 0
     precisa_quebra = False
     if not novo and caminho.stat().st_size:
         with caminho.open("rb") as arquivo:

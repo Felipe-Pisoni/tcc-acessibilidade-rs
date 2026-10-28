@@ -52,6 +52,13 @@ def test_acrescentar_csv_cabecalho_unico(tmp_path):
     assert caminho.read_text(encoding="utf-8").count("nome") == 1
 
 
+def test_acrescentar_csv_arquivo_vazio(tmp_path):
+    caminho = tmp_path / "dados.csv"
+    caminho.touch()
+    acrescentar_csv(caminho, {"nome": "Ijuí"}, ["nome"])
+    assert ler_csv(caminho) == [{"nome": "Ijuí"}]
+
+
 @pytest.mark.parametrize("linha", [{"outra": "x"}, {"nome": "x", "extra": "y"}])
 def test_acrescentar_csv_chaves_erradas(tmp_path, linha):
     with pytest.raises(ValueError):

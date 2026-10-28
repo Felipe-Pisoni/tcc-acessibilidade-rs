@@ -178,11 +178,14 @@ def apagar_com_retentativas(pasta: Path, tentativas: int = 5, espera_s: float = 
 
 
 def ler_artefatos(pasta_artefatos: Path) -> dict:
-    with (pasta_artefatos / "artifacts.json").open(encoding="utf-8") as arquivo:
-        artifacts = json.load(arquivo)
-    log = pasta_artefatos / "devtoolslog.json"
-    devtoolslog = None
-    if log.is_file():
-        with log.open(encoding="utf-8") as arquivo:
-            devtoolslog = json.load(arquivo)
+    def ler_json(nome: str, tipo: type, padrao):
+        try:
+            with (pasta_artefatos / nome).open(encoding="utf-8") as arquivo:
+                valor = json.load(arquivo)
+            return valor if isinstance(valor, tipo) else padrao
+        except (OSError, ValueError):
+            return padrao
+
+    artifacts = ler_json("artifacts.json", dict, {})
+    devtoolslog = ler_json("devtoolslog.json", list, None)
     return {"artifacts": artifacts, "devtoolslog": devtoolslog}
