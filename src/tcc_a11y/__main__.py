@@ -8,8 +8,11 @@ from pathlib import Path
 from tcc_a11y.ambiente import AmbienteDivergente, caminho_chrome, conferir_versoes
 from tcc_a11y.config import ConfigInvalida, carregar_config
 from tcc_a11y.descoberta import executar
+from tcc_a11y.indicios import gerar_indicios
 from tcc_a11y.municipios import baixar_municipios, linhas_municipios
-from tcc_a11y.util import escrever_csv
+from tcc_a11y.piloto_selecao import candidatos_piloto, validar_piloto
+from tcc_a11y.populacao import carregar_populacao
+from tcc_a11y.util import escrever_csv, ler_csv
 
 
 def main() -> None:
@@ -24,6 +27,9 @@ def main() -> None:
     modos.add_argument("--ressondar", action="store_true", help="Repetir sondagens inconclusivas elegíveis")
     modos.add_argument("--revisadas", action="store_true", help="Sondar URLs indicadas na revisão manual")
     subcomandos.add_parser("portais", help="Regerar portais e a fila de revisão")
+    subcomandos.add_parser("indicios", help="Extrair indícios do HTML e dos pacotes de coleta")
+    subcomandos.add_parser("piloto-candidatos", help="Gerar candidatos elegíveis ao piloto")
+    subcomandos.add_parser("piloto-validar", help="Validar a seleção manual do piloto")
     argumentos = parser.parse_args()
     try:
         if argumentos.subcomando == "municipios":
@@ -44,6 +50,29 @@ def main() -> None:
         if argumentos.subcomando == "portais":
             portais = executar.atualizar_portais(cfg)
             print(f"Portais gravados: {len(portais)}")
+            return
+        if argumentos.subcomando in ("indicios", "piloto-candidatos", "piloto-validar"):
+            raiz = Path("data")
+            portais = ler_csv(raiz / "portais.csv")
+            if argumentos.subcomando in ("indicios", "piloto-candidatos"):
+                indicios = gerar_indicios(cfg, raiz)
+                por_codigo = {portal["codigo_ibge"]: portal for portal in portais}
+                for linha in indicios:
+                    if linha["fonte_html"] == "ausente":
+                        codigo = linha["codigo_ibge"]
+                        print(f"HTML ausente: {codigo} — {por_codigo[codigo]['nome']}")
+                if argumentos.subcomando == "indicios":
+                    print(f"Indícios gravados: {len(indicios)}")
+                    return
+            populacao = carregar_populacao(cfg, raiz / "fontes")
+            if argumentos.subcomando == "piloto-candidatos":
+                candidatos = candidatos_piloto(portais, populacao, indicios, raiz)
+                print(f"Candidatos gravados: {len(candidatos)}")
+                return
+            erros = validar_piloto(ler_csv(raiz / "piloto.csv"), portais, populacao, cfg)
+            if erros:
+                parser.exit(1, "\n".join(erros) + "\n")
+            print("Piloto válido")
             return
         if argumentos.instalar_chrome:
             versao = cfg["lighthouse"]["chrome_versao"]
