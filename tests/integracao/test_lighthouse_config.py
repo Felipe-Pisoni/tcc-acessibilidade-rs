@@ -105,6 +105,20 @@ def test_shadow(executar):
     assert _contagem(lhr)["antes"]["body"] == 8
 
 
+def test_frameset(executar):
+    lhr, _ = executar("frameset")
+    detalhes = _contagem(lhr)
+    antes = detalhes["antes"]
+    assert antes["body"] is None
+    assert antes["texto_inicio"] == ""
+    assert antes["texto_tamanho"] == 0
+    assert detalhes["depois"]["body"] is None
+    assert detalhes["depois"]["texto_tamanho"] == 0
+    assert antes["iframes"] == 2
+    print(f"Área dos frames na viewport: {antes['area_iframes_viewport']}")
+    assert antes["area_iframes_viewport"] >= 0.99
+
+
 def test_iframe_mesma_origem(executar):
     lhr, _ = executar("iframe_mesma_origem")
     assert len(lhr["audits"]["image-alt"]["details"]["items"]) == 3
@@ -316,6 +330,7 @@ def test_comando_e_ambiente(cfg, tmp_path):
     assert pasta_tmp.is_dir()
     assert env["CHROME_PATH"] == str(caminho_chrome(cfg).resolve())
     assert env["TEMP"] == env["TMP"] == str(pasta_tmp)
+    assert env["TCC_PASTA_EXECUCAO"] == str(pasta_tmp)
     assert env["TCC_TEXTO_INICIO_CHARS"] == str(cfg["coleta"]["texto_inicio_chars"])
     assert os.environ == original
 
@@ -401,7 +416,8 @@ def test_rodar_preserva_saida_e_falhas(modo, monkeypatch):
         matar.assert_called_once_with(1234)
 
 
-def test_geometria_e_dom_sem_body():
+@pytest.mark.parametrize("tipo", ["ausente", "frameset"])
+def test_geometria_e_dom_sem_body(tipo):
     env = os.environ.copy()
     env["TCC_TEXTO_INICIO_CHARS"] = "50"
     codigo = """
@@ -433,6 +449,13 @@ def test_geometria_e_dom_sem_body():
           baseURI: location.href,
           querySelectorAll: seletor => seletor === '*' ? [1, 2, 3] : frames,
         };
+        if (process.argv[1] === 'frameset') {
+          document.body = {
+            localName: 'frameset',
+            innerText: 'Texto que não deve ser contado',
+            querySelectorAll: () => frames,
+          };
+        }
         const contexto = {driver: {executionContext: {
           evaluate: (funcao, opcoes) => funcao(...opcoes.args),
         }}};
@@ -448,5 +471,6 @@ def test_geometria_e_dom_sem_body():
         const depois = await new ContagemDom(false).getArtifact(contexto);
         assert.equal('texto_inicio' in depois, false);
     """
-    subprocess.run(["node", "--input-type=module", "-e", codigo], env=env,
-                   capture_output=True, encoding="utf-8", check=True)
+    resultado = subprocess.run(["node", "--input-type=module", "-e", codigo, tipo], env=env,
+                               capture_output=True, encoding="utf-8", check=False)
+    assert resultado.returncode == 0, resultado.stdout + resultado.stderr

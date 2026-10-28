@@ -46,6 +46,7 @@ def ambiente_processo(cfg: dict, pasta_tmp: Path) -> dict[str, str]:
     env = os.environ.copy()
     env["CHROME_PATH"] = str(ambiente.caminho_chrome(cfg).resolve())
     env["TEMP"] = env["TMP"] = str(pasta_tmp.resolve())
+    env["TCC_PASTA_EXECUCAO"] = env["TEMP"]
     env["TCC_TEXTO_INICIO_CHARS"] = str(cfg["coleta"]["texto_inicio_chars"])
     return env
 
@@ -75,7 +76,9 @@ def rodar(comando: list[str], timeout_s: float, env: dict[str, str]) -> Processo
                     if proc.poll() is None:
                         matar_arvore(proc.pid)
                 finally:
-                    _matar_processos_temporarios(env.get("TEMP"))
+                    pasta_execucao = _pasta_execucao_segura(env)
+                    if pasta_execucao:
+                        _matar_processos_temporarios(pasta_execucao)
             except BaseException as erro:
                 if erro_original is None:
                     raise
@@ -116,6 +119,20 @@ def _esperar_processos(processos: list[psutil.Process]) -> None:
     _, vivos = psutil.wait_procs(vivos, timeout=5)
     if vivos:
         raise RuntimeError(f"Processos não encerrados: {[processo.pid for processo in vivos]}")
+
+
+def _pasta_execucao_segura(env: dict[str, str]) -> str | None:
+    marcador = env.get("TCC_PASTA_EXECUCAO")
+    pasta_tmp = env.get("TEMP")
+    if not marcador or not pasta_tmp:
+        return None
+    pasta = os.path.normcase(os.path.abspath(marcador))
+    if pasta != os.path.normcase(os.path.abspath(pasta_tmp)):
+        return None
+    pasta_sistema = os.environ.get("TEMP")
+    if pasta_sistema and pasta == os.path.normcase(os.path.abspath(pasta_sistema)):
+        return None
+    return marcador
 
 
 def _matar_processos_temporarios(pasta_tmp: str | None) -> None:

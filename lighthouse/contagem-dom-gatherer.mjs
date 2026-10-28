@@ -57,10 +57,11 @@ function contarDom(antes, textoInicioChars) {
     }
   }
 
-  const texto = document.body?.innerText ?? '';
+  const body = document.body?.localName === 'body' ? document.body : null;
+  const texto = body?.innerText ?? '';
   const raiz = document.documentElement;
   const resultado = {
-    body: document.body ? descendentes(document.body) : null,
+    body: body ? descendentes(body) : null,
     documento: document.querySelectorAll('*').length,
     iframes: frames.length,
     hosts_iframe: [...hosts].sort(),
