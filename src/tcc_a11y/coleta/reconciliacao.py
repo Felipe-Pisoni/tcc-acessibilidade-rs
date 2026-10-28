@@ -23,8 +23,7 @@ from tcc_a11y.coleta.lighthouse_cli import ProcessoResultado, apagar_com_retenta
 def reparar_manifesto(caminho: Path) -> bool:
     if not caminho.exists() or not caminho.stat().st_size:
         return False
-    with caminho.open(encoding="utf-8", newline="") as arquivo:
-        texto = arquivo.read()
+    texto = caminho.read_bytes().decode("utf-8", errors="surrogateescape")
     memoria = io.StringIO(texto, newline="")
     leitor = csv.reader(memoria, strict=True)
     cabecalho = next(leitor)
@@ -44,6 +43,12 @@ def reparar_manifesto(caminho: Path) -> bool:
             motivo = "Último registro com aspas abertas removido"
             break
         ultimo_inicio, ultimo = inicio, registro
+    if not motivo and ultimo_inicio is not None:
+        try:
+            texto[ultimo_inicio:].encode("utf-8")
+        except UnicodeEncodeError:
+            texto = texto[:ultimo_inicio]
+            motivo = "Último registro com UTF-8 incompleto removido"
     if not motivo and ultimo is not None and len(ultimo) < len(cabecalho):
         texto = texto[:ultimo_inicio]
         motivo = "Último registro com campos ausentes removido"

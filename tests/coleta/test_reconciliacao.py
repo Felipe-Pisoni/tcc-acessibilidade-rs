@@ -1,7 +1,9 @@
 from dataclasses import replace
 import gzip
+import io
 import json
 from pathlib import Path
+from unittest.mock import MagicMock, mock_open
 
 import pytest
 
@@ -241,3 +243,42 @@ def test_manifesto_linha_truncada_reparada(tmp_path, fim):
     assert reparar_manifesto(caminho)
     assert caminho.read_bytes() == dados
     assert not reparar_manifesto(caminho)
+
+
+@pytest.mark.parametrize('fim', [b'3,"Iju\xc3', b'3,Iju\xc3'])
+def test_manifesto_cortado_no_meio_de_caractere(tmp_path, fim):
+    from tcc_a11y.coleta.reconciliacao import reparar_manifesto
+
+    caminho = tmp_path / 'manifest.csv'
+    completos = 'a,b\r\n1,"Ijuí\nregistro completo"\r\n'.encode('utf-8')
+    caminho.write_bytes(completos + fim)
+    assert reparar_manifesto(caminho)
+    assert caminho.read_bytes() == completos
+    assert caminho.read_bytes().decode('utf-8') == completos.decode('utf-8')
+    log = (tmp_path / 'manifest_reparos.log').read_text(encoding='utf-8')
+    assert 'removido' in log and 'Z' in log
+    assert len(log.splitlines()) == 1
+    assert not reparar_manifesto(caminho)
+
+
+@pytest.mark.parametrize('fim', [b'3,"Iju\xc3', b'3,Iju\xc3'])
+def test_manifesto_utf8_cortado_em_memoria(monkeypatch, fim):
+    from tcc_a11y.coleta import reconciliacao as r
+
+    completos = 'a,b\r\n1,"Ijuí\nregistro completo"\r\n'.encode('utf-8')
+    dados = completos + fim
+    caminho = MagicMock(spec=Path)
+    caminho.exists.return_value = True
+    caminho.stat.return_value.st_size = len(dados)
+    caminho.read_bytes.return_value = dados
+    caminho.open.side_effect = lambda **opcoes: io.StringIO(
+        dados.decode(opcoes['encoding'], errors=opcoes.get('errors', 'strict')), newline='')
+    log = mock_open()
+    caminho.parent.__truediv__.return_value.open = log
+    gravados = []
+    monkeypatch.setattr(util, 'gravar_atomico', lambda alvo, conteudo: gravados.append((alvo, conteudo)))
+    monkeypatch.setattr(r.os, 'fsync', lambda *args: None)
+    assert r.reparar_manifesto(caminho)
+    assert gravados == [(caminho, completos)]
+    mensagem = log().write.call_args.args[0]
+    assert 'removido' in mensagem and 'Z' in mensagem

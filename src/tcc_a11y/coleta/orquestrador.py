@@ -37,19 +37,20 @@ def congelar_portais(fase: str, raiz: Path = Path("data")) -> tuple[Path, str]:
 
 
 def itens_base(fase: str, cfg: dict, raiz: Path = Path("data")) -> dict[str, ItemColeta]:
-    caminho, _ = congelar_portais(fase, raiz)
-    portais = util.ler_csv(caminho)
     if fase == "piloto":
         piloto = util.ler_csv(raiz / "piloto.csv")
+        portais_vivos = util.ler_csv(raiz / "portais.csv")
         populacao = carregar_populacao(cfg, raiz / "fontes")
-        erros = validar_piloto(piloto, portais, populacao, cfg)
+        erros = validar_piloto(piloto, portais_vivos, populacao, cfg)
         if erros:
             raise ValueError("\n".join(erros))
         selecionados = {linha["codigo_ibge"] for linha in piloto}
-    elif fase == "censo":
-        selecionados = {p["codigo_ibge"] for p in portais if elegivel_coleta(p)}
-    else:
+    elif fase != "censo":
         raise ValueError(f"Fase desconhecida: {fase}")
+    caminho, _ = congelar_portais(fase, raiz)
+    portais = util.ler_csv(caminho)
+    if fase == "censo":
+        selecionados = {p["codigo_ibge"] for p in portais if elegivel_coleta(p)}
     nomes = frozenset(forma_comparacao(p["nome"]) for p in portais)
     return {
         p["codigo_ibge"]: ItemColeta(
@@ -96,8 +97,8 @@ def coletar(
     with prevenir_suspensao():
         conferir_versoes(cfg)
         validar_cobertura(cfg)
-        _, resumo = congelar_portais(fase, raiz)
         itens = itens_base(fase, cfg, raiz)
+        _, resumo = congelar_portais(fase, raiz)
         reparar_manifesto(caminho_manifesto)
         contexto = {
             "semente_ordem": semente + 1, "sha256_portais": resumo,

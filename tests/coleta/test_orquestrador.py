@@ -227,6 +227,85 @@ def test_piloto_invalido_aborta(tmp_path, cfg, monkeypatch):
         o.itens_base('piloto', cfg, tmp_path)
 
 
+def test_piloto_invalido_nao_congela(tmp_path, cfg, monkeypatch):
+    from tcc_a11y.coleta import orquestrador as o
+
+    codigos = [str(4300000 + i) for i in range(49)] + ['4314902']
+    populacao = {codigo: i * 100 for i, codigo in enumerate(codigos)}
+    portais = [dict(codigo_ibge=codigo, nome=codigo, status_validacao='auto', motivo='',
+                    url_coleta=f'https://{codigo}.rs.gov.br/', host_esperado=f'{codigo}.rs.gov.br',
+                    titulo_descoberta='', n_sondagens='1') for codigo in codigos]
+    piloto = [{'codigo_ibge': codigos[i]} for i in [0, 1, 10, 11, 20, 21, 30, 31, 40, 49]]
+    portais[0].update(status_validacao='manual', motivo='dominio_terceiro')
+    util.escrever_csv(tmp_path / 'portais.csv', portais, list(portais[0]))
+    util.escrever_csv(tmp_path / 'piloto.csv', piloto, ['codigo_ibge'])
+    cfg['piloto']['repeticoes'] = 1
+    cfg['coleta']['rodadas_reposicao_max'] = 0
+    eventos = []
+    monkeypatch.setattr(o, 'conferir_versoes', lambda cfg: eventos.append('versoes'))
+    monkeypatch.setattr(o, 'validar_cobertura', lambda cfg: eventos.append('cobertura'))
+    monkeypatch.setattr(o, 'carregar_populacao', lambda *args: populacao)
+    monkeypatch.setattr(o, 'carregar_esperadas', lambda: {'executadas': []})
+    chamadas = []
+    relogio = Relogio()
+
+    def executar(item, cfg, raw, caminho, contexto):
+        chamadas.append(item)
+        linha = dict.fromkeys(manifesto.COLUNAS_MANIFESTO, '')
+        linha.update(id_execucao=item.id_execucao, fase=item.fase, codigo_ibge=item.codigo_ibge,
+                     rodada=item.rodada, tentativa=item.tentativa, status='sucesso', conta_tentativa=1)
+        manifesto.acrescentar(caminho, linha)
+        return linha
+
+    congelado = tmp_path / 'processed/piloto/portais_congelado.csv'
+    with pytest.raises(ValueError, match='fila de revisão'):
+        o.coletar('piloto', cfg, tmp_path, executar, relogio.dormir, relogio.agora)
+    assert eventos == ['versoes', 'cobertura']
+    assert not congelado.exists()
+    assert chamadas == []
+    assert not (tmp_path / 'manifest.csv').exists()
+
+    portais[0].update(motivo='revisado', url_coleta='https://corrigido.rs.gov.br/',
+                      host_esperado='corrigido.rs.gov.br')
+    util.escrever_csv(tmp_path / 'portais.csv', portais, list(portais[0]))
+    resultado = o.coletar('piloto', cfg, tmp_path, executar, relogio.dormir, relogio.agora)
+    assert resultado['sucesso'] == 10
+    assert congelado.read_bytes() == (tmp_path / 'portais.csv').read_bytes()
+    corrigido, = [item for item in chamadas if item.codigo_ibge == codigos[0]]
+    assert corrigido.url == 'https://corrigido.rs.gov.br/'
+
+
+@pytest.mark.parametrize('entrada', ['coletar', 'itens_base'])
+def test_piloto_valida_fonte_viva_antes_de_congelar(cfg, monkeypatch, entrada):
+    from tcc_a11y.coleta import orquestrador as o
+
+    raiz = Path('.cache/piloto-em-memoria')
+    piloto = [{'codigo_ibge': '4314902'}]
+    portais = [{'codigo_ibge': '4314902', 'status_validacao': 'manual'}]
+    eventos = []
+
+    def ler(caminho):
+        return {raiz / 'piloto.csv': piloto, raiz / 'portais.csv': portais}[caminho]
+
+    def validar(selecao, fontes, populacao, cfg):
+        assert selecao == piloto and fontes == portais
+        eventos.append('piloto')
+        return ['fila de revisão com 1 casos']
+
+    def congelar(*args):
+        pytest.fail('Piloto inválido tentou congelar os portais')
+
+    monkeypatch.setattr(util, 'ler_csv', ler)
+    monkeypatch.setattr(o, 'carregar_populacao', lambda *args: {})
+    monkeypatch.setattr(o, 'validar_piloto', validar)
+    monkeypatch.setattr(o, 'congelar_portais', congelar)
+    monkeypatch.setattr(o, 'conferir_versoes', lambda cfg: eventos.append('versoes'))
+    monkeypatch.setattr(o, 'validar_cobertura', lambda cfg: eventos.append('cobertura'))
+    with pytest.raises(ValueError, match='fila de revisão'):
+        getattr(o, entrada)('piloto', cfg, raiz)
+    assert eventos == (['versoes', 'cobertura', 'piloto'] if entrada == 'coletar' else ['piloto'])
+
+
 def test_excecao_aborta_sessao(cenario, monkeypatch):
     from tcc_a11y.coleta import execucao
 
