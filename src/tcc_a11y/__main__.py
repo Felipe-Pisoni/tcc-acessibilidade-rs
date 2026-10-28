@@ -7,9 +7,11 @@ from pathlib import Path
 
 from tcc_a11y.ambiente import AmbienteDivergente, caminho_chrome, conferir_versoes
 from tcc_a11y.config import ConfigInvalida, carregar_config
+from tcc_a11y.cobertura import CoberturaDivergente, gerar_esperadas, validar_cobertura
 from tcc_a11y.descoberta import executar
 from tcc_a11y.indicios import gerar_indicios
 from tcc_a11y.municipios import baixar_municipios, linhas_municipios
+from tcc_a11y.mapeamento import gerar_mapeamentos
 from tcc_a11y.piloto_selecao import candidatos_piloto, validar_piloto
 from tcc_a11y.populacao import carregar_populacao
 from tcc_a11y.util import escrever_csv, ler_csv
@@ -30,6 +32,11 @@ def main() -> None:
     subcomandos.add_parser("indicios", help="Extrair indícios do HTML e dos pacotes de coleta")
     subcomandos.add_parser("piloto-candidatos", help="Gerar candidatos elegíveis ao piloto")
     subcomandos.add_parser("piloto-validar", help="Validar a seleção manual do piloto")
+    cobertura = subcomandos.add_parser("cobertura", help="Gerar ou validar a cobertura das regras")
+    modos_cobertura = cobertura.add_mutually_exclusive_group(required=True)
+    modos_cobertura.add_argument("--gerar", action="store_true")
+    modos_cobertura.add_argument("--validar", action="store_true")
+    subcomandos.add_parser("mapear", help="Gerar inventário de regras e mapeamento WCAG")
     argumentos = parser.parse_args()
     try:
         if argumentos.subcomando == "municipios":
@@ -42,6 +49,18 @@ def main() -> None:
             print(f"Municípios gravados: {len(linhas)}")
             return
         cfg = carregar_config()
+        if argumentos.subcomando == "cobertura":
+            if argumentos.gerar:
+                esperado = gerar_esperadas(cfg)
+                print(f"Regras esperadas gravadas: {len(esperado['executadas'])}")
+            else:
+                validar_cobertura(cfg)
+                print("Cobertura válida")
+            return
+        if argumentos.subcomando == "mapear":
+            mapeamentos = gerar_mapeamentos(cfg)
+            print(f"Regras mapeadas: {len(mapeamentos['cobertura_regras'])}")
+            return
         if argumentos.subcomando == "descobrir":
             modo = "ressondar" if argumentos.ressondar else "revisadas" if argumentos.revisadas else "inicial"
             totais = executar.descobrir(cfg, modo=modo)
@@ -92,7 +111,7 @@ def main() -> None:
                 print(f"{nome}: {versao}")
         if not argumentos.instalar_chrome and not argumentos.conferir:
             ambiente.print_help()
-    except (ConfigInvalida, AmbienteDivergente, OSError, subprocess.CalledProcessError) as erro:
+    except (ConfigInvalida, AmbienteDivergente, CoberturaDivergente, OSError, subprocess.CalledProcessError) as erro:
         parser.exit(1, f"Erro: {erro}\n")
 
 
