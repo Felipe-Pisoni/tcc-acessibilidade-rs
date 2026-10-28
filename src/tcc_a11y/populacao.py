@@ -26,7 +26,9 @@ def _mapa_populacao(dados: list[dict], cfg: dict) -> dict[str, int]:
     }
 
 
-def baixar_populacao_2022(cfg: dict, fontes_dir: Path) -> dict[str, int]:
+def baixar_populacao_2022(
+    cfg: dict, fontes_dir: Path, *, esperado: int = 497,
+) -> dict[str, int]:
     descoberta = cfg["descoberta"]
     resposta = requests.get(
         url_populacao(cfg),
@@ -36,19 +38,31 @@ def baixar_populacao_2022(cfg: dict, fontes_dir: Path) -> dict[str, int]:
     resposta.raise_for_status()
     fontes_dir.mkdir(parents=True, exist_ok=True)
     data = datetime.now(timezone.utc).strftime("%Y-%m-%d")
-    gravar_atomico(fontes_dir / f"ibge_populacao_2022_{data}.json", resposta.content)
     populacao = _mapa_populacao(json.loads(resposta.content.decode("utf-8")), cfg)
-    if len(populacao) != 497:
-        raise ValueError(f"Quantidade de municípios recebida: {len(populacao)}; esperada: 497")
+    if len(populacao) != esperado:
+        gravar_atomico(fontes_dir / f"ibge_populacao_2022_{data}.invalido.json", resposta.content)
+        raise ValueError(f"Quantidade de municípios recebida: {len(populacao)}; esperada: {esperado}")
+    gravar_atomico(fontes_dir / f"ibge_populacao_2022_{data}.json", resposta.content)
     return populacao
 
 
-def carregar_populacao(cfg: dict, fontes_dir: Path) -> dict[str, int]:
-    retratos = sorted(fontes_dir.glob("ibge_populacao_2022_*.json"))
+def carregar_populacao(
+    cfg: dict, fontes_dir: Path, *, esperado: int = 497,
+) -> dict[str, int]:
+    retratos = sorted(
+        caminho for caminho in fontes_dir.glob("ibge_populacao_2022_*.json")
+        if not caminho.name.endswith(".invalido.json")
+    )
     if not retratos:
-        return baixar_populacao_2022(cfg, fontes_dir)
+        return baixar_populacao_2022(cfg, fontes_dir, esperado=esperado)
     with retratos[0].open(encoding="utf-8") as arquivo:
-        return _mapa_populacao(json.load(arquivo), cfg)
+        populacao = _mapa_populacao(json.load(arquivo), cfg)
+    if len(populacao) != esperado:
+        raise ValueError(
+            f"Retrato {retratos[0]}: quantidade de municípios recebida: "
+            f"{len(populacao)}; esperada: {esperado}"
+        )
+    return populacao
 
 
 def quintis(populacao: dict[str, int]) -> dict[str, int]:

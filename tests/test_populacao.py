@@ -15,7 +15,7 @@ FIXTURE = Path(__file__).parent / "fixtures" / "sidra_4709_amostra.json"
 
 def test_populacao_amostra(cfg, tmp_path):
     (tmp_path / "ibge_populacao_2022_2026-10-28.json").write_bytes(FIXTURE.read_bytes())
-    assert carregar_populacao(cfg, tmp_path) == {
+    assert carregar_populacao(cfg, tmp_path, esperado=3) == {
         "4300034": 4394, "4300059": 4371, "4314902": 1332845,
     }
 
@@ -36,11 +36,11 @@ def test_carregar_populacao_sem_rede(cfg, tmp_path, monkeypatch):
     monkeypatch.setattr(requests, "get", proibido)
     (tmp_path / "ibge_populacao_2022_2026-10-28.json").write_bytes(FIXTURE.read_bytes())
     (tmp_path / "ibge_populacao_2022_2026-10-29.json").write_text("[]", encoding="utf-8")
-    assert carregar_populacao(cfg, tmp_path)["4314902"] == 1332845
+    assert carregar_populacao(cfg, tmp_path, esperado=3)["4314902"] == 1332845
 
 
-@pytest.mark.parametrize("quantidade", [3, 497])
-def test_baixar_populacao_preserva_resposta(cfg, tmp_path, monkeypatch, quantidade):
+@pytest.mark.parametrize("quantidade,esperado", [(3, 497), (497, 497), (3, 3)])
+def test_baixar_populacao_preserva_resposta(cfg, tmp_path, monkeypatch, quantidade, esperado):
     dados = json.loads(FIXTURE.read_text(encoding="utf-8"))
     modelo = dados[0]["resultados"][0]["series"][0]
     dados[0]["resultados"][0]["series"] = [
@@ -57,12 +57,54 @@ def test_baixar_populacao_preserva_resposta(cfg, tmp_path, monkeypatch, quantida
         return resposta
 
     monkeypatch.setattr(requests, "get", obter)
-    if quantidade == 497:
-        assert len(carregar_populacao(cfg, tmp_path)) == 497
+    if quantidade == esperado:
+        assert len(carregar_populacao(cfg, tmp_path, esperado=esperado)) == esperado
     else:
         with pytest.raises(ValueError, match="497"):
             baixar_populacao_2022(cfg, tmp_path)
-    assert next(tmp_path.glob("ibge_populacao_2022_*.json")).read_bytes() == bruto
+    arquivos = list(tmp_path.glob("ibge_populacao_2022_*.json"))
+    assert len(arquivos) == 1
+    assert arquivos[0].read_bytes() == bruto
+    assert arquivos[0].name.endswith(".invalido.json") == (quantidade != esperado)
+
+
+def test_resposta_invalida_vira_evidencia(cfg, tmp_path, monkeypatch):
+    bruto = FIXTURE.read_bytes()
+    resposta = requests.Response()
+    resposta.status_code = 200
+    resposta._content = bruto
+    monkeypatch.setattr(requests, "get", lambda *args, **kwargs: resposta)
+    with pytest.raises(ValueError, match=r"3.*497"):
+        baixar_populacao_2022(cfg, tmp_path)
+    arquivos = list(tmp_path.iterdir())
+    assert len(arquivos) == 1
+    assert arquivos[0].name.endswith(".invalido.json")
+    assert arquivos[0].read_bytes() == bruto
+
+
+def test_carregar_ignora_invalido(cfg, tmp_path, monkeypatch):
+    def proibido(*args, **kwargs):
+        pytest.fail("GET não deveria ocorrer com retrato válido salvo")
+
+    monkeypatch.setattr(requests, "get", proibido)
+    (tmp_path / "ibge_populacao_2022_2026-10-27.invalido.json").write_text("[]", encoding="utf-8")
+    (tmp_path / "ibge_populacao_2022_2026-10-28.json").write_bytes(FIXTURE.read_bytes())
+    assert carregar_populacao(cfg, tmp_path, esperado=3) == {
+        "4300034": 4394, "4300059": 4371, "4314902": 1332845,
+    }
+
+
+def test_carregar_retrato_com_contagem_errada(cfg, tmp_path, monkeypatch):
+    def proibido(*args, **kwargs):
+        pytest.fail("Retrato inválido deve causar erro sem novo download")
+
+    monkeypatch.setattr(requests, "get", proibido)
+    caminho = tmp_path / "ibge_populacao_2022_2026-10-28.json"
+    caminho.write_bytes(FIXTURE.read_bytes())
+    with pytest.raises(ValueError) as erro:
+        carregar_populacao(cfg, tmp_path)
+    assert str(caminho) in str(erro.value)
+    assert "3" in str(erro.value) and "497" in str(erro.value)
 
 
 def test_quintis_10():
