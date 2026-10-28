@@ -5,6 +5,7 @@ import os
 import subprocess
 from pathlib import Path
 
+from tcc_a11y.agregacao import agregar_arquivos
 from tcc_a11y.ambiente import AmbienteDivergente, caminho_chrome, conferir_versoes
 from tcc_a11y.config import ConfigInvalida, carregar_config
 from tcc_a11y.cobertura import CoberturaDivergente, gerar_esperadas, validar_cobertura
@@ -15,6 +16,7 @@ from tcc_a11y.indicios import gerar_indicios
 from tcc_a11y.municipios import baixar_municipios, linhas_municipios
 from tcc_a11y.mapeamento import gerar_mapeamentos
 from tcc_a11y.piloto_selecao import candidatos_piloto, validar_piloto
+from tcc_a11y.piloto_relatorio import gerar_relatorio
 from tcc_a11y.populacao import carregar_populacao
 from tcc_a11y.util import escrever_csv, ler_csv
 
@@ -45,6 +47,9 @@ def main() -> None:
     fases.add_argument("--censo", action="store_true")
     extracao = subcomandos.add_parser("extrair", help="Extrair tabelas dos relatórios brutos")
     extracao.add_argument("--fase", choices=("piloto", "censo"), required=True)
+    agregacao = subcomandos.add_parser("agregar", help="Agregar tabelas de execuções e auditorias")
+    agregacao.add_argument("--fase", choices=("piloto", "censo"), required=True)
+    subcomandos.add_parser("piloto-relatorio", help="Gerar relatório e recomendação do piloto")
     argumentos = parser.parse_args()
     try:
         if argumentos.subcomando == "municipios":
@@ -57,6 +62,14 @@ def main() -> None:
             print(f"Municípios gravados: {len(linhas)}")
             return
         cfg = carregar_config()
+        if argumentos.subcomando == "agregar":
+            totais = agregar_arquivos(argumentos.fase, cfg)
+            print(f"Municípios agregados: {totais['municipios']}; auditorias agregadas: {totais['auditorias']}")
+            print(f"Municípios insuficientes: {', '.join(totais['insuficientes'])}")
+            return
+        if argumentos.subcomando == "piloto-relatorio":
+            print(f"Relatório gravado: {gerar_relatorio(cfg)}")
+            return
         if argumentos.subcomando == "extrair":
             totais = extrair(argumentos.fase, cfg)
             print(f"Execuções gravadas: {totais['execucoes']}; auditorias gravadas: {totais['auditorias']}")
