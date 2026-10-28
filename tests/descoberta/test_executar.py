@@ -54,6 +54,72 @@ def revisar(raiz, decisao="url", url="HTTPS://IJUI.RS.GOV.BR:443"):
     }], COLUNAS_REVISAO)
 
 
+def test_reavaliar_corrige_titulo(cfg, ambiente, capsys, monkeypatch):
+    def sonda(url, cfg):
+        return resposta(url, cfg, corpo=b"<title>Prefeitura de Ijui</title><body>Prefeitura</body>", status=200)
+    rodar(cfg, ambiente, sondar_fn=sonda)
+    executar.atualizar_portais(cfg, ambiente)
+    portais = ler_csv(ambiente / "portais.csv")
+    next(p for p in portais if p["codigo_ibge"] == "4310207")["titulo_descoberta"] = "título corrompido"
+    escrever_csv(ambiente / "portais.csv", portais, COLUNAS_PORTAIS)
+    caminho = arquivo(ambiente, "4310207")
+    linhas = ler_csv(caminho)
+    linhas[0]["titulo"] = "título corrompido"
+    antes = linhas[0].copy()
+    escrever_csv(caminho, linhas, COLUNAS_SONDAGENS)
+    def proibido(*args):
+        pytest.fail("Reavaliação tentou acessar a rede")
+    totais = rodar(cfg, ambiente, modo="reavaliar", sondar_fn=proibido, dns_fn=proibido)
+    depois = ler_csv(caminho)[0]
+    assert totais["linhas"] == 1
+    assert depois["titulo"] == "Prefeitura de Ijui"
+    for chave in ("status_http", "url_final", "tls_status"):
+        assert depois[chave] == antes[chave]
+    mensagem = capsys.readouterr().out
+    assert "Linhas alteradas: 1" in mensagem
+    assert "4310207" in mensagem and "título corrompido" in mensagem and "Prefeitura de Ijui" in mensagem
+    conteudo = caminho.read_bytes()
+    def gravar_se_mudou(destino, linhas, colunas):
+        assert destino != caminho, "Sondagem sem alteração foi regravada"
+        escrever_csv(destino, linhas, colunas)
+    monkeypatch.setattr(executar, "escrever_csv", gravar_se_mudou)
+    rodar(cfg, ambiente, modo="reavaliar", sondar_fn=proibido, dns_fn=proibido)
+    assert caminho.read_bytes() == conteudo
+
+
+def _conferir_revisao(ambiente, codificacao, separador):
+    texto = "\n  \n" + separador.join(COLUNAS_REVISAO) + "\n" + separador.join([
+        " 4310207 ", " aceitar ", "", " Decisão conferida ", "2026-10-28T12:00:00Z"]) + "\n\n"
+    (ambiente / "revisao_manual.csv").write_bytes(texto.encode(codificacao))
+    linha, = executar._revisoes(ambiente)
+    assert linha["codigo_ibge"] == "4310207" and linha["decisao"] == "aceitar"
+    assert linha["observacao"] == "Decisão conferida"
+
+
+def test_revisao_com_bom(ambiente):
+    _conferir_revisao(ambiente, "utf-8-sig", ",")
+
+
+def test_revisao_ponto_e_virgula(ambiente):
+    _conferir_revisao(ambiente, "utf-8", ";")
+
+
+def test_revisao_cp1252(ambiente):
+    _conferir_revisao(ambiente, "cp1252", ",")
+
+
+def test_revisao_invalida_lista_problemas(ambiente):
+    linhas = [dict.fromkeys(COLUNAS_REVISAO, "") for _ in range(3)]
+    linhas[0].update(codigo_ibge="4310207", decisao="desconhecida")
+    linhas[1].update(codigo_ibge="4310207", decisao="url", url="exemplo.com")
+    linhas[2].update(codigo_ibge="9999999", decisao="sem_site")
+    escrever_csv(ambiente / "revisao_manual.csv", linhas, COLUNAS_REVISAO)
+    with pytest.raises(ValueError) as erro:
+        executar._revisoes(ambiente)
+    mensagem = str(erro.value)
+    assert all(trecho in mensagem for trecho in ("decisão", "URL", "inexistente", "repetido"))
+
+
 def test_descobrir_grava_por_municipio_e_consolida(cfg, ambiente):
     resultado = rodar(cfg, ambiente)
     linhas = ler_csv(ambiente / "sondagens.csv")

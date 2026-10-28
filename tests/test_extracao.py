@@ -90,6 +90,16 @@ def test_sucesso_sem_lhr_erro_explicito(cfg, monkeypatch, arquivo_json):
     assert str(raiz / arquivo_json) in str(erro.value)
 
 
+def test_extracao_sha_divergente(cfg, monkeypatch):
+    raiz = Path(__file__).parent / "fixtures/lhr"
+    linha = dict.fromkeys(manifesto.COLUNAS_MANIFESTO, "")
+    linha.update(id_execucao="piloto_4314902_r1_t1", fase="piloto", status="sucesso",
+                 codigo_ibge="4314902", rodada="1", arquivo_json="extracao_basica.json", sha256_json="incorreto")
+    monkeypatch.setattr(manifesto, "ler", lambda caminho: [linha])
+    with pytest.raises(ValueError, match="piloto_4314902_r1_t1"):
+        extracao.extrair("piloto", cfg, raiz)
+
+
 def test_informative(lhr):
     linha = auditoria(lhr, "informacao")
     assert (linha["tipo"], linha["resultado"], linha["n_elementos"]) == ("axe", "informative", "")
@@ -154,7 +164,8 @@ def preparar(raiz, lhr):
     ], 1):
         linha = dict.fromkeys(manifesto.COLUNAS_MANIFESTO, "")
         linha.update(id_execucao=f"execucao_{numero}", codigo_ibge="4314902", rodada="1",
-                     fase=fase, status=status, arquivo_json=arquivo, tls_status="valido", cobertura_ok="1")
+                     fase=fase, status=status, arquivo_json=arquivo, tls_status="valido", cobertura_ok="1",
+                     sha256_json=extracao.util.sha256_arquivo(caminho) if arquivo == "raw/piloto/lhr.json" else "")
         manifesto.acrescentar(raiz / "manifest.csv", linha)
 
 

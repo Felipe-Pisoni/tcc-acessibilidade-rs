@@ -95,6 +95,16 @@ def test_relatorio_secoes(piloto, cfg):
     assert len(ler_csv(pasta / "relatorio_tentativas.csv")) == 102
 
 
+def test_relatorio_titulo_diferente(piloto, cfg):
+    pasta = piloto / "processed/piloto"
+    execucoes = ler_csv(pasta / "execucoes.csv")
+    execucoes[0].update(titulo_mudou="1", titulo_capturado="Prefeitura renovada")
+    escrever_csv(pasta / "execucoes.csv", execucoes, COLUNAS_EXECUCOES)
+    texto = piloto_relatorio.gerar_relatorio(cfg, piloto).read_text(encoding="utf-8")
+    secao = texto.split("## Título diferente da descoberta (1)")[1].split("## ")[0]
+    assert "4300000" in secao and "Prefeitura renovada" in secao
+
+
 def test_cli_piloto_relatorio(piloto, monkeypatch, cfg, capsys):
     monkeypatch.chdir(piloto.parent)
     monkeypatch.setattr("tcc_a11y.__main__.carregar_config", lambda: cfg)

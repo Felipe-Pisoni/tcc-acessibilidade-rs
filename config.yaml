@@ -1,5 +1,6 @@
 contato_user_agent: "felipe.pisoni@sou.unijui.edu.br"
 descoberta:
+  charset_max_substituicoes: 0.01
   intervalo_s: 2
   timeout_conexao_s: 10
   timeout_leitura_s: 20

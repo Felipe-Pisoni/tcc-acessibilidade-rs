@@ -345,19 +345,23 @@ def test_ler_artefatos_sem_log(tmp_path):
 def test_apagar_com_retentativas(tmp_path, monkeypatch):
     chamadas = []
     esperas = []
+    apagar_original = lighthouse_cli.shutil.rmtree
 
     def apagar(pasta):
         chamadas.append(pasta)
         if len(chamadas) < 3:
             raise PermissionError("Pasta ocupada")
+        apagar_original(pasta)
 
     monkeypatch.setattr(lighthouse_cli.shutil, "rmtree", apagar)
     monkeypatch.setattr(lighthouse_cli.time, "sleep", esperas.append)
     assert lighthouse_cli.apagar_com_retentativas(tmp_path, tentativas=3, espera_s=0.2)
-    assert chamadas == [tmp_path] * 3
+    caminho = "\\\\?\\" + str(tmp_path.resolve()) if os.name == "nt" else str(tmp_path)
+    assert chamadas == [caminho] * 3
     assert esperas == [0.2, 0.2]
     chamadas.clear()
     esperas.clear()
+    tmp_path.mkdir()
     assert not lighthouse_cli.apagar_com_retentativas(tmp_path, tentativas=2, espera_s=0.3)
     assert esperas == [0.3]
 

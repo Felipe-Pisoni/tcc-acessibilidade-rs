@@ -95,6 +95,10 @@ def validar_pacote(pacote: dict) -> bool:
     return bool(pacote["Accessibility"].get("version"))
 
 
+def serializar_pacote(pacote: dict) -> bytes:
+    return gzip.compress(json.dumps(pacote, ensure_ascii=True).encode("utf-8"), mtime=0)
+
+
 def avaliar(
     lhr: dict | None, proc: ProcessoResultado, item: ItemColeta, cfg: dict,
     pacote_ok: bool, suspensao_s: float,
@@ -196,7 +200,8 @@ def linha_manifesto(
 
 
 def _gravar_json(caminho: Path, dados: dict) -> None:
-    util.gravar_atomico(caminho, (json.dumps(dados, ensure_ascii=False, indent=2) + "\n").encode("utf-8"))
+    util.gravar_atomico(caminho, util.texto_bem_formado(
+        json.dumps(dados, ensure_ascii=False, indent=2) + "\n").encode("utf-8"))
 
 
 def _apagar(pasta: Path) -> None:
@@ -210,6 +215,7 @@ def executar_item(
     trabalho = pasta_trabalho(raiz_raw, item)
     trabalho.mkdir(parents=True, exist_ok=False)
     temporarios = trabalho / "tmp"
+    confirmado = False
     try:
         inicio_utc = util.agora_utc_iso()
         ts = util.timestamp_arquivo()
@@ -238,16 +244,19 @@ def executar_item(
 
         lhr = None
         if saida.is_file():
-            with saida.open(encoding="utf-8") as arquivo:
-                lhr = json.load(arquivo)
+            try:
+                with saida.open(encoding="utf-8") as arquivo:
+                    lhr = json.load(arquivo)
+            except (ValueError, UnicodeError):
+                quarentena = raiz_raw / "_quarentena" / item.fase / item.codigo_ibge
+                quarentena.mkdir(parents=True, exist_ok=True)
+                os.replace(saida, quarentena / f"{item.id_execucao}_lhr_invalido.json")
         pacote = {}
         arquivos = {}
         if lhr is not None:
             pacote = montar_pacote(lighthouse_cli.ler_artefatos(trabalho / "artefatos"))
             pacote_caminho = trabalho / "pacote_axe.json.gz"
-            util.gravar_atomico(pacote_caminho, gzip.compress(
-                json.dumps(pacote, ensure_ascii=False).encode("utf-8"), mtime=0,
-            ))
+            util.gravar_atomico(pacote_caminho, serializar_pacote(pacote))
             final_json, final_axe = nomes_finais(raiz_raw, item, ts)
             os.replace(saida, final_json)
             os.replace(pacote_caminho, final_axe)
@@ -255,13 +264,20 @@ def executar_item(
         avaliacao = avaliar(lhr, proc, item, cfg, validar_pacote(pacote), suspensao_s)
         linha = linha_manifesto(item, avaliacao, lhr, proc_info, arquivos, contexto, cfg)
         manifesto.acrescentar(caminho_manifesto, linha)
-        _apagar(trabalho)
+        confirmado = True
+        try:
+            _apagar(trabalho)
+        except OSError as erro:
+            print(f"Aviso: {erro}", file=sys.stderr)
         return linha
     finally:
         erro_original = sys.exception()
         try:
             _apagar(temporarios)
         except OSError as erro:
-            if erro_original is None:
+            if confirmado:
+                print(f"Aviso: {erro}", file=sys.stderr)
+            elif erro_original is None:
                 raise
-            erro_original.add_note(str(erro))
+            else:
+                erro_original.add_note(str(erro))

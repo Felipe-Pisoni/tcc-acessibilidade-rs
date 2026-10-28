@@ -223,6 +223,9 @@ def gerar_relatorio(cfg: dict, raiz: Path = Path("data")) -> Path:
         partes.extend([f"## {titulo} ({len(linhas)})", _tabela(linhas, colunas_ocorrencias)])
     partes.extend(["## Erros de auditoria", _tabela(erros_auditorias, COLUNAS_AUDITORIAS),
                    "Os CSVs relatorio_*.csv acompanham as tabelas e preservam o detalhe das execuções e dos pares."])
+    titulos = [linha for linha in execucoes if linha.get("titulo_mudou") == "1"]
+    partes.extend([f"## Título diferente da descoberta ({len(titulos)})",
+                   _tabela(titulos, ["codigo_ibge", "rodada", "titulo_capturado"])])
     caminho = pasta / "relatorio.md"
     util.gravar_atomico(caminho, ("\n\n".join(partes) + "\n").encode("utf-8"))
     return caminho

@@ -10,12 +10,13 @@ import os
 from pathlib import Path
 import re
 import zlib
+import sys
 
 from tcc_a11y import util
 from tcc_a11y.coleta import lighthouse_cli, manifesto
 from tcc_a11y.coleta.execucao import (
     Avaliacao, ItemColeta, avaliar, linha_manifesto, montar_pacote, nomes_finais,
-    validar_pacote,
+    validar_pacote, serializar_pacote,
 )
 from tcc_a11y.coleta.lighthouse_cli import ProcessoResultado, apagar_com_retentativas
 
@@ -52,6 +53,12 @@ def reparar_manifesto(caminho: Path) -> bool:
     if not motivo and ultimo is not None and len(ultimo) < len(cabecalho):
         texto = texto[:ultimo_inicio]
         motivo = "Último registro com campos ausentes removido"
+    if not motivo and ultimo is not None and any(
+        ultimo[cabecalho.index(campo)] not in {"0", "1"}
+        for campo in ("recuperado", "conta_tentativa") if campo in cabecalho
+    ):
+        texto = texto[:ultimo_inicio]
+        motivo = "Último registro com indicador incompleto removido"
     if not motivo and not texto.endswith("\n"):
         texto += "\n"
         motivo = "Quebra de linha final acrescentada"
@@ -78,8 +85,11 @@ def _ler_objeto(caminho: Path) -> dict:
 
 
 def _apagar(trabalho: Path) -> None:
-    if not apagar_com_retentativas(trabalho):
-        raise OSError(f"Não foi possível apagar a pasta da execução: {trabalho}")
+    try:
+        if not apagar_com_retentativas(trabalho):
+            raise OSError(f"Não foi possível apagar a pasta da execução: {trabalho}")
+    except OSError as erro:
+        print(f"Aviso: {erro}", file=sys.stderr)
 
 
 def _quarentena(origem: Path, destino: Path) -> None:
@@ -153,83 +163,103 @@ def reconciliar(
             _apagar(trabalho)
             totais["limpas"] += 1
             continue
-        item = _item_da_pasta(trabalho, fase, itens)
-        inicio = {}
-        info = {}
-        lhr = None
-        pacote = {}
+        item = ItemColeta(fase, trabalho.parent.parent.name, 0, 0, "", "", "", "", frozenset(), frozenset())
         finais = []
-        lhr_caminho = None
-        axe_caminho = None
-        proc = None
-        erro = ""
         try:
-            inicio = _ler_objeto(trabalho / "inicio.json")
-            item = _item_do_inicio(inicio, item)
-            finais = list(nomes_finais(raiz_raw, item, inicio["ts"]))
-            # Verifica ambas as localizações: a queda pode ocorrer entre os dois movimentos.
-            for candidato in (finais[0], trabalho / "lhr.json"):
-                if candidato.exists():
-                    lhr = _ler_objeto(candidato)
-                    if util.normalizar_url(lhr["requestedUrl"]) != util.normalizar_url(inicio["url"]):
-                        raise ValueError("URL solicitada não corresponde ao início")
-                    lhr_caminho = candidato
-            for candidato in (finais[1], trabalho / "pacote_axe.json.gz"):
-                if candidato.exists():
-                    pacote = _ler_objeto(candidato)
-                    axe_caminho = candidato
-            for candidato in (trabalho / "artefatos").glob("*.json"):
-                with candidato.open(encoding="utf-8") as arquivo:
-                    json.load(arquivo)
-            if (trabalho / "processo.json").exists():
-                info = _ler_objeto(trabalho / "processo.json")
-                proc = _processo(info)
-                if info["ts"] != inicio["ts"]:
-                    raise ValueError("Timestamp do processo não corresponde ao início")
-                if proc.returncode == 0 and lhr is None:
-                    raise ValueError("Processo concluído sem relatório")
-        except (ValueError, KeyError, TypeError, OSError, EOFError, zlib.error) as falha:
-            erro = str(falha)
-
-        contexto_item = dict(contexto, semente_ordem=cfg["coleta"]["semente"] + item.rodada)
-        if erro or proc is None:
-            codigo = "CORROMPIDA" if erro else "INTERROMPIDA"
-            avaliacao = Avaliacao("falha", "", codigo, erro, "", False)
-            info_segura = {"inicio_utc": inicio.get("inicio_utc", ""), "fim_utc": util.agora_utc_iso()}
-            # Início inválido não deve impedir o registro da corrupção.
+            base = raiz_raw.resolve() / fase / item.codigo_ibge / "_trabalho"
+            if not trabalho.resolve().is_relative_to(base):
+                raise ValueError(f"Pasta de trabalho fora da raiz da coleta: {trabalho}")
+            lighthouse_cli._matar_processos_temporarios(str(trabalho.resolve()))
+            item = _item_da_pasta(trabalho, fase, itens)
+            inicio = {}
+            info = {}
+            lhr = None
+            pacote = {}
+            finais = []
+            lhr_caminho = None
+            axe_caminho = None
+            proc = None
+            erro = ""
             try:
-                datetime.fromisoformat(info_segura["inicio_utc"])
-            except (ValueError, TypeError):
-                info_segura["inicio_utc"] = ""
-            linha = linha_manifesto(item, avaliacao, None, info_segura, {}, contexto_item, cfg)
-            linha["recuperado"] = 1
+                inicio = _ler_objeto(trabalho / "inicio.json")
+                item = _item_do_inicio(inicio, item)
+                finais = list(nomes_finais(raiz_raw, item, inicio["ts"]))
+                # Verifica ambas as localizações: a queda pode ocorrer entre os dois movimentos.
+                for candidato in (finais[0], trabalho / "lhr.json"):
+                    if candidato.exists():
+                        lhr = _ler_objeto(candidato)
+                        if util.normalizar_url(lhr["requestedUrl"]) != util.normalizar_url(inicio["url"]):
+                            raise ValueError("URL solicitada não corresponde ao início")
+                        lhr_caminho = candidato
+                for candidato in (finais[1], trabalho / "pacote_axe.json.gz"):
+                    if candidato.exists():
+                        pacote = _ler_objeto(candidato)
+                        axe_caminho = candidato
+                for candidato in (trabalho / "artefatos").glob("*.json"):
+                    with candidato.open(encoding="utf-8") as arquivo:
+                        json.load(arquivo)
+                if (trabalho / "processo.json").exists():
+                    info = _ler_objeto(trabalho / "processo.json")
+                    proc = _processo(info)
+                    if info["ts"] != inicio["ts"]:
+                        raise ValueError("Timestamp do processo não corresponde ao início")
+                    if proc.returncode == 0 and lhr is None:
+                        raise ValueError("Processo concluído sem relatório")
+            except (ValueError, KeyError, TypeError, OSError, EOFError, zlib.error) as falha:
+                erro = f"{type(falha).__name__}: {falha}"
+
+            contexto_item = dict(contexto, semente_ordem=cfg["coleta"]["semente"] + item.rodada)
+            if erro or proc is None:
+                codigo = "CORROMPIDA" if erro else "INTERROMPIDA"
+                avaliacao = Avaliacao("falha", "", codigo, erro, "", False)
+                info_segura = {"inicio_utc": inicio.get("inicio_utc", ""), "fim_utc": util.agora_utc_iso()}
+                # Início inválido não deve impedir o registro da corrupção.
+                try:
+                    datetime.fromisoformat(info_segura["inicio_utc"])
+                except (ValueError, TypeError):
+                    info_segura["inicio_utc"] = ""
+                linha = linha_manifesto(item, avaliacao, None, info_segura, {}, contexto_item, cfg)
+                linha["recuperado"] = 1
+                manifesto.acrescentar(caminho_manifesto, linha)
+                destino = raiz_raw / "_quarentena" / fase / item.codigo_ibge
+                for final in finais:
+                    _quarentena(final, destino)
+                _quarentena(trabalho, destino)
+                totais["corrompidas" if erro else "incompletas"] += 1
+            else:
+                if lhr is not None and axe_caminho is None:
+                    pacote = montar_pacote(lighthouse_cli.ler_artefatos(trabalho / "artefatos"))
+                    axe_caminho = trabalho / "pacote_axe.json.gz"
+                    util.gravar_atomico(axe_caminho, serializar_pacote(pacote))
+                arquivos = {"raiz_dados": raiz_raw.parent}
+                for chave, origem, destino in (("json", lhr_caminho, finais[0]), ("axe", axe_caminho, finais[1])):
+                    if origem is not None:
+                        if origem != destino:
+                            os.replace(origem, destino)
+                        arquivos[chave] = destino
+                avaliacao = avaliar(lhr, proc, item, cfg, validar_pacote(pacote), info["suspensao_s"])
+                linha = linha_manifesto(item, avaliacao, lhr, info, arquivos, contexto_item, cfg)
+                linha["recuperado"] = 1
+                manifesto.acrescentar(caminho_manifesto, linha)
+                caminhos_confirmados.update(p.resolve() for k, p in arquivos.items() if k in {"json", "axe"})
+                _apagar(trabalho)
+                totais["recuperadas"] += 1
+            ids.add(item.id_execucao)
+        except KeyboardInterrupt:
+            raise
+        except BaseException as falha:
+            linha = dict.fromkeys(manifesto.COLUNAS_MANIFESTO, "")
+            linha.update(id_execucao=trabalho.name, codigo_ibge=item.codigo_ibge, fase=fase,
+                         rodada=item.rodada, tentativa=item.tentativa, status="falha",
+                         codigo_erro="CORROMPIDA", conta_tentativa=0, recuperado=1,
+                         mensagem_erro=f"{type(falha).__name__}: {falha}")
             manifesto.acrescentar(caminho_manifesto, linha)
             destino = raiz_raw / "_quarentena" / fase / item.codigo_ibge
             for final in finais:
                 _quarentena(final, destino)
             _quarentena(trabalho, destino)
-            totais["corrompidas" if erro else "incompletas"] += 1
-        else:
-            if lhr is not None and axe_caminho is None:
-                pacote = montar_pacote(lighthouse_cli.ler_artefatos(trabalho / "artefatos"))
-                axe_caminho = trabalho / "pacote_axe.json.gz"
-                util.gravar_atomico(axe_caminho, gzip.compress(
-                    json.dumps(pacote, ensure_ascii=False).encode("utf-8"), mtime=0,
-                ))
-            arquivos = {"raiz_dados": raiz_raw.parent}
-            for chave, origem, destino in (("json", lhr_caminho, finais[0]), ("axe", axe_caminho, finais[1])):
-                if origem is not None:
-                    if origem != destino:
-                        os.replace(origem, destino)
-                    arquivos[chave] = destino
-            avaliacao = avaliar(lhr, proc, item, cfg, validar_pacote(pacote), info["suspensao_s"])
-            linha = linha_manifesto(item, avaliacao, lhr, info, arquivos, contexto_item, cfg)
-            linha["recuperado"] = 1
-            manifesto.acrescentar(caminho_manifesto, linha)
-            caminhos_confirmados.update(p.resolve() for k, p in arquivos.items() if k in {"json", "axe"})
-            _apagar(trabalho)
-            totais["recuperadas"] += 1
-        ids.add(item.id_execucao)
+            ids.add(trabalho.name)
+            totais["corrompidas"] += 1
     for final in sorted((raiz_raw / fase).glob("*/*")):
         if final.is_file() and re.fullmatch(r"\d{8}T\d{6}Z_run\d+_t\d+(?:_axe\.json\.gz|\.json)", final.name):
             if final.resolve() not in caminhos_confirmados:

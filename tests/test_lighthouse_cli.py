@@ -1,10 +1,24 @@
 """Proteção da limpeza de processos pela pasta exclusiva da execução."""
 
+import os
 from unittest.mock import MagicMock
 
 import pytest
 
 from tcc_a11y.coleta import lighthouse_cli
+
+
+def test_apaga_caminho_longo(tmp_path):
+    pasta = tmp_path / "trabalho"
+    profunda = pasta
+    while len(str(profunda)) <= 300:
+        profunda /= "subpasta_com_nome_longo"
+    caminho = "\\\\?\\" + str(profunda) if os.name == "nt" else str(profunda)
+    os.makedirs(caminho)
+    with open(os.path.join(caminho, "dados.txt"), "w", encoding="utf-8") as arquivo:
+        arquivo.write("teste")
+    assert lighthouse_cli.apagar_com_retentativas(pasta)
+    assert not pasta.exists()
 
 
 @pytest.fixture

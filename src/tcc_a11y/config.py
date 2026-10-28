@@ -12,6 +12,7 @@ class ConfigInvalida(Exception):
 _CHAVES = {
     "contato_user_agent": None,
     "descoberta": dict.fromkeys((
+        "charset_max_substituicoes",
         "intervalo_s", "timeout_conexao_s", "timeout_leitura_s",
         "max_redirecionamentos", "max_corpo_bytes", "ressondar_min_horas",
         "max_sondagens", "texto_inicio_chars", "texto_curto_max",

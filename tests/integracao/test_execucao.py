@@ -51,6 +51,17 @@ def test_autoassinado_sucesso(coletar, servidor):
     assert (linha["status"], linha["tls_status"]) == ("sucesso", "invalido")
 
 
+def test_emoji_no_corte(coletar, servidor, tmp_path, cfg):
+    cfg["coleta"]["texto_inicio_chars"] = 2000
+    servidor.adicionar("/emoji", corpo=(PAGINAS / "emoji_no_corte.html").read_bytes())
+    linha = coletar(servidor.url_http("/emoji"))
+    assert linha["status"] == "sucesso"
+    with gzip.open(tmp_path / linha["arquivo_axe"], "rt", encoding="utf-8") as arquivo:
+        antes = json.load(arquivo)["ContagemDomAntes"]
+    assert antes["texto_inicio"] == "a" * 1999 + "😀"
+    assert antes["texto_tamanho"] == 1999 + 1 + len("mais texto")
+
+
 def test_redirecionamento_mesmo_host(coletar, servidor):
     servidor.adicionar("/inicio", 301, headers={"Location": "/meio"})
     servidor.adicionar("/meio", 302, headers={"Location": "/portal"})

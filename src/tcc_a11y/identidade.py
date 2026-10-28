@@ -29,7 +29,7 @@ def charset_de_content_type(content_type: str | None) -> str | None:
     return next(grupo for grupo in achado.groups() if grupo is not None).strip().lower()
 
 
-def decodificar_html(html: bytes, charset_http: str | None) -> str:
+def decodificar_html(html: bytes, charset_http: str | None, *, max_substituicoes: float) -> str:
     codificacoes = []
     # Os BOM de quatro bytes precisam preceder os de dois bytes.
     for marca, codificacao in (
@@ -43,22 +43,23 @@ def decodificar_html(html: bytes, charset_http: str | None) -> str:
     if charset_http:
         codificacoes.append(charset_http)
 
-    for codificacao in codificacoes:
-        try:
-            return html.decode(codificacao)
-        except (LookupError, UnicodeError):
-            pass
-
     documento = BeautifulSoup(html.decode("latin-1"), "html.parser")
     for meta in documento.find_all("meta"):
         codificacao = meta.get("charset")
         if not codificacao and str(meta.get("http-equiv", "")).lower() == "content-type":
             codificacao = charset_de_content_type(meta.get("content"))
         if codificacao:
-            try:
-                return html.decode(codificacao)
-            except (LookupError, UnicodeError):
-                pass
+            codificacoes.append(codificacao)
+
+    for codificacao in codificacoes:
+        if codificacao.lower() in {"iso-8859-1", "latin-1", "latin1", "ascii", "us-ascii"}:
+            codificacao = "cp1252"
+        try:
+            texto = html.decode(codificacao, errors="replace")
+        except (LookupError, UnicodeError):
+            continue
+        if texto.count("�") <= max_substituicoes * max(len(texto), 1):
+            return texto
 
     try:
         return html.decode("utf-8")

@@ -2,12 +2,30 @@ import codecs
 
 import pytest
 
+from tcc_a11y.normalizacao import forma_comparacao
+
 from tcc_a11y.descoberta.candidatos import hosts_variantes
 from tcc_a11y.identidade import (
     Identidade, charset_de_content_type, decodificar_html,
     extrair_titulo_e_texto, nomes_maximos, verificar_identidade,
 )
-from tcc_a11y.normalizacao import forma_comparacao
+
+
+def test_charset_declarado_com_bytes_invalidos(cfg):
+    titulo = "Início | Prefeitura de Porto Alegre"
+    html = (f"<title>{titulo}</title><body>" + "a" * 25000).encode("utf-8") + b"\xff" + b"a" * 25000 + b"</body>"
+    texto = decodificar_html(html, "utf-8", max_substituicoes=cfg["descoberta"]["charset_max_substituicoes"])
+    assert extrair_titulo_e_texto(texto, 2000)[0] == titulo
+
+
+def test_charset_acima_do_limite_cai_para_o_proximo(cfg):
+    html = '<meta charset="windows-1252"><title>Início</title><body>áéíóú</body>'.encode("cp1252")
+    texto = decodificar_html(html, "utf-8", max_substituicoes=cfg["descoberta"]["charset_max_substituicoes"])
+    assert "Início" in texto and "áéíóú" in texto
+
+
+def test_iso_8859_1_como_cp1252(cfg):
+    assert decodificar_html(b"\x93", "iso-8859-1", max_substituicoes=cfg["descoberta"]["charset_max_substituicoes"]) == "“"
 
 
 NOMES = frozenset(map(forma_comparacao, (
@@ -31,7 +49,8 @@ def verificar(cfg, **alteracoes):
 
 
 def conferir_titulo(dados, charset=None):
-    texto = decodificar_html(dados, charset)
+    from tcc_a11y.config import carregar_config
+    texto = decodificar_html(dados, charset, max_substituicoes=carregar_config()["descoberta"]["charset_max_substituicoes"])
     assert extrair_titulo_e_texto(texto, 2000)[0] == TITULO
 
 
@@ -79,12 +98,12 @@ def test_charset_cabecalho_precede_meta():
 def test_charset_cabecalho_invalido_tenta_meta(charset):
     conferir_titulo(
         f'<meta http-equiv="Content-Type" content="text/html; charset=windows-1252">'
-        f'<title>{TITULO}</title>'.encode("windows-1252"), charset,
+        f'<title>{TITULO}</title><body>áéíóú</body>'.encode("windows-1252"), charset,
     )
 
 
 def test_charset_meta_invalido_tenta_deteccao():
-    conferir_titulo(f'<meta charset="ascii"><title>{TITULO}</title>'.encode("utf-8"))
+    conferir_titulo(f'<meta charset="charset-inexistente"><title>{TITULO}</title>'.encode("utf-8"))
 
 
 @pytest.mark.parametrize("codificacao", ["utf-16", "utf-32"])

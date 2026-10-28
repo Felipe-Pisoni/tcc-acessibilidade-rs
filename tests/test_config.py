@@ -7,6 +7,7 @@ from tcc_a11y.config import ConfigInvalida, carregar_config
 def test_config_completa_carrega():
     cfg = carregar_config()
     assert cfg["lighthouse"]["chrome_versao"] == "156.0.8078.73"
+    assert cfg["descoberta"]["charset_max_substituicoes"] == 0.01
     assert cfg["contato_user_agent"] == "felipe.pisoni@sou.unijui.edu.br"
 
 

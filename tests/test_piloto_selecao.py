@@ -24,6 +24,18 @@ def test_validar_piloto_ok(cfg, selecao):
     assert validar_piloto(piloto, portais, populacao, cfg) == []
 
 
+def test_validar_inconclusivo_restante(cfg, selecao):
+    portais, populacao, piloto = selecao
+    portais[2]["status_validacao"] = "inconclusivo"
+    assert "1 municípios inconclusivos" in validar_piloto(piloto, portais, populacao, cfg)
+
+
+def test_validar_codigo_repetido(cfg, selecao):
+    portais, populacao, piloto = selecao
+    piloto[1] = piloto[0].copy()
+    assert "códigos repetidos: 4300000" in validar_piloto(piloto, portais, populacao, cfg)
+
+
 def test_validar_piloto_quantidade(cfg, selecao):
     portais, populacao, piloto = selecao
     assert any("10" in erro for erro in validar_piloto(piloto[:-1], portais, populacao, cfg))

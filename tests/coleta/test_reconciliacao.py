@@ -102,6 +102,21 @@ def test_reconcilia_etapa_3_remonta_pacote(estado):
     _registravel(estado, 3)
 
 
+def test_reconcilia_excecao_vira_corrompida(estado, monkeypatch):
+    from tcc_a11y.coleta import reconciliacao
+    criar, reconciliar, trabalho, caminho, raw, _ = estado
+    criar(3)
+    def falhar(*args):
+        raise RuntimeError("erro injetado")
+    monkeypatch.setattr(reconciliacao, "montar_pacote", falhar)
+    assert reconciliar()["corrompidas"] == 1
+    linha, = manifesto.ler(caminho)
+    assert (linha["codigo_erro"], linha["conta_tentativa"], linha["recuperado"]) == ("CORROMPIDA", "0", "1")
+    assert "RuntimeError: erro injetado" in linha["mensagem_erro"]
+    assert not trabalho.exists()
+    assert list((raw / "_quarentena").rglob("inicio.json"))
+
+
 def test_reconcilia_etapa_4_registravel(estado):
     _registravel(estado, 4)
 
@@ -223,6 +238,43 @@ def test_manifesto_sem_terminador_recebe_quebra(tmp_path):
     assert not reparar_manifesto(caminho)
     log = (tmp_path / 'manifest_reparos.log').read_text(encoding='utf-8')
     assert 'Z' in log and len(log.splitlines()) == 1
+
+
+@pytest.mark.parametrize("campo,valor", [("recuperado", ""), ("conta_tentativa", ""), ("recuperado", "2")])
+def test_manifesto_ultimo_campo_vazio(tmp_path, campo, valor):
+    from tcc_a11y.coleta.reconciliacao import reparar_manifesto
+    caminho = tmp_path / "manifest.csv"
+    colunas = ["id_execucao", "recuperado", "conta_tentativa"]
+    completas = dict(id_execucao="primeira", recuperado="0", conta_tentativa="1")
+    incompleta = dict(completas, id_execucao="segunda")
+    incompleta[campo] = valor
+    util.escrever_csv(caminho, [completas, incompleta], colunas)
+    assert reparar_manifesto(caminho)
+    assert util.ler_csv(caminho) == [completas]
+
+
+def test_reconcilia_encerra_processos_antes_de_ler(estado, monkeypatch):
+    from tcc_a11y.coleta import reconciliacao as r
+    criar, reconciliar, trabalho, *_ = estado
+    criar(3)
+    eventos = []
+    ler = r._ler_objeto
+    def ler_depois(caminho):
+        assert eventos == [str(trabalho.resolve())]
+        return ler(caminho)
+    monkeypatch.setattr(lighthouse_cli, "_matar_processos_temporarios", eventos.append)
+    monkeypatch.setattr(r, "_ler_objeto", ler_depois)
+    assert reconciliar()["recuperadas"] == 1
+
+
+def test_reconcilia_limpeza_confirmada_e_aviso(estado, monkeypatch, capsys):
+    from tcc_a11y.coleta import reconciliacao as r
+    criar, reconciliar, _, caminho, *_ = estado
+    criar(6)
+    monkeypatch.setattr(r, "apagar_com_retentativas", lambda *args: False)
+    assert reconciliar()["limpas"] == 1
+    assert len(manifesto.ler(caminho)) == 1
+    assert "Aviso" in capsys.readouterr().err
 
 
 def test_manifesto_mensagem_com_quebra_preservada(tmp_path):

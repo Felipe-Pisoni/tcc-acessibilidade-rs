@@ -16,10 +16,38 @@ from tcc_a11y.coleta.execucao import ItemColeta, executar_item
 from tcc_a11y.coleta.reconciliacao import reconciliar, reparar_manifesto
 from tcc_a11y.cobertura import carregar_esperadas, validar_cobertura
 from tcc_a11y.descoberta.candidatos import hosts_variantes
-from tcc_a11y.descoberta.classificacao import elegivel_coleta
+from tcc_a11y.descoberta.classificacao import elegivel_coleta, fila_revisao
 from tcc_a11y.normalizacao import forma_comparacao, normalizar_texto
 from tcc_a11y.piloto_selecao import validar_piloto
 from tcc_a11y.populacao import carregar_populacao
+
+
+class ColetaEmAndamento(ValueError):
+    """Outra sessão possui a trava exclusiva da coleta."""
+
+
+@contextmanager
+def trava_coleta(raiz: Path):
+    if sys.platform != "win32":
+        yield
+        return
+    import msvcrt
+    raiz.mkdir(parents=True, exist_ok=True)
+    with (raiz / ".coleta.lock").open("a+b") as arquivo:
+        arquivo.seek(0, 2)
+        if arquivo.tell() == 0:
+            arquivo.write(b"0")
+            arquivo.flush()
+        arquivo.seek(0)
+        try:
+            msvcrt.locking(arquivo.fileno(), msvcrt.LK_NBLCK, 1)
+        except OSError as erro:
+            raise ColetaEmAndamento("outra coleta em andamento") from erro
+        try:
+            yield
+        finally:
+            arquivo.seek(0)
+            msvcrt.locking(arquivo.fileno(), msvcrt.LK_UNLCK, 1)
 
 
 def ordem_rodada(codigos: list[str], semente: int, rodada: int) -> list[str]:
@@ -30,7 +58,9 @@ def ordem_rodada(codigos: list[str], semente: int, rodada: int) -> list[str]:
 
 def congelar_portais(fase: str, raiz: Path = Path("data")) -> tuple[Path, str]:
     destino = raiz / "processed" / fase / "portais_congelado.csv"
-    if not destino.exists():
+    caminho_manifesto = raiz / "manifest.csv"
+    iniciou = caminho_manifesto.exists() and any(linha["fase"] == fase for linha in manifesto.ler(caminho_manifesto))
+    if not iniciou:
         destino.parent.mkdir(parents=True, exist_ok=True)
         util.gravar_atomico(destino, (raiz / "portais.csv").read_bytes())
     return destino, util.sha256_arquivo(destino)
@@ -38,7 +68,7 @@ def congelar_portais(fase: str, raiz: Path = Path("data")) -> tuple[Path, str]:
 
 def itens_base(fase: str, cfg: dict, raiz: Path = Path("data")) -> dict[str, ItemColeta]:
     if fase == "piloto":
-        piloto = util.ler_csv(raiz / "piloto.csv")
+        piloto = util.ler_csv_pesquisador(raiz / "piloto.csv", ["codigo_ibge"])
         portais_vivos = util.ler_csv(raiz / "portais.csv")
         populacao = carregar_populacao(cfg, raiz / "fontes")
         erros = validar_piloto(piloto, portais_vivos, populacao, cfg)
@@ -47,6 +77,10 @@ def itens_base(fase: str, cfg: dict, raiz: Path = Path("data")) -> dict[str, Ite
         selecionados = {linha["codigo_ibge"] for linha in piloto}
     elif fase != "censo":
         raise ValueError(f"Fase desconhecida: {fase}")
+    else:
+        portais_vivos = util.ler_csv(raiz / "portais.csv")
+        if fila_revisao(portais_vivos, cfg) or any(p["status_validacao"] == "inconclusivo" for p in portais_vivos):
+            raise ValueError("O censo exige revisão completa: fila de revisão ou municípios inconclusivos")
     caminho, _ = congelar_portais(fase, raiz)
     portais = util.ler_csv(caminho)
     if fase == "censo":
@@ -88,6 +122,11 @@ def coletar(
     fase: str, cfg: dict, raiz: Path = Path("data"), executar=executar_item,
     dormir=time.sleep, agora=None,
 ) -> dict:
+    with trava_coleta(raiz):
+        return _coletar(fase, cfg, raiz, executar, dormir, agora)
+
+
+def _coletar(fase, cfg, raiz, executar, dormir, agora) -> dict:
     agora = agora if agora is not None else time.monotonic
     coleta = cfg["coleta"]
     semente = coleta["semente"]
@@ -150,6 +189,8 @@ def coletar(
                 total, _ = contagem_tentativas(linhas, fase, codigo, rodada)
                 item = replace(itens[codigo], rodada=rodada, tentativa=total + 1)
                 linha = executar(item, cfg, raiz_raw, caminho_manifesto, contexto.copy())
+                print(f"[{fase} rodada {rodada}] {codigo} t{item.tentativa} "
+                      f"{linha['status']} {linha['codigo_erro']} {linha.get('duracao_s', '')}s", flush=True)
                 fim_anterior = agora()
                 linhas.append(linha)
                 erro = linha["codigo_erro"]

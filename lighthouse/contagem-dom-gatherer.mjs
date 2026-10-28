@@ -42,7 +42,7 @@ function contarDom(antes, textoInicioChars) {
     if (src) {
       try {
         const host = new URL(src, document.baseURI).hostname;
-        if (host) hosts.add(host);
+        if (host) hosts.add(host.toWellFormed());
       } catch {
         // Um src inválido não impede a contagem dos demais frames.
       }
@@ -59,6 +59,7 @@ function contarDom(antes, textoInicioChars) {
 
   const body = document.body?.localName === 'body' ? document.body : null;
   const texto = body?.innerText ?? '';
+  const pontos = Array.from(texto);
   const raiz = document.documentElement;
   const resultado = {
     body: body ? descendentes(body) : null,
@@ -67,12 +68,12 @@ function contarDom(antes, textoInicioChars) {
     hosts_iframe: [...hosts].sort(),
     area_iframes_viewport: areaUniao(retangulos, innerWidth, innerHeight),
     area_iframes_documento: areaUniao(retangulos, raiz.scrollWidth, raiz.scrollHeight),
-    titulo: document.title,
-    url: location.href,
+    titulo: document.title.toWellFormed(),
+    url: location.href.toWellFormed(),
     t: Date.now(),
-    texto_tamanho: texto.length,
+    texto_tamanho: pontos.length,
   };
-  if (antes) resultado.texto_inicio = texto.slice(0, textoInicioChars);
+  if (antes) resultado.texto_inicio = pontos.slice(0, textoInicioChars).join('').toWellFormed();
   return resultado;
 }
 

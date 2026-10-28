@@ -44,7 +44,9 @@ def regras_executadas(accessibility: dict) -> set[str]:
 
 
 def rodar_referencia(cfg: dict) -> dict:
-    pasta = Path(tempfile.mkdtemp(prefix="tcc-cobertura-"))
+    raiz_tmp = Path(".cache/cobertura-tmp")
+    raiz_tmp.mkdir(parents=True, exist_ok=True)
+    pasta = Path(tempfile.mkdtemp(prefix="tcc-cobertura-", dir=raiz_tmp))
     try:
         tratador = partial(SimpleHTTPRequestHandler, directory=str(Path("lighthouse/referencia").resolve()))
         with ThreadingHTTPServer(("127.0.0.1", 0), tratador) as servidor:

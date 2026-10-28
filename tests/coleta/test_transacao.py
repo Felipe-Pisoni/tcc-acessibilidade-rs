@@ -62,6 +62,36 @@ def _executar(preparacao):
     return execucao.executar_item(*preparacao[:5])
 
 
+def test_pacote_com_surrogate():
+    pacote = {"texto_inicio": "x\ud83d"}
+    dados = execucao.serializar_pacote(pacote)
+    assert json.loads(gzip.decompress(dados)) == pacote
+    assert dados == execucao.serializar_pacote(pacote)
+
+
+def test_limpeza_falha_depois_do_commit_e_aviso(preparacao, monkeypatch, capsys):
+    monkeypatch.setattr(lighthouse_cli, "apagar_com_retentativas", lambda *args: False)
+    linha = _executar(preparacao)
+    assert linha["status"] == "sucesso"
+    assert manifesto.ler(preparacao[3])[0]["id_execucao"] == linha["id_execucao"]
+    assert "Aviso" in capsys.readouterr().err
+
+
+def test_lhr_truncado_vira_exit(preparacao, monkeypatch):
+    rodar = lighthouse_cli.rodar
+    def truncar(*args):
+        rodar(*args)
+        trabalho = execucao.pasta_trabalho(preparacao[2], preparacao[0])
+        (trabalho / "lhr.json").write_text("{", encoding="utf-8")
+        return ProcessoResultado(1, "", "relatório truncado", False)
+    monkeypatch.setattr(lighthouse_cli, "rodar", truncar)
+    linha = _executar(preparacao)
+    assert linha["codigo_erro"] == "EXIT_1"
+    assert linha["arquivo_json"] == ""
+    arquivo = preparacao[2] / "_quarentena/piloto/4310207/piloto_4310207_r1_t1_lhr_invalido.json"
+    assert arquivo.read_text(encoding="utf-8") == "{"
+
+
 @pytest.mark.parametrize("erro", [KeyboardInterrupt, RuntimeError])
 def test_tmp_apagado_em_excecao(preparacao, monkeypatch, erro):
     def interromper(*args):

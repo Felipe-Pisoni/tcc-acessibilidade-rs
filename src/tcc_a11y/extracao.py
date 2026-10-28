@@ -125,6 +125,8 @@ def extrair(fase: str, cfg: dict, raiz: Path = Path("data")) -> dict:
         caminho = raiz / linha["arquivo_json"]
         if linha["arquivo_json"]:
             try:
+                if linha["status"] == "sucesso" and util.sha256_arquivo(caminho) != linha["sha256_json"]:
+                    raise ValueError(f"Execução {linha['id_execucao']}: SHA-256 do arquivo_json divergente")
                 with caminho.open(encoding="utf-8") as arquivo:
                     lhr = json.load(arquivo)
             except FileNotFoundError:

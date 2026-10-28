@@ -1,8 +1,9 @@
-from contextlib import contextmanager
+from contextlib import contextmanager, nullcontext
 from dataclasses import replace
 import ctypes
 from pathlib import Path
 import random
+import sys
 from types import SimpleNamespace
 
 import pytest
@@ -52,7 +53,7 @@ def cenario(tmp_path, cfg, monkeypatch):
                      fase=item.fase, rodada=item.rodada, tentativa=item.tentativa,
                      status=resultado if resultado in {'sucesso', 'divergente'} else 'falha',
                      codigo_erro='' if resultado in {'sucesso', 'divergente'} else resultado,
-                     conta_tentativa=int(resultado not in {'INTERROMPIDA', 'SUSPENSAO', 'CORROMPIDA'}))
+                     conta_tentativa=int(resultado not in {'INTERROMPIDA', 'SUSPENSAO', 'CORROMPIDA'}), recuperado=0)
         manifesto.acrescentar(caminho, linha)
         return linha
 
@@ -74,6 +75,82 @@ def test_ordem_deterministica():
     assert ordem_rodada(codigos[::-1], 20261028, 1) == esperado
     assert sorted(esperado) == codigos
     assert ordem_rodada(codigos, 20261028, 2) != esperado
+
+
+@pytest.mark.parametrize("status,motivo", [("manual", "dominio_terceiro"), ("inconclusivo", "")])
+def test_censo_exige_revisao_completa(tmp_path, cfg, status, motivo):
+    from tcc_a11y.coleta import orquestrador as o
+    portal = dict(codigo_ibge="4310207", status_validacao=status, motivo=motivo, n_sondagens="1")
+    util.escrever_csv(tmp_path / "portais.csv", [portal], list(portal))
+    with pytest.raises(ValueError):
+        o.itens_base("censo", cfg, tmp_path)
+    assert not (tmp_path / "processed/censo/portais_congelado.csv").exists()
+
+
+@pytest.mark.skipif(sys.platform != "win32", reason="Trava exclusiva do Windows")
+def test_segunda_coleta_aborta(tmp_path):
+    from tcc_a11y.coleta import orquestrador as o
+    import msvcrt
+    with (tmp_path / ".coleta.lock").open("w+b") as arquivo:
+        arquivo.write(b"0")
+        arquivo.flush()
+        arquivo.seek(0)
+        msvcrt.locking(arquivo.fileno(), msvcrt.LK_NBLCK, 1)
+        try:
+            with pytest.raises(o.ColetaEmAndamento, match="outra coleta em andamento"):
+                with o.trava_coleta(tmp_path):
+                    pytest.fail("Segunda coleta adquiriu a trava")
+        finally:
+            arquivo.seek(0)
+            msvcrt.locking(arquivo.fileno(), msvcrt.LK_UNLCK, 1)
+    with o.trava_coleta(tmp_path):
+        pass
+
+
+def test_trava_antes_das_verificacoes(cfg, monkeypatch):
+    from tcc_a11y.coleta import orquestrador as o
+    def ocupada(raiz):
+        raise o.ColetaEmAndamento("outra coleta em andamento")
+    def indevida(*args):
+        pytest.fail("Verificação executada antes da trava")
+    monkeypatch.setattr(o, "trava_coleta", ocupada)
+    monkeypatch.setattr(o, "conferir_versoes", indevida)
+    monkeypatch.setattr(o, "validar_cobertura", indevida)
+    monkeypatch.setattr(o, "reconciliar", indevida)
+    with pytest.raises(o.ColetaEmAndamento):
+        o.coletar("piloto", cfg)
+
+
+def test_progresso_por_execucao(cenario, capsys):
+    def executar(*args):
+        linha = cenario.executar(*args)
+        linha["duracao_s"] = 2.5
+        return linha
+    cenario.o.coletar("censo", cenario.cfg, cenario.raiz, executar,
+                      cenario.relogio.dormir, cenario.relogio.agora)
+    assert "[censo rodada 1] 4310207 t1 sucesso  2.5s" in capsys.readouterr().out
+
+
+def test_recongela_sem_linhas(tmp_path):
+    from tcc_a11y.coleta.orquestrador import congelar_portais
+    vivo = tmp_path / "portais.csv"
+    vivo.write_text("codigo_ibge\n4310207\n", encoding="utf-8")
+    caminho, antes = congelar_portais("piloto", tmp_path)
+    vivo.write_text("codigo_ibge\n4314902\n", encoding="utf-8")
+    assert congelar_portais("piloto", tmp_path)[1] != antes
+    assert caminho.read_bytes() == vivo.read_bytes()
+    linha = dict.fromkeys(manifesto.COLUNAS_MANIFESTO, "")
+    linha.update(fase="censo", id_execucao="censo_4310207_r1_t1")
+    manifesto.acrescentar(tmp_path / "manifest.csv", linha)
+    vivo.write_text("codigo_ibge\n4300001\n", encoding="utf-8")
+    congelar_portais("piloto", tmp_path)
+    assert caminho.read_bytes() == vivo.read_bytes()
+    linha.update(fase="piloto", id_execucao="piloto_4310207_r1_t1")
+    manifesto.acrescentar(tmp_path / "manifest.csv", linha)
+    congelados = caminho.read_bytes()
+    vivo.write_text("codigo_ibge\n4314902\n", encoding="utf-8")
+    congelar_portais("piloto", tmp_path)
+    assert caminho.read_bytes() == congelados
 
 
 def test_sucesso_nao_reexecuta(cenario):
@@ -207,6 +284,9 @@ def test_portais_congelado_ignora_revisao_posterior(tmp_path, cfg):
     util.escrever_csv(tmp_path / 'portais.csv', portais, list(portais[0]))
     caminho, resumo = o.congelar_portais('censo', tmp_path)
     antes = o.itens_base('censo', cfg, tmp_path)
+    linha = dict.fromkeys(manifesto.COLUNAS_MANIFESTO, '')
+    linha.update(fase='censo', id_execucao='censo_4310207_r1_t1')
+    manifesto.acrescentar(tmp_path / 'manifest.csv', linha)
     util.escrever_csv(tmp_path / 'portais.csv', [], list(portais[0]))
     assert o.congelar_portais('censo', tmp_path) == (caminho, resumo)
     assert o.itens_base('censo', cfg, tmp_path) == antes
@@ -253,7 +333,7 @@ def test_piloto_invalido_nao_congela(tmp_path, cfg, monkeypatch):
         chamadas.append(item)
         linha = dict.fromkeys(manifesto.COLUNAS_MANIFESTO, '')
         linha.update(id_execucao=item.id_execucao, fase=item.fase, codigo_ibge=item.codigo_ibge,
-                     rodada=item.rodada, tentativa=item.tentativa, status='sucesso', conta_tentativa=1)
+                     rodada=item.rodada, tentativa=item.tentativa, status='sucesso', conta_tentativa=1, recuperado=0)
         manifesto.acrescentar(caminho, linha)
         return linha
 
@@ -296,6 +376,8 @@ def test_piloto_valida_fonte_viva_antes_de_congelar(cfg, monkeypatch, entrada):
         pytest.fail('Piloto inválido tentou congelar os portais')
 
     monkeypatch.setattr(util, 'ler_csv', ler)
+    monkeypatch.setattr(util, 'ler_csv_pesquisador', lambda caminho, colunas: ler(caminho))
+    monkeypatch.setattr(o, 'trava_coleta', lambda raiz: nullcontext())
     monkeypatch.setattr(o, 'carregar_populacao', lambda *args: {})
     monkeypatch.setattr(o, 'validar_piloto', validar)
     monkeypatch.setattr(o, 'congelar_portais', congelar)
@@ -380,6 +462,7 @@ def test_cli_coletar_exige_fase_sem_rodadas(monkeypatch, opcoes):
 ])
 def test_agendamento_em_memoria(cfg, monkeypatch, roteiro, tempos, pendente):
     from tcc_a11y.coleta import orquestrador as o
+    monkeypatch.setattr(o, 'trava_coleta', lambda raiz: nullcontext())
 
     cfg['coleta'].update(repeticoes_censo=1, rodadas_reposicao_max=0)
     item = ItemColeta('censo', '4310207', 0, 0, 'https://ijui.rs.gov.br/',

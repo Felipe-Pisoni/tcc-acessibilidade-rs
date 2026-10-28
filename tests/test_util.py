@@ -10,6 +10,29 @@ from tcc_a11y.util import (
 )
 
 
+def test_texto_bem_formado():
+    from tcc_a11y.util import texto_bem_formado
+    assert texto_bem_formado("a\ud83d") == "a�"
+    assert texto_bem_formado("a😀") == "a😀"
+    assert texto_bem_formado("\ud83d\ude00") == "😀"
+
+
+def test_csv_saneia_surrogate(tmp_path):
+    caminho = tmp_path / "dados.csv"
+    acrescentar_csv(caminho, {"nome": "x\ud83d"}, ["nome"])
+    assert ler_csv(caminho) == [{"nome": "x�"}]
+    escrever_csv(caminho, [{"nome": "x\ud83d"}], ["nome"])
+    assert ler_csv(caminho) == [{"nome": "x�"}]
+
+
+def test_csv_pesquisador_coluna_ausente(tmp_path):
+    from tcc_a11y.util import ler_csv_pesquisador
+    caminho = tmp_path / "dados.csv"
+    caminho.write_text("nome\nIjuí\n", encoding="utf-8")
+    with pytest.raises(ValueError, match="codigo_ibge"):
+        ler_csv_pesquisador(caminho, ["codigo_ibge"])
+
+
 def test_timestamp_formato():
     assert re.fullmatch(r"\d{8}T\d{6}Z", timestamp_arquivo())
     dt = datetime(2026, 10, 28, 11, 3, 12, tzinfo=timezone(timedelta(hours=-3)))

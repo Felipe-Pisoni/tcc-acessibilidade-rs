@@ -165,16 +165,17 @@ def _matar_processos_temporarios(pasta_tmp: str | None) -> None:
 
 
 def apagar_com_retentativas(pasta: Path, tentativas: int = 5, espera_s: float = 2) -> bool:
+    caminho = "\\\\?\\" + str(pasta.resolve()) if os.name == "nt" else str(pasta)
     for tentativa in range(tentativas):
         try:
-            shutil.rmtree(pasta)
-            return True
+            shutil.rmtree(caminho)
+            break
         except FileNotFoundError:
-            return True
+            break
         except OSError:
             if tentativa + 1 < tentativas:
                 time.sleep(espera_s)
-    return False
+    return not pasta.exists()
 
 
 def ler_artefatos(pasta_artefatos: Path) -> dict:

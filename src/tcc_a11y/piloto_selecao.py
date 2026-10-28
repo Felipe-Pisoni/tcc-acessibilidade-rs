@@ -46,6 +46,12 @@ def validar_piloto(
     piloto: list[dict], portais: list[dict], populacao: dict[str, int], cfg: dict,
 ) -> list[str]:
     erros = []
+    inconclusivos = sum(p["status_validacao"] == "inconclusivo" for p in portais)
+    if inconclusivos:
+        erros.append(f"{inconclusivos} municípios inconclusivos")
+    repetidos = sorted(c for c, n in Counter(l["codigo_ibge"] for l in piloto).items() if n > 1)
+    if repetidos:
+        erros.append("códigos repetidos: " + ", ".join(repetidos))
     fila = fila_revisao(portais, cfg)
     if fila:
         erros.append(f"fila de revisão com {len(fila)} casos")

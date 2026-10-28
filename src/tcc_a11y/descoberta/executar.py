@@ -18,7 +18,7 @@ from tcc_a11y.identidade import (
 )
 from tcc_a11y.normalizacao import forma_comparacao
 from tcc_a11y.util import (
-    agora_utc_iso, escrever_csv, gravar_atomico, ler_csv, normalizar_url, sha256_bytes,
+    agora_utc_iso, escrever_csv, gravar_atomico, ler_csv, ler_csv_pesquisador, normalizar_url, sha256_bytes,
 )
 
 
@@ -38,7 +38,32 @@ def _ler_sondagens(arquivos: list[Path]) -> list[dict]:
 
 def _revisoes(raiz: Path) -> list[dict]:
     caminho = raiz / "revisao_manual.csv"
-    return ler_csv(caminho) if caminho.exists() else []
+    if not caminho.exists():
+        return []
+    linhas = ler_csv_pesquisador(caminho, ["codigo_ibge", "decisao", "url"])
+    conhecidos = {m["codigo_ibge"] for m in ler_csv(raiz / "municipios.csv")}
+    vistos = set()
+    problemas = []
+    for numero, linha in enumerate(linhas, 2):
+        codigo = linha["codigo_ibge"]
+        if linha["decisao"] not in {"aceitar", "url", "sem_site"}:
+            problemas.append(f"linha {numero}: decisão desconhecida: {linha['decisao']!r}")
+        if linha["decisao"] == "url":
+            try:
+                url = urlsplit(linha["url"])
+                valida = url.scheme.lower() in {"http", "https"} and bool(url.hostname)
+            except ValueError:
+                valida = False
+            if not valida:
+                problemas.append(f"linha {numero}: URL inválida: {linha['url']!r}; exige http/https e host")
+        if codigo not in conhecidos:
+            problemas.append(f"linha {numero}: código inexistente: {codigo}")
+        if codigo in vistos:
+            problemas.append(f"linha {numero}: código repetido: {codigo}")
+        vistos.add(codigo)
+    if problemas:
+        raise ValueError("revisao_manual.csv:\n" + "\n".join(problemas))
+    return linhas
 
 
 def consolidar_sondagens(raiz: Path = Path("data")) -> list[dict]:
@@ -48,9 +73,11 @@ def consolidar_sondagens(raiz: Path = Path("data")) -> list[dict]:
     return linhas
 
 
-def atualizar_portais(cfg: dict, raiz: Path = Path("data")) -> list[dict]:
+def atualizar_portais(cfg: dict, raiz: Path = Path("data"), *, sem_rede: bool = False) -> list[dict]:
     sondagens = consolidar_sondagens(raiz)
     municipios = ler_csv(raiz / "municipios.csv")
+    if sem_rede and not list((raiz / "fontes").glob("wikidata_p856_*.csv")):
+        raise FileNotFoundError("Retrato local do Wikidata ausente para reavaliação sem rede")
     _, wikidata = retrato_wikidata(cfg, raiz / "fontes")
     portais = gerar_portais(municipios, sondagens, _revisoes(raiz), wikidata, cfg)
     escrever_csv(raiz / "portais.csv", portais, COLUNAS_PORTAIS)
@@ -74,7 +101,8 @@ def _preencher_resultado(
     if resultado.status_http != 200 or resultado.html is None:
         return
     html = resultado.html
-    texto = decodificar_html(html, charset_de_content_type(resultado.content_type))
+    texto = decodificar_html(html, charset_de_content_type(resultado.content_type),
+                             max_substituicoes=cfg["descoberta"]["charset_max_substituicoes"])
     titulo, texto_inicio, tamanho = extrair_titulo_e_texto(
         texto, cfg["descoberta"]["texto_inicio_chars"],
     )
@@ -94,14 +122,58 @@ def _preencher_resultado(
     )
 
 
+def _reavaliar(cfg: dict, raiz: Path, municipios: list[dict], nomes_forma: frozenset[str]) -> dict:
+    anteriores = {p["codigo_ibge"]: p for p in ler_csv(raiz / "portais.csv")} if (raiz / "portais.csv").exists() else {}
+    por_codigo = {m["codigo_ibge"]: m for m in municipios}
+    alteradas = 0
+    municipios_alterados = set()
+    for caminho in sorted(_arquivos_sondagens(raiz)):
+        linhas = ler_csv(caminho)
+        mudou = False
+        for linha in linhas:
+            if not linha["arquivo_html"]:
+                continue
+            with gzip.open(raiz / linha["arquivo_html"], "rb") as arquivo:
+                texto = decodificar_html(arquivo.read(), charset_de_content_type(linha["content_type"]),
+                                         max_substituicoes=cfg["descoberta"]["charset_max_substituicoes"])
+            titulo, inicio, tamanho = extrair_titulo_e_texto(texto, cfg["descoberta"]["texto_inicio_chars"])
+            nome = por_codigo[linha["codigo_ibge"]]["nome_normalizado"]
+            identidade = verificar_identidade(
+                "descoberta", titulo=titulo, texto=inicio, texto_tamanho=tamanho,
+                host_final=linha["host_final"], nome_normalizado=nome,
+                hosts_variantes=hosts_variantes(nome), nomes_forma=nomes_forma, cfg=cfg,
+            )
+            valores = dict(titulo=titulo, identidade_ok="1" if identidade.ok else "0", motivo=identidade.motivo)
+            if any(linha[chave] != valor for chave, valor in valores.items()):
+                linha.update(valores)
+                mudou = True
+                alteradas += 1
+                municipios_alterados.add(linha["codigo_ibge"])
+        if mudou:
+            escrever_csv(caminho, linhas, COLUNAS_SONDAGENS)
+    consolidar_sondagens(raiz)
+    portais = atualizar_portais(cfg, raiz, sem_rede=True)
+    print(f"Linhas alteradas: {alteradas}")
+    for portal in portais:
+        antes = anteriores.get(portal["codigo_ibge"], {})
+        campos = ("status_validacao", "url_coleta", "titulo_descoberta")
+        diferencas = [f"{chave}: {antes.get(chave, '')!r} → {portal[chave]!r}"
+                      for chave in campos if antes.get(chave, "") != portal[chave]]
+        if diferencas:
+            print(f"{portal['codigo_ibge']} {portal['nome']}: " + "; ".join(diferencas))
+    return {"municipios": len(municipios_alterados), "linhas": alteradas}
+
+
 def descobrir(
     cfg: dict, modo: str = "inicial", agora: datetime | None = None,
     sondar_fn=sondar, dns_fn=resolver_dns, dormir=time.sleep, raiz: Path = Path("data"),
 ) -> dict:
-    if modo not in ("inicial", "ressondar", "revisadas"):
+    if modo not in ("inicial", "ressondar", "revisadas", "reavaliar"):
         raise ValueError(f"Modo de descoberta inválido: {modo}")
     municipios = ler_csv(raiz / "municipios.csv")
     nomes_forma = frozenset(forma_comparacao(m["nome"]) for m in municipios)
+    if modo == "reavaliar":
+        return _reavaliar(cfg, raiz, municipios, nomes_forma)
     _, wikidata = retrato_wikidata(cfg, raiz / "fontes")
     arquivos = _arquivos_sondagens(raiz)
     sondagens = _ler_sondagens(arquivos)

@@ -84,7 +84,8 @@ def gerar_indicios(cfg: dict, raiz: Path = Path("data")) -> list[dict]:
                 linha["data_utc"], int(linha["sondagem_n"]), int(linha["ordem"]),
             ))
             with gzip.open(raiz / escolhida["arquivo_html"], "rb") as arquivo:
-                html = decodificar_html(arquivo.read(), charset_de_content_type(escolhida["content_type"]))
+                html = decodificar_html(arquivo.read(), charset_de_content_type(escolhida["content_type"]),
+                                       max_substituicoes=cfg["descoberta"]["charset_max_substituicoes"])
             for chave, valor in extrair_indicios_html(html, cfg).items():
                 resultado[chave] = "|".join(valor) if isinstance(valor, list) else valor
             resultado["fonte_html"] = "revisao" if "revisao" in escolhida["origem"].split("+") else "descoberta"

@@ -41,17 +41,47 @@ def sha256_arquivo(caminho: Path) -> str:
         return hashlib.file_digest(arquivo, "sha256").hexdigest()
 
 
+def texto_bem_formado(texto: str) -> str:
+    return texto.encode("utf-16", "surrogatepass").decode("utf-16", "replace")
+
+
 def escrever_csv(caminho: Path, linhas: list[dict], colunas: list[str]) -> None:
     memoria = io.StringIO(newline="")
     escritor = csv.DictWriter(memoria, fieldnames=colunas)
     escritor.writeheader()
-    escritor.writerows(linhas)
+    escritor.writerows({k: texto_bem_formado(v) if isinstance(v, str) else v
+                       for k, v in linha.items()} for linha in linhas)
     gravar_atomico(caminho, memoria.getvalue().encode("utf-8"))
 
 
 def ler_csv(caminho: Path) -> list[dict[str, str]]:
     with caminho.open(encoding="utf-8", newline="") as arquivo:
         return list(csv.DictReader(arquivo))
+
+
+def ler_csv_pesquisador(caminho: Path, colunas: list[str]) -> list[dict[str, str]]:
+    dados = caminho.read_bytes()
+    try:
+        texto = dados.decode("utf-8-sig")
+    except UnicodeDecodeError:
+        texto = dados.decode("cp1252")
+    memoria = io.StringIO(texto, newline="")
+    cabecalho = ""
+    for cabecalho in memoria:
+        if cabecalho.strip():
+            break
+    separador = ";" if ";" in cabecalho and "," not in cabecalho else ","
+    leitor = csv.DictReader(io.StringIO(cabecalho + memoria.read(), newline=""), delimiter=separador)
+    leitor.fieldnames = [c.strip() for c in leitor.fieldnames or []]
+    ausentes = [coluna for coluna in colunas if coluna not in leitor.fieldnames]
+    if ausentes:
+        raise ValueError(f"{caminho.name}: colunas obrigatórias ausentes: {', '.join(ausentes)}")
+    linhas = []
+    for linha in leitor:
+        valores = {chave: (linha.get(chave) or "").strip() for chave in leitor.fieldnames}
+        if any(valores.values()):
+            linhas.append(valores)
+    return linhas
 
 
 def acrescentar_csv(caminho: Path, linha: dict, colunas: list[str]) -> None:
@@ -69,7 +99,8 @@ def acrescentar_csv(caminho: Path, linha: dict, colunas: list[str]) -> None:
         escritor = csv.writer(arquivo)
         if novo:
             escritor.writerow(colunas)
-        escritor.writerow([linha[coluna] for coluna in colunas])
+        escritor.writerow([texto_bem_formado(linha[coluna]) if isinstance(linha[coluna], str)
+                           else linha[coluna] for coluna in colunas])
         arquivo.flush()
         os.fsync(arquivo.fileno())
 

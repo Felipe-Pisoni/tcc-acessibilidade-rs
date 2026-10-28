@@ -3,6 +3,7 @@
 import argparse
 import os
 import subprocess
+import sys
 from pathlib import Path
 
 from tcc_a11y.agregacao import agregar_arquivos
@@ -18,10 +19,13 @@ from tcc_a11y.mapeamento import gerar_mapeamentos
 from tcc_a11y.piloto_selecao import candidatos_piloto, validar_piloto
 from tcc_a11y.piloto_relatorio import gerar_relatorio
 from tcc_a11y.populacao import carregar_populacao
-from tcc_a11y.util import escrever_csv, ler_csv
+from tcc_a11y.util import escrever_csv, ler_csv, ler_csv_pesquisador
 
 
 def main() -> None:
+    for fluxo in (sys.stdout, sys.stderr):
+        if hasattr(fluxo, "reconfigure"):
+            fluxo.reconfigure(encoding="utf-8", errors="replace")
     parser = argparse.ArgumentParser(description="Coleta de acessibilidade dos portais municipais do RS")
     subcomandos = parser.add_subparsers(dest="subcomando", required=True)
     ambiente = subcomandos.add_parser("ambiente", help="Preparar e conferir ferramentas")
@@ -32,6 +36,7 @@ def main() -> None:
     modos = descoberta.add_mutually_exclusive_group()
     modos.add_argument("--ressondar", action="store_true", help="Repetir sondagens inconclusivas elegíveis")
     modos.add_argument("--revisadas", action="store_true", help="Sondar URLs indicadas na revisão manual")
+    modos.add_argument("--reavaliar", action="store_true", help="Reavaliar os HTMLs salvos sem rede")
     subcomandos.add_parser("portais", help="Regerar portais e a fila de revisão")
     subcomandos.add_parser("indicios", help="Extrair indícios do HTML e dos pacotes de coleta")
     subcomandos.add_parser("piloto-candidatos", help="Gerar candidatos elegíveis ao piloto")
@@ -93,7 +98,7 @@ def main() -> None:
             print(f"Regras mapeadas: {len(mapeamentos['cobertura_regras'])}")
             return
         if argumentos.subcomando == "descobrir":
-            modo = "ressondar" if argumentos.ressondar else "revisadas" if argumentos.revisadas else "inicial"
+            modo = "reavaliar" if argumentos.reavaliar else "ressondar" if argumentos.ressondar else "revisadas" if argumentos.revisadas else "inicial"
             totais = executar.descobrir(cfg, modo=modo)
             print(f"Municípios sondados: {totais['municipios']}; linhas gravadas: {totais['linhas']}")
             return
@@ -119,7 +124,7 @@ def main() -> None:
                 candidatos = candidatos_piloto(portais, populacao, indicios, raiz)
                 print(f"Candidatos gravados: {len(candidatos)}")
                 return
-            erros = validar_piloto(ler_csv(raiz / "piloto.csv"), portais, populacao, cfg)
+            erros = validar_piloto(ler_csv_pesquisador(raiz / "piloto.csv", ["codigo_ibge"]), portais, populacao, cfg)
             if erros:
                 parser.exit(1, "\n".join(erros) + "\n")
             print("Piloto válido")
