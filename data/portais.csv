@@ -93,7 +93,7 @@ codigo_ibge,nome,url_coleta,host_esperado,titulo_descoberta,status_validacao,mot
 4304853,Carlos Gomes,https://www.carlosgomes.rs.gov.br/site/,carlosgomes.rs.gov.br,Prefeitura Municipal de Carlos Gomes/RS,auto,identidade_ok,ambos,valido,2026-10-28T08:31:45Z,1
 4304903,Casca,https://www.casca.rs.gov.br/,casca.rs.gov.br,Prefeitura Municipal de Casca,auto,identidade_ok,ambos,valido,2026-10-28T08:31:53Z,1
 4304952,Caseiros,https://www.caseiros.rs.gov.br/,caseiros.rs.gov.br,Prefeitura Municipal de Caseiros/RS,auto,identidade_ok,ambos,valido,2026-10-28T08:31:57Z,1
-4305009,Catuípe,https://www.catuipe.rs.gov.br/,catuipe.rs.gov.br,Prefeitura Municipal de CatuûÙpe,auto,identidade_ok,ambos,valido,2026-10-28T08:32:02Z,1
+4305009,Catuípe,https://www.catuipe.rs.gov.br/,catuipe.rs.gov.br,Prefeitura Municipal de Catuípe,auto,identidade_ok,ambos,valido,2026-10-28T08:32:02Z,1
 4305108,Caxias do Sul,https://caxias.rs.gov.br/,caxias.rs.gov.br,Prefeitura de Caxias do Sul,auto,identidade_ok,wikidata,valido,2026-10-28T08:32:08Z,1
 4305116,Centenário,https://www.centenario.rs.gov.br/,centenario.rs.gov.br,Prefeitura Municipal de Centenário,auto,identidade_ok,ambos,valido,2026-10-28T08:32:13Z,1
 4305124,Cerrito,https://www.cerrito.rs.gov.br/,cerrito.rs.gov.br,Prefeitura de Cerrito,auto,identidade_ok,ambos,valido,2026-10-28T08:32:18Z,1
@@ -143,7 +143,7 @@ codigo_ibge,nome,url_coleta,host_esperado,titulo_descoberta,status_validacao,mot
 4306809,Encantado,https://encantado.rs.gov.br/,encantado.rs.gov.br,Prefeitura Municipal de Encantado,auto,identidade_ok,ambos,valido,2026-10-28T08:37:27Z,1
 4306908,Encruzilhada do Sul,https://www.encruzilhadadosul.rs.gov.br/,encruzilhadadosul.rs.gov.br,Prefeitura de Encruzilhada do Sul - RS,auto,identidade_ok,ambos,valido,2026-10-28T08:37:32Z,1
 4306924,Engenho Velho,https://engenhovelho.rs.gov.br/,engenhovelho.rs.gov.br,ENGENHO VELHO – RS – ENGENHO VELHO – RS,auto,identidade_ok,ambos,valido,2026-10-28T08:37:37Z,1
-4306932,Entre-Ijuís,https://www.entreijuis.rs.gov.br/,entreijuis.rs.gov.br,Prefeitura Municipal de Entre IjuĂ­s,auto,identidade_ok,ambos,valido,2026-10-28T08:37:42Z,1
+4306932,Entre-Ijuís,https://www.entreijuis.rs.gov.br/,entreijuis.rs.gov.br,Prefeitura Municipal de Entre Ijuís,auto,identidade_ok,ambos,valido,2026-10-28T08:37:42Z,1
 4306957,Entre Rios do Sul,https://entreriosdosul.rs.gov.br/,entreriosdosul.rs.gov.br,Prefeitura Municipal de Entre Rios do Sul - Estado do Rio Grande do Sul,auto,identidade_ok,ambos,valido,2026-10-28T08:38:12Z,1
 4306973,Erebango,https://erebango.rs.gov.br/,erebango.rs.gov.br,Página Inicial - Prefeitura Municipal de Erebango,auto,identidade_ok,ambos,valido,2026-10-28T08:38:19Z,1
 4307005,Erechim,https://www.pmerechim.rs.gov.br/,pmerechim.rs.gov.br,Prefeitura Municipal de Erechim,auto,identidade_ok,wikidata,valido,2026-10-28T08:38:26Z,1
@@ -188,7 +188,7 @@ codigo_ibge,nome,url_coleta,host_esperado,titulo_descoberta,status_validacao,mot
 4309258,Guabiju,https://www.guabiju.rs.gov.br/,guabiju.rs.gov.br,Prefeitura Municipal de Guabiju/RS,auto,identidade_ok,ambos,valido,2026-10-28T08:42:12Z,1
 4309308,Guaíba,https://guaiba.rs.gov.br/,guaiba.rs.gov.br,Portal do Cidadão - MUNICÍPIO DE GUAÍBA,auto,identidade_ok,ambos,invalido,2026-10-28T08:42:16Z,1
 4309407,Guaporé,https://www.guapore.rs.gov.br/,guapore.rs.gov.br,Município de Guaporé,auto,identidade_ok,ambos,valido,2026-10-28T08:42:23Z,1
-4309506,Guarani das Missões,https://www.guaranidasmissoes.rs.gov.br/,guaranidasmissoes.rs.gov.br,Prefeitura Municipal de Guarani das MissĂ”es,auto,identidade_ok,ambos,valido,2026-10-28T08:42:29Z,1
+4309506,Guarani das Missões,https://www.guaranidasmissoes.rs.gov.br/,guaranidasmissoes.rs.gov.br,Prefeitura Municipal de Guarani das Missões,auto,identidade_ok,ambos,valido,2026-10-28T08:42:29Z,1
 4309555,Harmonia,https://www.harmonia.rs.gov.br/web/,harmonia.rs.gov.br,Prefeitura Municipal de Harmonia - RS,auto,identidade_ok,ambos,valido,2026-10-28T08:42:35Z,1
 4309571,Herveiras,https://www.herveiras.rs.gov.br/,herveiras.rs.gov.br,Prefeitura Municipal de Herveiras/RS,auto,identidade_ok,ambos,valido,2026-10-28T08:42:41Z,1
 4309605,Horizontina,https://horizontina.atende.net/,horizontina.atende.net,Portal do Cidadão - MUNICIPIO DE HORIZONTINA/RS,manual,dominio_terceiro,ambos,valido,2026-10-28T08:42:46Z,1
@@ -298,7 +298,7 @@ codigo_ibge,nome,url_coleta,host_esperado,titulo_descoberta,status_validacao,mot
 4313904,Panambi,,,,inconclusivo,http_500,,,2026-10-28T10:43:57Z,1
 4313953,Pantano Grande,https://www.pantanogrande.rs.gov.br/,pantanogrande.rs.gov.br,Prefeitura Municipal de Pântano Grande - RS,auto,identidade_ok,ambos,valido,2026-10-28T10:43:59Z,1
 4314001,Paraí,https://www.parai.rs.gov.br/,parai.rs.gov.br,Município de Paraí - RS,auto,identidade_ok,ambos,valido,2026-10-28T10:44:04Z,1
-4314027,Paraíso do Sul,https://www.paraisodosul.rs.gov.br/,paraisodosul.rs.gov.br,Prefeitura Municipal de ParaĂ­so do Sul,auto,identidade_ok,ambos,valido,2026-10-28T10:44:09Z,1
+4314027,Paraíso do Sul,https://www.paraisodosul.rs.gov.br/,paraisodosul.rs.gov.br,Prefeitura Municipal de Paraíso do Sul,auto,identidade_ok,ambos,valido,2026-10-28T10:44:09Z,1
 4314035,Pareci Novo,https://www.parecinovo.rs.gov.br/site/,parecinovo.rs.gov.br,Prefeitura Municipal de Pareci Novo,auto,identidade_ok,ambos,valido,2026-10-28T10:44:16Z,1
 4314050,Parobé,https://parobe.atende.net/,parobe.atende.net,Portal do Cidadão - PREFEITURA MUNICIPAL DE PAROBE/RS,manual,dominio_terceiro,ambos,valido,2026-10-28T10:44:22Z,1
 4314068,Passa Sete,https://www.passasete.rs.gov.br/,passasete.rs.gov.br,,manual,sem_prefeitura,,valido,2026-10-28T10:44:47Z,1
@@ -324,7 +324,7 @@ codigo_ibge,nome,url_coleta,host_esperado,titulo_descoberta,status_validacao,mot
 4314779,Pontão,https://www.pontao.rs.gov.br/,pontao.rs.gov.br,Município de Pontão - Início,auto,identidade_ok,ambos,valido,2026-10-28T10:47:29Z,1
 4314787,Ponte Preta,https://www.pontepreta.rs.gov.br/site/,pontepreta.rs.gov.br,Prefeitura Municipal de Ponte Preta/RS,auto,identidade_ok,ambos,valido,2026-10-28T10:47:35Z,1
 4314803,Portão,https://www.portao.rs.gov.br/,portao.rs.gov.br,Prefeitura de Portão,auto,identidade_ok,ambos,valido,2026-10-28T10:47:43Z,1
-4314902,Porto Alegre,https://prefeitura.poa.br/,prefeitura.poa.br,InûÙcio | Prefeitura de Porto Alegre,auto,identidade_ok,wikidata,valido,2026-10-28T10:47:47Z,1
+4314902,Porto Alegre,https://prefeitura.poa.br/,prefeitura.poa.br,Início | Prefeitura de Porto Alegre,auto,identidade_ok,wikidata,valido,2026-10-28T10:47:47Z,1
 4315008,Porto Lucena,https://www.portolucena.rs.gov.br/site,portolucena.rs.gov.br,Prefeitura Municipal de Porto Lucena,auto,identidade_ok,ambos,valido,2026-10-28T10:47:56Z,1
 4315057,Porto Mauá,https://www.portomaua.rs.gov.br/site,portomaua.rs.gov.br,Município de Porto Mauá - RS,auto,identidade_ok,ambos,valido,2026-10-28T10:48:01Z,1
 4315073,Porto Vera Cruz,https://www.portoveracruz.rs.gov.br/site,portoveracruz.rs.gov.br,Prefeitura Municipal de Porto Vera Cruz - RS,auto,identidade_ok,ambos,valido,2026-10-28T10:48:06Z,1
