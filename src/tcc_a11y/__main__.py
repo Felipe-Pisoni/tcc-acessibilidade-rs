@@ -21,7 +21,7 @@ def main() -> None:
     argumentos = parser.parse_args()
     try:
         if argumentos.subcomando == "municipios":
-            dados = baixar_municipios(Path("data/raw"))
+            dados = baixar_municipios(Path("data/fontes"))
             linhas = linhas_municipios(dados)
             escrever_csv(
                 Path("data/municipios.csv"), linhas,
