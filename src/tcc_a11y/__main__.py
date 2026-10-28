@@ -10,6 +10,7 @@ from tcc_a11y.config import ConfigInvalida, carregar_config
 from tcc_a11y.cobertura import CoberturaDivergente, gerar_esperadas, validar_cobertura
 from tcc_a11y.coleta import orquestrador
 from tcc_a11y.descoberta import executar
+from tcc_a11y.extracao import extrair
 from tcc_a11y.indicios import gerar_indicios
 from tcc_a11y.municipios import baixar_municipios, linhas_municipios
 from tcc_a11y.mapeamento import gerar_mapeamentos
@@ -42,6 +43,8 @@ def main() -> None:
     fases = coleta.add_mutually_exclusive_group(required=True)
     fases.add_argument("--piloto", action="store_true")
     fases.add_argument("--censo", action="store_true")
+    extracao = subcomandos.add_parser("extrair", help="Extrair tabelas dos relatórios brutos")
+    extracao.add_argument("--fase", choices=("piloto", "censo"), required=True)
     argumentos = parser.parse_args()
     try:
         if argumentos.subcomando == "municipios":
@@ -54,6 +57,10 @@ def main() -> None:
             print(f"Municípios gravados: {len(linhas)}")
             return
         cfg = carregar_config()
+        if argumentos.subcomando == "extrair":
+            totais = extrair(argumentos.fase, cfg)
+            print(f"Execuções gravadas: {totais['execucoes']}; auditorias gravadas: {totais['auditorias']}")
+            return
         if argumentos.subcomando == "coletar":
             fase = "piloto" if argumentos.piloto else "censo"
             totais = orquestrador.coletar(fase, cfg)

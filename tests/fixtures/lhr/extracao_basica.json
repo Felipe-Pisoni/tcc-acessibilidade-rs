@@ -1,0 +1,33 @@
+{
+  "categories": {
+    "accessibility": {
+      "score": 0.75,
+      "auditRefs": [
+        {"id": "image-alt", "weight": 99, "group": "names-labels"},
+        {"id": "document-title", "weight": 3},
+        {"id": "video-caption", "weight": 0},
+        {"id": "logical-tab-order", "weight": 0},
+        {"id": "color-contrast", "weight": 7},
+        {"id": "informacao", "weight": 0},
+        {"id": "tcc-contagem-dom", "weight": 0}
+      ]
+    },
+    "tcc": {"auditRefs": [{"id": "tcc-contagem-dom", "weight": 0}]}
+  },
+  "audits": {
+    "image-alt": {"score": 0, "scoreDisplayMode": "binary", "details": {"items": [{}, {}, {}], "debugData": {"impact": "critical"}}},
+    "document-title": {"score": 1, "scoreDisplayMode": "binary"},
+    "video-caption": {"score": null, "scoreDisplayMode": "notApplicable"},
+    "logical-tab-order": {"score": null, "scoreDisplayMode": "manual"},
+    "color-contrast": {"score": null, "scoreDisplayMode": "error", "errorMessage": "Não foi possível avaliar"},
+    "informacao": {"score": null, "scoreDisplayMode": "informative"},
+    "fora-da-categoria": {"score": 0, "scoreDisplayMode": "binary"},
+    "tcc-contagem-dom": {
+      "details": {
+        "type": "debugdata",
+        "antes": {"body": 100, "documento": 110, "iframes": 2, "hosts_iframe": ["video.exemplo.org", "mapa.exemplo.org"], "area_iframes_viewport": 0.5, "area_iframes_documento": 0.2},
+        "depois": {"body": 105, "documento": 120, "iframes": 3, "hosts_iframe": [], "area_iframes_viewport": 0.9, "area_iframes_documento": 0.8}
+      }
+    }
+  }
+}
