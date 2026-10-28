@@ -8,6 +8,7 @@ from pathlib import Path
 from tcc_a11y.ambiente import AmbienteDivergente, caminho_chrome, conferir_versoes
 from tcc_a11y.config import ConfigInvalida, carregar_config
 from tcc_a11y.cobertura import CoberturaDivergente, gerar_esperadas, validar_cobertura
+from tcc_a11y.coleta import orquestrador
 from tcc_a11y.descoberta import executar
 from tcc_a11y.indicios import gerar_indicios
 from tcc_a11y.municipios import baixar_municipios, linhas_municipios
@@ -37,6 +38,10 @@ def main() -> None:
     modos_cobertura.add_argument("--gerar", action="store_true")
     modos_cobertura.add_argument("--validar", action="store_true")
     subcomandos.add_parser("mapear", help="Gerar inventário de regras e mapeamento WCAG")
+    coleta = subcomandos.add_parser("coletar", help="Coletar acessibilidade com retomada")
+    fases = coleta.add_mutually_exclusive_group(required=True)
+    fases.add_argument("--piloto", action="store_true")
+    fases.add_argument("--censo", action="store_true")
     argumentos = parser.parse_args()
     try:
         if argumentos.subcomando == "municipios":
@@ -49,6 +54,12 @@ def main() -> None:
             print(f"Municípios gravados: {len(linhas)}")
             return
         cfg = carregar_config()
+        if argumentos.subcomando == "coletar":
+            fase = "piloto" if argumentos.piloto else "censo"
+            totais = orquestrador.coletar(fase, cfg)
+            print(f"Sucesso: {totais['sucesso']}; falha: {totais['falha']}; divergente: {totais['divergente']}")
+            print(f"Pendentes: {', '.join(totais['pendentes'])}; abaixo de R: {', '.join(totais['abaixo_de_R'])}")
+            return
         if argumentos.subcomando == "cobertura":
             if argumentos.gerar:
                 esperado = gerar_esperadas(cfg)
@@ -111,7 +122,7 @@ def main() -> None:
                 print(f"{nome}: {versao}")
         if not argumentos.instalar_chrome and not argumentos.conferir:
             ambiente.print_help()
-    except (ConfigInvalida, AmbienteDivergente, CoberturaDivergente, OSError, subprocess.CalledProcessError) as erro:
+    except (ConfigInvalida, AmbienteDivergente, CoberturaDivergente, ValueError, OSError, subprocess.CalledProcessError) as erro:
         parser.exit(1, f"Erro: {erro}\n")
 
 

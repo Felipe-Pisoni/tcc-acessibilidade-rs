@@ -1,0 +1,352 @@
+from contextlib import contextmanager
+from dataclasses import replace
+import ctypes
+from pathlib import Path
+import random
+from types import SimpleNamespace
+
+import pytest
+
+from tcc_a11y import util
+from tcc_a11y.coleta import manifesto
+from tcc_a11y.coleta.execucao import ItemColeta
+
+
+class Relogio:
+    def __init__(self):
+        self.tempo = 0
+        self.esperas = []
+
+    def agora(self):
+        return self.tempo
+
+    def dormir(self, segundos):
+        assert segundos > 0
+        self.esperas.append(segundos)
+        self.tempo += segundos
+
+
+@pytest.fixture
+def cenario(tmp_path, cfg, monkeypatch):
+    from tcc_a11y.coleta import orquestrador as o
+
+    cfg['coleta'].update(repeticoes_censo=1, rodadas_reposicao_max=0)
+    item = ItemColeta('censo', '4310207', 0, 0, 'https://ijui.rs.gov.br/',
+                      'ijui.rs.gov.br', 'Prefeitura de Ijuí', 'ijui',
+                      frozenset({'ijui.rs.gov.br'}), frozenset({'ijui'}))
+    itens = {item.codigo_ibge: item}
+    monkeypatch.setattr(o, 'conferir_versoes', lambda cfg: {})
+    monkeypatch.setattr(o, 'validar_cobertura', lambda cfg: None)
+    monkeypatch.setattr(o, 'carregar_esperadas', lambda: {'executadas': ['image-alt']})
+    monkeypatch.setattr(o, 'congelar_portais', lambda fase, raiz: (raiz / 'fixo.csv', 'abc'))
+    monkeypatch.setattr(o, 'itens_base', lambda fase, cfg, raiz: itens)
+    relogio = Relogio()
+    chamadas = []
+    roteiro = []
+
+    def executar(item, cfg, raw, caminho, contexto):
+        chamadas.append((item, relogio.agora(), contexto.copy()))
+        resultado = roteiro.pop(0) if roteiro else 'sucesso'
+        linha = dict.fromkeys(manifesto.COLUNAS_MANIFESTO, '')
+        linha.update(id_execucao=item.id_execucao, codigo_ibge=item.codigo_ibge,
+                     fase=item.fase, rodada=item.rodada, tentativa=item.tentativa,
+                     status=resultado if resultado in {'sucesso', 'divergente'} else 'falha',
+                     codigo_erro='' if resultado in {'sucesso', 'divergente'} else resultado,
+                     conta_tentativa=int(resultado not in {'INTERROMPIDA', 'SUSPENSAO', 'CORROMPIDA'}))
+        manifesto.acrescentar(caminho, linha)
+        return linha
+
+    def coletar():
+        return o.coletar(item.fase, cfg, tmp_path, executar, relogio.dormir, relogio.agora)
+
+    return SimpleNamespace(o=o, cfg=cfg, raiz=tmp_path, itens=itens, item=item,
+                           relogio=relogio, chamadas=chamadas, roteiro=roteiro,
+                           executar=executar, coletar=coletar)
+
+
+def test_ordem_deterministica():
+    from tcc_a11y.coleta.orquestrador import ordem_rodada
+
+    codigos = [str(4300000 + i) for i in range(10)]
+    esperado = sorted(codigos)
+    random.Random(20261029).shuffle(esperado)
+    assert ordem_rodada(codigos, 20261028, 1) == esperado
+    assert ordem_rodada(codigos[::-1], 20261028, 1) == esperado
+    assert sorted(esperado) == codigos
+    assert ordem_rodada(codigos, 20261028, 2) != esperado
+
+
+def test_sucesso_nao_reexecuta(cenario):
+    assert cenario.coletar()['sucesso'] == 1
+    assert cenario.coletar()['sucesso'] == 1
+    assert len(cenario.chamadas) == 1
+
+
+def test_esperas_60_180(cenario):
+    cenario.roteiro[:] = ['EXIT_1', 'divergente', 'sucesso']
+    assert cenario.coletar()['sucesso'] == 1
+    assert cenario.relogio.esperas == [60, 180]
+    assert [c[1] for c in cenario.chamadas] == [0, 60, 240]
+
+
+def test_esgota_tentativas_pendente(cenario):
+    cenario.roteiro[:] = ['EXIT_1'] * 3
+    resultado = cenario.coletar()
+    assert resultado['pendentes'] == ['4310207']
+    assert resultado['falha'] == 3
+    assert resultado['abaixo_de_R'] == ['4310207']
+    cenario.coletar()
+    assert len(cenario.chamadas) == 3
+
+
+def test_interrompida_nao_conta(cenario):
+    cenario.roteiro[:] = ['INTERROMPIDA'] + ['EXIT_1'] * 3
+    assert cenario.coletar()['pendentes'] == ['4310207']
+    assert [c[0].tentativa for c in cenario.chamadas] == [1, 2, 3, 4]
+    linhas = manifesto.ler(cenario.raiz / 'manifest.csv')
+    assert cenario.o.contagem_tentativas(linhas, 'censo', '4310207', 1) == (4, 3)
+    assert cenario.relogio.esperas == [10, 60, 180]
+
+
+@pytest.mark.parametrize('erro', ['HTTP_429', 'HTTP_503'])
+def test_429_pausa_host(cenario, erro):
+    outro = replace(cenario.item, codigo_ibge='4300001')
+    livre = replace(cenario.item, codigo_ibge='4300002', url='https://outro.rs.gov.br/')
+    cenario.itens.update({outro.codigo_ibge: outro, livre.codigo_ibge: livre})
+    ordem = cenario.o.ordem_rodada(list(cenario.itens), cenario.cfg['coleta']['semente'], 1)
+    # O primeiro host fica pausado; outro host continua executando.
+    primeiro = cenario.itens[ordem[0]]
+    for codigo in ordem[1:]:
+        cenario.itens[codigo] = replace(cenario.itens[codigo], url=(
+            primeiro.url if codigo == ordem[1] else 'https://livre.rs.gov.br/'))
+    cenario.roteiro[:] = [erro]
+    cenario.coletar()
+    assert cenario.chamadas[1][0].codigo_ibge == ordem[2]
+    assert cenario.chamadas[1][1] == 10
+    assert cenario.chamadas[2][1] >= 600
+
+
+def test_rodadas_em_sequencia(cenario):
+    cenario.cfg['coleta']['repeticoes_censo'] = 2
+    outro = replace(cenario.item, codigo_ibge='4300001')
+    cenario.itens[outro.codigo_ibge] = outro
+    cenario.roteiro[:] = ['EXIT_1', 'sucesso', 'sucesso']
+    cenario.coletar()
+    assert [c[0].rodada for c in cenario.chamadas] == [1, 1, 1, 2, 2]
+    assert all(c[2]['semente_ordem'] == cenario.cfg['coleta']['semente'] + c[0].rodada
+               for c in cenario.chamadas)
+
+
+def test_intervalo_10s(cenario):
+    cenario.cfg['coleta']['repeticoes_censo'] = 3
+    executar = cenario.executar
+
+    def demorado(*args):
+        linha = executar(*args)
+        cenario.relogio.tempo += 7
+        return linha
+
+    cenario.o.coletar('censo', cenario.cfg, cenario.raiz, demorado,
+                     cenario.relogio.dormir, cenario.relogio.agora)
+    assert [c[1] for c in cenario.chamadas] == [0, 17, 34]
+
+
+@pytest.mark.parametrize(('fase', 'repeticoes'), [('piloto', 10), ('censo', 3)])
+def test_reposicao_piloto(cenario, fase, repeticoes):
+    cenario.item = replace(cenario.item, fase=fase)
+    cenario.itens['4310207'] = cenario.item
+    cenario.cfg['coleta'].update(repeticoes_censo=repeticoes, rodadas_reposicao_max=2)
+    cenario.roteiro[:] = ['sucesso'] * (repeticoes - 1) + ['EXIT_1'] * 3
+    resultado = cenario.o.coletar(fase, cenario.cfg, cenario.raiz, cenario.executar,
+                                 cenario.relogio.dormir, cenario.relogio.agora)
+    assert cenario.chamadas[-1][0].rodada == repeticoes + 1
+    assert resultado['sucesso'] == repeticoes
+    assert resultado['abaixo_de_R'] == []
+
+
+def test_reposicao_censo(cenario):
+    cenario.cfg['coleta'].update(repeticoes_censo=3, rodadas_reposicao_max=2)
+    cenario.roteiro[:] = ['sucesso'] * 2 + ['EXIT_1'] * 9
+    assert cenario.coletar()['abaixo_de_R'] == ['4310207']
+    assert [c[0].rodada for c in cenario.chamadas] == [1, 2] + [3]*3 + [4]*3 + [5]*3
+
+
+def test_cobertura_divergente_aborta(cenario, monkeypatch):
+    def divergente(cfg):
+        raise ValueError('Cobertura divergente')
+    monkeypatch.setattr(cenario.o, 'validar_cobertura', divergente)
+    with pytest.raises(ValueError, match='Cobertura divergente'):
+        cenario.coletar()
+    assert not cenario.chamadas
+    assert not (cenario.raiz / 'manifest.csv').exists()
+
+
+@pytest.mark.parametrize('excecao', [False, True])
+def test_prevenir_suspensao_chamadas(monkeypatch, excecao):
+    from tcc_a11y.coleta import orquestrador as o
+
+    chamadas = []
+    monkeypatch.setattr(ctypes, 'windll', SimpleNamespace(
+        kernel32=SimpleNamespace(SetThreadExecutionState=chamadas.append)), raising=False)
+    monkeypatch.setattr(o.sys, 'platform', 'win32')
+    try:
+        with o.prevenir_suspensao():
+            if excecao:
+                raise RuntimeError('teste')
+    except RuntimeError:
+        assert excecao
+    assert chamadas == [0x80000001, 0x80000000]
+
+
+def test_portais_congelado_ignora_revisao_posterior(tmp_path, cfg):
+    from tcc_a11y.coleta import orquestrador as o
+
+    portais = [dict(codigo_ibge='4310207', nome='Ijuí',
+                    url_coleta='https://ijui.rs.gov.br/', host_esperado='ijui.rs.gov.br',
+                    titulo_descoberta='Prefeitura de Ijuí', status_validacao='auto', motivo='')]
+    util.escrever_csv(tmp_path / 'portais.csv', portais, list(portais[0]))
+    caminho, resumo = o.congelar_portais('censo', tmp_path)
+    antes = o.itens_base('censo', cfg, tmp_path)
+    util.escrever_csv(tmp_path / 'portais.csv', [], list(portais[0]))
+    assert o.congelar_portais('censo', tmp_path) == (caminho, resumo)
+    assert o.itens_base('censo', cfg, tmp_path) == antes
+    assert antes['4310207'].url == portais[0]['url_coleta']
+    assert antes['4310207'].rodada == antes['4310207'].tentativa == 0
+    assert antes['4310207'].nome_normalizado == 'ijui'
+    assert antes['4310207'].titulo_descoberta == 'Prefeitura de Ijuí'
+
+
+def test_piloto_invalido_aborta(tmp_path, cfg, monkeypatch):
+    from tcc_a11y.coleta import orquestrador as o
+
+    util.escrever_csv(tmp_path / 'portais.csv', [], ['codigo_ibge'])
+    util.escrever_csv(tmp_path / 'piloto.csv', [], ['codigo_ibge'])
+    monkeypatch.setattr(o, 'carregar_populacao', lambda *args: {})
+    monkeypatch.setattr(o, 'validar_piloto', lambda *args: ['Piloto inválido'])
+    with pytest.raises(ValueError, match='Piloto inválido'):
+        o.itens_base('piloto', cfg, tmp_path)
+
+
+def test_excecao_aborta_sessao(cenario, monkeypatch):
+    from tcc_a11y.coleta import execucao
+
+    estados = []
+
+    @contextmanager
+    def prevenir():
+        estados.append('entrada')
+        try:
+            yield
+        finally:
+            estados.append('saida')
+
+    def interromper(item, cfg, raw, caminho, contexto):
+        trabalho = execucao.pasta_trabalho(raw, item)
+        trabalho.mkdir(parents=True, exist_ok=False)
+        from dataclasses import asdict
+        import json
+        dados = asdict(item)
+        dados.update(hosts_variantes=list(item.hosts_variantes), nomes_forma=list(item.nomes_forma),
+                     id_execucao=item.id_execucao, inicio_utc='2026-10-28T14:03:12Z', ts='20261028T140312Z')
+        (trabalho / 'inicio.json').write_text(json.dumps(dados), encoding='utf-8')
+        raise RuntimeError('Execução interrompida')
+
+    monkeypatch.setattr(cenario.o, 'prevenir_suspensao', prevenir)
+    with pytest.raises(RuntimeError, match='Execução interrompida'):
+        cenario.o.coletar('censo', cenario.cfg, cenario.raiz, interromper)
+    assert estados == ['entrada', 'saida']
+    cenario.coletar()
+    linhas = manifesto.ler(cenario.raiz / 'manifest.csv')
+    assert [l['codigo_erro'] for l in linhas] == ['INTERROMPIDA', '']
+    assert [l['tentativa'] for l in linhas] == ['1', '2']
+    assert linhas[0]['conta_tentativa'] == '0'
+    assert len({l['id_execucao'] for l in linhas}) == len(linhas)
+
+
+@pytest.mark.parametrize('modo', ['--piloto', '--censo'])
+def test_cli_coletar(monkeypatch, cfg, modo, capsys):
+    from tcc_a11y import __main__ as cli
+    from tcc_a11y.coleta import orquestrador
+
+    chamadas = []
+    def coletar(fase, configuracao):
+        chamadas.append((fase, configuracao))
+        return dict(sucesso=1, falha=0, divergente=0, pendentes=[], abaixo_de_R=[])
+    monkeypatch.setattr(orquestrador, 'coletar', coletar)
+    monkeypatch.setattr(cli, 'carregar_config', lambda: cfg)
+    monkeypatch.setattr(cli.os.sys, 'argv', ['tcc_a11y', 'coletar', modo])
+    cli.main()
+    assert chamadas == [(modo[2:], cfg)]
+    assert '1' in capsys.readouterr().out
+
+
+@pytest.mark.parametrize('opcoes', [[], ['--piloto', '--censo'], ['--censo', '--rodadas', '3']])
+def test_cli_coletar_exige_fase_sem_rodadas(monkeypatch, opcoes):
+    from tcc_a11y import __main__ as cli
+
+    monkeypatch.setattr(cli.os.sys, 'argv', ['tcc_a11y', 'coletar', *opcoes])
+    with pytest.raises(SystemExit) as erro:
+        cli.main()
+    assert erro.value.code == 2
+
+
+@pytest.mark.parametrize(('roteiro', 'tempos', 'pendente'), [
+    (['sucesso'], [0], False),
+    (['EXIT_1', 'divergente', 'sucesso'], [0, 60, 240], False),
+    (['EXIT_1'] * 3, [0, 60, 240], True),
+    (['INTERROMPIDA'] + ['EXIT_1'] * 3, [0, 10, 70, 250], True),
+    (['SUSPENSAO', 'sucesso'], [0, 10], False),
+    (['HTTP_429', 'sucesso'], [0, 600], False),
+    (['HTTP_503', 'sucesso'], [0, 600], False),
+])
+def test_agendamento_em_memoria(cfg, monkeypatch, roteiro, tempos, pendente):
+    from tcc_a11y.coleta import orquestrador as o
+
+    cfg['coleta'].update(repeticoes_censo=1, rodadas_reposicao_max=0)
+    item = ItemColeta('censo', '4310207', 0, 0, 'https://ijui.rs.gov.br/',
+                      'ijui.rs.gov.br', '', 'ijui', frozenset(), frozenset({'ijui'}))
+    monkeypatch.setattr(o, 'conferir_versoes', lambda cfg: {})
+    monkeypatch.setattr(o, 'validar_cobertura', lambda cfg: None)
+    monkeypatch.setattr(o, 'congelar_portais', lambda fase, raiz: (raiz / 'fixo.csv', 'abc'))
+    monkeypatch.setattr(o, 'itens_base', lambda *args: {item.codigo_ibge: item})
+    monkeypatch.setattr(o, 'reparar_manifesto', lambda *args: False)
+    monkeypatch.setattr(o, 'reconciliar', lambda *args: {})
+    monkeypatch.setattr(o, 'carregar_esperadas', lambda: {'executadas': []})
+    monkeypatch.setattr(manifesto, 'ler', lambda *args: [])
+    relogio = Relogio()
+    chamadas = []
+
+    def executar(atual, *args):
+        chamadas.append((atual, relogio.agora()))
+        resposta = roteiro[len(chamadas) - 1]
+        return dict(fase=atual.fase, codigo_ibge=atual.codigo_ibge, rodada=atual.rodada,
+                    tentativa=atual.tentativa, id_execucao=atual.id_execucao,
+                    status=resposta if resposta in {'sucesso', 'divergente'} else 'falha',
+                    codigo_erro='' if resposta in {'sucesso', 'divergente'} else resposta,
+                    conta_tentativa=int(resposta not in {'INTERROMPIDA', 'SUSPENSAO'}))
+
+    resultado = o.coletar('censo', cfg, Path('.cache/coleta-em-memoria'), executar,
+                          relogio.dormir, relogio.agora)
+    assert [tempo for _, tempo in chamadas] == tempos
+    assert [atual.tentativa for atual, _ in chamadas] == list(range(1, len(roteiro) + 1))
+    assert resultado['pendentes'] == (['4310207'] if pendente else [])
+
+
+def test_contagem_separa_fase_codigo_e_rodada():
+    from tcc_a11y.coleta.orquestrador import contagem_tentativas
+
+    linhas = [dict(fase=fase, codigo_ibge=codigo, rodada=rodada, conta_tentativa=contada)
+              for fase, codigo, rodada, contada in [
+                  ('piloto', '4310207', '1', '0'), ('piloto', '4310207', 1, 1),
+                  ('censo', '4310207', 1, 1), ('piloto', '4300001', 1, 1),
+                  ('piloto', '4310207', 2, 1)]]
+    assert contagem_tentativas(linhas, 'piloto', '4310207', 1) == (2, 1)
+
+
+def test_prevenir_suspensao_fora_windows(monkeypatch):
+    from tcc_a11y.coleta import orquestrador as o
+
+    monkeypatch.setattr(o.sys, 'platform', 'linux')
+    monkeypatch.delattr(ctypes, 'windll', raising=False)
+    with o.prevenir_suspensao():
+        pass
