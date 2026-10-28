@@ -1,0 +1,47 @@
+contato_user_agent: "felipe.pisoni@sou.unijui.edu.br"
+descoberta:
+  intervalo_s: 2
+  timeout_conexao_s: 10
+  timeout_leitura_s: 20
+  max_redirecionamentos: 10
+  max_corpo_bytes: 5000000
+  ressondar_min_horas: 24
+  max_sondagens: 3
+  texto_inicio_chars: 2000
+  texto_curto_max: 1000
+  permitir_destino_privado: false
+  padroes_erro: ["pagina nao encontrada", "page not found", "404", "manutencao", "under construction", "index of", "apache2 default page", "it works", "welcome to nginx", "iis windows server", "dominio registrado", "this domain", "suspended", "conta suspensa"]
+  padroes_bloqueio: ["just a moment", "attention required", "captcha", "access denied", "acesso negado"]
+  padroes_so_titulo: ["404"]
+coleta:
+  repeticoes_censo: 3
+  intervalo_s: 10
+  max_wait_for_load_ms: 45000
+  timeout_processo_s: 150
+  max_tentativas: 3
+  esperas_tentativa_s: [60, 180]
+  pausa_bloqueio_s: 600
+  semente: 20261028
+  texto_inicio_chars: 2000
+  dom_variacao_max: 0.05
+  iframe_dominante_min: 0.5
+  limite_suspensao_s: 5
+  rodadas_reposicao_max: 2
+lighthouse:
+  versao: "13.5.0"
+  chrome_versao: "156.0.8078.73"
+  flags: ["--disable-full-page-screenshot", "--output=json"]
+  chrome_flags: ["--headless=new", "--ignore-certificate-errors"]
+piloto:
+  repeticoes: 10
+  municipios_minimos_regra: 8
+estabilidade:
+  concordancia_min: 0.95
+  dif_rel_elementos_max: 0.10
+limiares_sensibilidade:
+  iframe: [0.25, 0.50, 0.75]
+  dom_variacao: [0.02, 0.05, 0.10]
+overlays: ["userway", "accessibe", "acsbapp", "equalweb", "audioeye"]
+tradutores_libras: ["vlibras", "handtalk", "rybena"]
+fontes:
+  populacao: {tabela: 4709, variavel: 93, periodo: 2022}

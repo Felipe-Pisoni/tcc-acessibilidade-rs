@@ -1,0 +1,30 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "tcc-acessibilidade-rs"
+version = "0.1.0"
+description = "Coleta de acessibilidade dos portais municipais do RS"
+requires-python = ">=3.13"
+dependencies = [
+    "requests==2.34.2",
+    "beautifulsoup4==4.15.0",
+    "PyYAML==6.0.3",
+    "pandas==3.1.0",
+    "pyarrow==26.0.0",
+]
+
+[project.optional-dependencies]
+dev = ["pytest==9.2.0", "trustme==1.2.1", "psutil==7.2.2"]
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+pythonpath = ["src"]
+markers = [
+    "rede: exige acesso à rede externa",
+    "integracao: usa Chrome, Lighthouse ou servidor local",
+]
