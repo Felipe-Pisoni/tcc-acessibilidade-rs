@@ -1,0 +1,17 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <title>Iframes sobrepostos</title>
+  <style>
+    html, body { margin: 0; padding: 0 }
+    iframe { border: 0; position: absolute; left: 0; width: 1350px; height: 600px }
+    #primeiro { top: 0 }
+    #segundo { top: 300px }
+  </style>
+</head>
+<body>
+  <iframe id="primeiro" title="Primeiro conteúdo" src="iframe_conteudo.html"></iframe>
+  <iframe id="segundo" title="Segundo conteúdo" src="iframe_conteudo.html"></iframe>
+</body>
+</html>

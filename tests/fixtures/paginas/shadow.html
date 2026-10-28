@@ -1,0 +1,19 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <title>Árvores abertas e fechadas</title>
+  <style>html, body { margin: 0; padding: 0 }</style>
+  <script>
+    addEventListener('DOMContentLoaded', () => {
+      const aberto = document.getElementById('aberto').attachShadow({mode: 'open'});
+      aberto.innerHTML = '<span></span><span></span><div id="interno"></div>';
+      aberto.getElementById('interno').attachShadow({mode: 'open'}).innerHTML =
+        '<span></span><span></span>';
+      const fechado = document.getElementById('fechado').attachShadow({mode: 'closed'});
+      fechado.innerHTML = '<span></span>'.repeat(7);
+    });
+  </script>
+</head>
+<body><div id="aberto"></div><div id="fechado"></div><p>Conteúdo visível.</p></body>
+</html>

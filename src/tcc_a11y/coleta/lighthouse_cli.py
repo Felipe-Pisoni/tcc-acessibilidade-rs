@@ -1,0 +1,171 @@
+"""Execução isolada do Lighthouse e leitura dos artefatos brutos."""
+
+from dataclasses import dataclass
+import json
+import os
+from pathlib import Path
+import shutil
+import subprocess
+import time
+
+import psutil
+
+from tcc_a11y import ambiente
+
+
+@dataclass
+class ProcessoResultado:
+    returncode: int | None
+    stdout: str
+    stderr: str
+    expirou: bool
+
+
+def arquivos_config() -> list[Path]:
+    return [
+        Path("lighthouse/config.mjs"),
+        Path("lighthouse/contagem-dom-gatherer.mjs"),
+        Path("lighthouse/contagem-dom-audit.mjs"),
+    ]
+
+
+def montar_comando(url: str, saida_json: Path, pasta_artefatos: Path, cfg: dict) -> list[str]:
+    return [
+        "node", "node_modules/lighthouse/cli/index.js", url,
+        f"--config-path={arquivos_config()[0].as_posix()}",
+        f"--output-path={saida_json}",
+        f"--max-wait-for-load={cfg['coleta']['max_wait_for_load_ms']}",
+        *cfg["lighthouse"]["flags"],
+        "--chrome-flags=" + " ".join(cfg["lighthouse"]["chrome_flags"]),
+        f"-GA={pasta_artefatos}",
+    ]
+
+
+def ambiente_processo(cfg: dict, pasta_tmp: Path) -> dict[str, str]:
+    pasta_tmp.mkdir(parents=True, exist_ok=True)
+    env = os.environ.copy()
+    env["CHROME_PATH"] = str(ambiente.caminho_chrome(cfg).resolve())
+    env["TEMP"] = env["TMP"] = str(pasta_tmp.resolve())
+    env["TCC_TEXTO_INICIO_CHARS"] = str(cfg["coleta"]["texto_inicio_chars"])
+    return env
+
+
+def _aguardar(proc: subprocess.Popen, timeout_s: float) -> tuple[str, str]:
+    return proc.communicate(timeout=timeout_s)
+
+
+def rodar(comando: list[str], timeout_s: float, env: dict[str, str]) -> ProcessoResultado:
+    expirou = False
+    erro_original = None
+    with subprocess.Popen(
+        comando, env=env, stdout=subprocess.PIPE, stderr=subprocess.PIPE,
+        encoding="utf-8", errors="replace", shell=False,
+    ) as proc:
+        try:
+            try:
+                stdout, stderr = _aguardar(proc, timeout_s)
+            except subprocess.TimeoutExpired:
+                expirou = True
+        except BaseException as erro:
+            erro_original = erro
+            raise
+        finally:
+            try:
+                try:
+                    if proc.poll() is None:
+                        matar_arvore(proc.pid)
+                finally:
+                    _matar_processos_temporarios(env.get("TEMP"))
+            except BaseException as erro:
+                if erro_original is None:
+                    raise
+                erro_original.add_note(f"Falha ao encerrar processos da execução: {erro}")
+        if expirou:
+            stdout, stderr = proc.communicate()
+        return ProcessoResultado(None if expirou else proc.returncode, stdout, stderr, expirou)
+
+
+def matar_arvore(pid: int) -> None:
+    processos = []
+    try:
+        processo = psutil.Process(pid)
+        processos.append(processo)
+        processos.extend(processo.children(recursive=True))
+    except psutil.NoSuchProcess:
+        pass
+    try:
+        subprocess.run(
+            ["taskkill", "/T", "/F", "/PID", str(pid)],
+            capture_output=True, encoding="utf-8", errors="replace", check=False,
+        )
+    finally:
+        _esperar_processos(processos)
+
+
+def _esperar_processos(processos: list[psutil.Process]) -> None:
+    if not processos:
+        return
+    _, vivos = psutil.wait_procs(processos, timeout=10)
+    if not vivos:
+        return
+    for processo in vivos:
+        try:
+            processo.kill()
+        except psutil.NoSuchProcess:
+            pass
+    _, vivos = psutil.wait_procs(vivos, timeout=5)
+    if vivos:
+        raise RuntimeError(f"Processos não encerrados: {[processo.pid for processo in vivos]}")
+
+
+def _matar_processos_temporarios(pasta_tmp: str | None) -> None:
+    if not pasta_tmp:
+        return
+    pasta = os.path.normcase(os.path.abspath(pasta_tmp)).rstrip(os.sep)
+    processos = []
+    for processo in psutil.process_iter(["cmdline"]):
+        try:
+            argumentos = [
+                os.path.normcase(argumento).rstrip(os.sep)
+                for argumento in processo.info["cmdline"] or []
+            ]
+            if any(
+                pasta + os.sep in argumento or argumento == pasta
+                or argumento.endswith("=" + pasta)
+                for argumento in argumentos
+            ):
+                processos.append(processo)
+        except (psutil.NoSuchProcess, psutil.AccessDenied):
+            continue
+    try:
+        for processo in processos:
+            try:
+                processo.kill()
+            except psutil.NoSuchProcess:
+                pass
+    finally:
+        _esperar_processos(processos)
+
+
+def apagar_com_retentativas(pasta: Path, tentativas: int = 5, espera_s: float = 2) -> bool:
+    for tentativa in range(tentativas):
+        try:
+            shutil.rmtree(pasta)
+            return True
+        except FileNotFoundError:
+            return True
+        except OSError:
+            if tentativa + 1 < tentativas:
+                time.sleep(espera_s)
+    return False
+
+
+def ler_artefatos(pasta_artefatos: Path) -> dict:
+    with (pasta_artefatos / "artifacts.json").open(encoding="utf-8") as arquivo:
+        artifacts = json.load(arquivo)
+    log = pasta_artefatos / "devtoolslog.json"
+    devtoolslog = None
+    if log.is_file():
+        with log.open(encoding="utf-8") as arquivo:
+            devtoolslog = json.load(arquivo)
+    return {"artifacts": artifacts, "devtoolslog": devtoolslog}
