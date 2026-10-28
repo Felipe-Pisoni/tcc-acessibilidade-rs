@@ -243,7 +243,7 @@ def test_http_sem_consulta_tls(preparacao, monkeypatch):
         pytest.fail("HTTP não deve consultar TLS")
     monkeypatch.setattr(execucao, "checar_tls", consulta_indevida)
     linha = execucao.executar_item(item, *preparacao[1:5])
-    assert linha["tls_status"] == ""
+    assert linha["tls_status"] == "nao_https"
 
 
 @pytest.mark.parametrize("codigo", ["INTERROMPIDA", "CORROMPIDA"])

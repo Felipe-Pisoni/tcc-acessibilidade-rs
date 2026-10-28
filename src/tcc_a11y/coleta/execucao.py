@@ -220,7 +220,7 @@ def executar_item(
         _gravar_json(trabalho / "inicio.json", inicio)
 
         url = urlsplit(item.url)
-        tls_status = checar_tls(url.hostname, url.port or 443) if url.scheme.lower() == "https" else ""
+        tls_status = checar_tls(url.hostname, url.port or 443) if url.scheme.lower() == "https" else "nao_https"
         saida = trabalho / "lhr.json"
         comando = lighthouse_cli.montar_comando(item.url, saida, trabalho / "artefatos", cfg)
         env = lighthouse_cli.ambiente_processo(cfg, temporarios)
