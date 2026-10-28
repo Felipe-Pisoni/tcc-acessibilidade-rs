@@ -27,12 +27,24 @@ def linhas_auditorias(lhr: dict, id_execucao: str, codigo_ibge: str, rodada: int
         nome = referencia["id"]
         if nome == "tcc-contagem-dom":
             continue
-        auditoria = lhr["audits"][nome]
-        modo = auditoria["scoreDisplayMode"]
-        if modo == "binary":
-            resultado = {1: "pass", 0: "fail"}[auditoria["score"]]
-        else:
+        auditoria = lhr["audits"].get(nome, {})
+        modo = auditoria.get("scoreDisplayMode")
+        resultado = "error"
+        mensagem_erro = ""
+        if nome not in lhr["audits"]:
+            mensagem_erro = "auditoria ausente no LHR"
+        elif modo == "binary":
+            score = auditoria.get("score")
+            if score in (0, 1):
+                resultado = "pass" if score == 1 else "fail"
+            else:
+                mensagem_erro = f"binary com score {score}"
+        elif modo in ("notApplicable", "manual", "informative", "error"):
             resultado = "not_applicable" if modo == "notApplicable" else modo
+            if resultado == "error":
+                mensagem_erro = auditoria.get("errorMessage", "")
+        else:
+            mensagem_erro = f"scoreDisplayMode desconhecido: {modo}"
         detalhes = auditoria.get("details") or {}
         linhas.append({
             "id_execucao": id_execucao,
@@ -45,7 +57,7 @@ def linhas_auditorias(lhr: dict, id_execucao: str, codigo_ibge: str, rodada: int
             "impacto": (detalhes.get("debugData") or {}).get("impact", "") if resultado == "fail" else "",
             "peso_score": referencia["weight"],
             "grupo_lhr": referencia.get("group", ""),
-            "mensagem_erro": auditoria.get("errorMessage", "") if resultado == "error" else "",
+            "mensagem_erro": mensagem_erro,
         })
     return linhas
 
@@ -110,9 +122,18 @@ def extrair(fase: str, cfg: dict, raiz: Path = Path("data")) -> dict:
         if linha["fase"] != fase:
             continue
         lhr = None
+        caminho = raiz / linha["arquivo_json"]
         if linha["arquivo_json"]:
-            with (raiz / linha["arquivo_json"]).open(encoding="utf-8") as arquivo:
-                lhr = json.load(arquivo)
+            try:
+                with caminho.open(encoding="utf-8") as arquivo:
+                    lhr = json.load(arquivo)
+            except FileNotFoundError:
+                pass
+        if linha["status"] == "sucesso" and lhr is None:
+            raise ValueError(
+                f"Execução {linha['id_execucao']}: LHR ausente em {caminho} "
+                f"(arquivo_json={linha['arquivo_json']!r})"
+            )
         execucoes.append(linha_execucao(linha, lhr, cfg))
         if linha["status"] == "sucesso":
             auditorias.extend(linhas_auditorias(

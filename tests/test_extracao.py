@@ -52,6 +52,44 @@ def test_error_mensagem(lhr):
     assert (linha["resultado"], linha["mensagem_erro"], linha["n_elementos"]) == ("error", "Não foi possível avaliar", "")
 
 
+@pytest.mark.parametrize("score", [None, 0.5, 2])
+def test_binary_score_nulo_vira_error(lhr, score):
+    lhr["audits"]["image-alt"]["score"] = score
+    linha = auditoria(lhr, "image-alt")
+    assert (linha["resultado"], linha["n_elementos"], linha["impacto"]) == ("error", "", "")
+    assert linha["mensagem_erro"] == f"binary com score {score}"
+    assert (linha["peso_score"], linha["grupo_lhr"]) == (99, "names-labels")
+
+
+def test_modo_desconhecido_vira_error(lhr):
+    lhr["audits"]["image-alt"]["scoreDisplayMode"] = "numeric"
+    linha = auditoria(lhr, "image-alt")
+    assert (linha["resultado"], linha["n_elementos"], linha["impacto"]) == ("error", "", "")
+    assert linha["mensagem_erro"] == "scoreDisplayMode desconhecido: numeric"
+    assert (linha["peso_score"], linha["grupo_lhr"]) == (99, "names-labels")
+
+
+def test_auditref_sem_auditoria_vira_error(lhr):
+    del lhr["audits"]["image-alt"]
+    linha = auditoria(lhr, "image-alt")
+    assert (linha["resultado"], linha["n_elementos"], linha["impacto"]) == ("error", "", "")
+    assert linha["mensagem_erro"] == "auditoria ausente no LHR"
+    assert (linha["peso_score"], linha["grupo_lhr"]) == (99, "names-labels")
+
+
+@pytest.mark.parametrize("arquivo_json", ["", "extracao_inexistente.json"])
+def test_sucesso_sem_lhr_erro_explicito(cfg, monkeypatch, arquivo_json):
+    raiz = Path(__file__).parent / "fixtures/lhr"
+    linha = dict.fromkeys(manifesto.COLUNAS_MANIFESTO, "")
+    linha.update(id_execucao="piloto_4314902_r1_t1", fase="piloto", status="sucesso",
+                 codigo_ibge="4314902", rodada="1", arquivo_json=arquivo_json)
+    monkeypatch.setattr(manifesto, "ler", lambda caminho: [linha])
+    with pytest.raises(ValueError) as erro:
+        extracao.extrair("piloto", cfg, raiz)
+    assert "piloto_4314902_r1_t1" in str(erro.value)
+    assert str(raiz / arquivo_json) in str(erro.value)
+
+
 def test_informative(lhr):
     linha = auditoria(lhr, "informacao")
     assert (linha["tipo"], linha["resultado"], linha["n_elementos"]) == ("axe", "informative", "")
