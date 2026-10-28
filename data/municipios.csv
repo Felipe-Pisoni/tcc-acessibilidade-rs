@@ -1,0 +1,498 @@
+codigo_ibge,nome,nome_normalizado
+4300034,Aceguá,acegua
+4300059,Água Santa,agua santa
+4300109,Agudo,agudo
+4300208,Ajuricaba,ajuricaba
+4300307,Alecrim,alecrim
+4300406,Alegrete,alegrete
+4300455,Alegria,alegria
+4300471,Almirante Tamandaré do Sul,almirante tamandare do sul
+4300505,Alpestre,alpestre
+4300554,Alto Alegre,alto alegre
+4300570,Alto Feliz,alto feliz
+4300604,Alvorada,alvorada
+4300638,Amaral Ferrador,amaral ferrador
+4300646,Ametista do Sul,ametista do sul
+4300661,André da Rocha,andre da rocha
+4300703,Anta Gorda,anta gorda
+4300802,Antônio Prado,antonio prado
+4300851,Arambaré,arambare
+4300877,Araricá,ararica
+4300901,Aratiba,aratiba
+4301008,Arroio do Meio,arroio do meio
+4301057,Arroio do Sal,arroio do sal
+4301073,Arroio do Padre,arroio do padre
+4301107,Arroio dos Ratos,arroio dos ratos
+4301206,Arroio do Tigre,arroio do tigre
+4301305,Arroio Grande,arroio grande
+4301404,Arvorezinha,arvorezinha
+4301503,Augusto Pestana,augusto pestana
+4301552,Áurea,aurea
+4301602,Bagé,bage
+4301636,Balneário Pinhal,balneario pinhal
+4301651,Barão,barao
+4301701,Barão de Cotegipe,barao de cotegipe
+4301750,Barão do Triunfo,barao do triunfo
+4301800,Barracão,barracao
+4301859,Barra do Guarita,barra do guarita
+4301875,Barra do Quaraí,barra do quarai
+4301909,Barra do Ribeiro,barra do ribeiro
+4301925,Barra do Rio Azul,barra do rio azul
+4301958,Barra Funda,barra funda
+4302006,Barros Cassal,barros cassal
+4302055,Benjamin Constant do Sul,benjamin constant do sul
+4302105,Bento Gonçalves,bento goncalves
+4302154,Boa Vista das Missões,boa vista das missoes
+4302204,Boa Vista do Buricá,boa vista do burica
+4302220,Boa Vista do Cadeado,boa vista do cadeado
+4302238,Boa Vista do Incra,boa vista do incra
+4302253,Boa Vista do Sul,boa vista do sul
+4302303,Bom Jesus,bom jesus
+4302352,Bom Princípio,bom principio
+4302378,Bom Progresso,bom progresso
+4302402,Bom Retiro do Sul,bom retiro do sul
+4302451,Boqueirão do Leão,boqueirao do leao
+4302501,Bossoroca,bossoroca
+4302584,Bozano,bozano
+4302600,Braga,braga
+4302659,Brochier,brochier
+4302709,Butiá,butia
+4302808,Caçapava do Sul,cacapava do sul
+4302907,Cacequi,cacequi
+4303004,Cachoeira do Sul,cachoeira do sul
+4303103,Cachoeirinha,cachoeirinha
+4303202,Cacique Doble,cacique doble
+4303301,Caibaté,caibate
+4303400,Caiçara,caicara
+4303509,Camaquã,camaqua
+4303558,Camargo,camargo
+4303608,Cambará do Sul,cambara do sul
+4303673,Campestre da Serra,campestre da serra
+4303707,Campina das Missões,campina das missoes
+4303806,Campinas do Sul,campinas do sul
+4303905,Campo Bom,campo bom
+4304002,Campo Novo,campo novo
+4304101,Campos Borges,campos borges
+4304200,Candelária,candelaria
+4304309,Cândido Godói,candido godoi
+4304358,Candiota,candiota
+4304408,Canela,canela
+4304507,Canguçu,cangucu
+4304606,Canoas,canoas
+4304614,Canudos do Vale,canudos do vale
+4304622,Capão Bonito do Sul,capao bonito do sul
+4304630,Capão da Canoa,capao da canoa
+4304655,Capão do Cipó,capao do cipo
+4304663,Capão do Leão,capao do leao
+4304671,Capivari do Sul,capivari do sul
+4304689,Capela de Santana,capela de santana
+4304697,Capitão,capitao
+4304705,Carazinho,carazinho
+4304713,Caraá,caraa
+4304804,Carlos Barbosa,carlos barbosa
+4304853,Carlos Gomes,carlos gomes
+4304903,Casca,casca
+4304952,Caseiros,caseiros
+4305009,Catuípe,catuipe
+4305108,Caxias do Sul,caxias do sul
+4305116,Centenário,centenario
+4305124,Cerrito,cerrito
+4305132,Cerro Branco,cerro branco
+4305157,Cerro Grande,cerro grande
+4305173,Cerro Grande do Sul,cerro grande do sul
+4305207,Cerro Largo,cerro largo
+4305306,Chapada,chapada
+4305355,Charqueadas,charqueadas
+4305371,Charrua,charrua
+4305405,Chiapetta,chiapetta
+4305439,Chuí,chui
+4305447,Chuvisca,chuvisca
+4305454,Cidreira,cidreira
+4305504,Ciríaco,ciriaco
+4305587,Colinas,colinas
+4305603,Colorado,colorado
+4305702,Condor,condor
+4305801,Constantina,constantina
+4305835,Coqueiro Baixo,coqueiro baixo
+4305850,Coqueiros do Sul,coqueiros do sul
+4305871,Coronel Barros,coronel barros
+4305900,Coronel Bicaco,coronel bicaco
+4305934,Coronel Pilar,coronel pilar
+4305959,Cotiporã,cotipora
+4305975,Coxilha,coxilha
+4306007,Crissiumal,crissiumal
+4306056,Cristal,cristal
+4306072,Cristal do Sul,cristal do sul
+4306106,Cruz Alta,cruz alta
+4306130,Cruzaltense,cruzaltense
+4306205,Cruzeiro do Sul,cruzeiro do sul
+4306304,David Canabarro,david canabarro
+4306320,Derrubadas,derrubadas
+4306353,Dezesseis de Novembro,dezesseis de novembro
+4306379,Dilermando de Aguiar,dilermando de aguiar
+4306403,Dois Irmãos,dois irmaos
+4306429,Dois Irmãos das Missões,dois irmaos das missoes
+4306452,Dois Lajeados,dois lajeados
+4306502,Dom Feliciano,dom feliciano
+4306551,Dom Pedro de Alcântara,dom pedro de alcantara
+4306601,Dom Pedrito,dom pedrito
+4306700,Dona Francisca,dona francisca
+4306734,Doutor Maurício Cardoso,doutor mauricio cardoso
+4306759,Doutor Ricardo,doutor ricardo
+4306767,Eldorado do Sul,eldorado do sul
+4306809,Encantado,encantado
+4306908,Encruzilhada do Sul,encruzilhada do sul
+4306924,Engenho Velho,engenho velho
+4306932,Entre-Ijuís,entre-ijuis
+4306957,Entre Rios do Sul,entre rios do sul
+4306973,Erebango,erebango
+4307005,Erechim,erechim
+4307054,Ernestina,ernestina
+4307104,Herval,herval
+4307203,Erval Grande,erval grande
+4307302,Erval Seco,erval seco
+4307401,Esmeralda,esmeralda
+4307450,Esperança do Sul,esperanca do sul
+4307500,Espumoso,espumoso
+4307559,Estação,estacao
+4307609,Estância Velha,estancia velha
+4307708,Esteio,esteio
+4307807,Estrela,estrela
+4307815,Estrela Velha,estrela velha
+4307831,Eugênio de Castro,eugenio de castro
+4307864,Fagundes Varela,fagundes varela
+4307906,Farroupilha,farroupilha
+4308003,Faxinal do Soturno,faxinal do soturno
+4308052,Faxinalzinho,faxinalzinho
+4308078,Fazenda Vilanova,fazenda vilanova
+4308102,Feliz,feliz
+4308201,Flores da Cunha,flores da cunha
+4308250,Floriano Peixoto,floriano peixoto
+4308300,Fontoura Xavier,fontoura xavier
+4308409,Formigueiro,formigueiro
+4308433,Forquetinha,forquetinha
+4308458,Fortaleza dos Valos,fortaleza dos valos
+4308508,Frederico Westphalen,frederico westphalen
+4308607,Garibaldi,garibaldi
+4308656,Garruchos,garruchos
+4308706,Gaurama,gaurama
+4308805,General Câmara,general camara
+4308854,Gentil,gentil
+4308904,Getúlio Vargas,getulio vargas
+4309001,Giruá,girua
+4309050,Glorinha,glorinha
+4309100,Gramado,gramado
+4309126,Gramado dos Loureiros,gramado dos loureiros
+4309159,Gramado Xavier,gramado xavier
+4309209,Gravataí,gravatai
+4309258,Guabiju,guabiju
+4309308,Guaíba,guaiba
+4309407,Guaporé,guapore
+4309506,Guarani das Missões,guarani das missoes
+4309555,Harmonia,harmonia
+4309571,Herveiras,herveiras
+4309605,Horizontina,horizontina
+4309654,Hulha Negra,hulha negra
+4309704,Humaitá,humaita
+4309753,Ibarama,ibarama
+4309803,Ibiaçá,ibiaca
+4309902,Ibiraiaras,ibiraiaras
+4309951,Ibirapuitã,ibirapuita
+4310009,Ibirubá,ibiruba
+4310108,Igrejinha,igrejinha
+4310207,Ijuí,ijui
+4310306,Ilópolis,ilopolis
+4310330,Imbé,imbe
+4310363,Imigrante,imigrante
+4310405,Independência,independencia
+4310413,Inhacorá,inhacora
+4310439,Ipê,ipe
+4310462,Ipiranga do Sul,ipiranga do sul
+4310504,Iraí,irai
+4310538,Itaara,itaara
+4310553,Itacurubi,itacurubi
+4310579,Itapuca,itapuca
+4310603,Itaqui,itaqui
+4310652,Itati,itati
+4310702,Itatiba do Sul,itatiba do sul
+4310751,Ivorá,ivora
+4310801,Ivoti,ivoti
+4310850,Jaboticaba,jaboticaba
+4310876,Jacuizinho,jacuizinho
+4310900,Jacutinga,jacutinga
+4311007,Jaguarão,jaguarao
+4311106,Jaguari,jaguari
+4311122,Jaquirana,jaquirana
+4311130,Jari,jari
+4311155,Jóia,joia
+4311205,Júlio de Castilhos,julio de castilhos
+4311239,Lagoa Bonita do Sul,lagoa bonita do sul
+4311254,Lagoão,lagoao
+4311270,Lagoa dos Três Cantos,lagoa dos tres cantos
+4311304,Lagoa Vermelha,lagoa vermelha
+4311403,Lajeado,lajeado
+4311429,Lajeado do Bugre,lajeado do bugre
+4311502,Lavras do Sul,lavras do sul
+4311601,Liberato Salzano,liberato salzano
+4311627,Lindolfo Collor,lindolfo collor
+4311643,Linha Nova,linha nova
+4311700,Machadinho,machadinho
+4311718,Maçambará,macambara
+4311734,Mampituba,mampituba
+4311759,Manoel Viana,manoel viana
+4311775,Maquiné,maquine
+4311791,Maratá,marata
+4311809,Marau,marau
+4311908,Marcelino Ramos,marcelino ramos
+4311981,Mariana Pimentel,mariana pimentel
+4312005,Mariano Moro,mariano moro
+4312054,Marques de Souza,marques de souza
+4312104,Mata,mata
+4312138,Mato Castelhano,mato castelhano
+4312153,Mato Leitão,mato leitao
+4312179,Mato Queimado,mato queimado
+4312203,Maximiliano de Almeida,maximiliano de almeida
+4312252,Minas do Leão,minas do leao
+4312302,Miraguaí,miraguai
+4312351,Montauri,montauri
+4312377,Monte Alegre dos Campos,monte alegre dos campos
+4312385,Monte Belo do Sul,monte belo do sul
+4312401,Montenegro,montenegro
+4312427,Mormaço,mormaco
+4312443,Morrinhos do Sul,morrinhos do sul
+4312450,Morro Redondo,morro redondo
+4312476,Morro Reuter,morro reuter
+4312500,Mostardas,mostardas
+4312609,Muçum,mucum
+4312617,Muitos Capões,muitos capoes
+4312625,Muliterno,muliterno
+4312658,Não-Me-Toque,nao-me-toque
+4312674,Nicolau Vergueiro,nicolau vergueiro
+4312708,Nonoai,nonoai
+4312757,Nova Alvorada,nova alvorada
+4312807,Nova Araçá,nova araca
+4312906,Nova Bassano,nova bassano
+4312955,Nova Boa Vista,nova boa vista
+4313003,Nova Bréscia,nova brescia
+4313011,Nova Candelária,nova candelaria
+4313037,Nova Esperança do Sul,nova esperanca do sul
+4313060,Nova Hartz,nova hartz
+4313086,Nova Pádua,nova padua
+4313102,Nova Palma,nova palma
+4313201,Nova Petrópolis,nova petropolis
+4313300,Nova Prata,nova prata
+4313334,Nova Ramada,nova ramada
+4313359,Nova Roma do Sul,nova roma do sul
+4313375,Nova Santa Rita,nova santa rita
+4313391,Novo Cabrais,novo cabrais
+4313409,Novo Hamburgo,novo hamburgo
+4313425,Novo Machado,novo machado
+4313441,Novo Tiradentes,novo tiradentes
+4313466,Novo Xingu,novo xingu
+4313490,Novo Barreiro,novo barreiro
+4313508,Osório,osorio
+4313607,Paim Filho,paim filho
+4313656,Palmares do Sul,palmares do sul
+4313706,Palmeira das Missões,palmeira das missoes
+4313805,Palmitinho,palmitinho
+4313904,Panambi,panambi
+4313953,Pantano Grande,pantano grande
+4314001,Paraí,parai
+4314027,Paraíso do Sul,paraiso do sul
+4314035,Pareci Novo,pareci novo
+4314050,Parobé,parobe
+4314068,Passa Sete,passa sete
+4314076,Passo do Sobrado,passo do sobrado
+4314100,Passo Fundo,passo fundo
+4314134,Paulo Bento,paulo bento
+4314159,Paverama,paverama
+4314175,Pedras Altas,pedras altas
+4314209,Pedro Osório,pedro osorio
+4314308,Pejuçara,pejucara
+4314407,Pelotas,pelotas
+4314423,Picada Café,picada cafe
+4314456,Pinhal,pinhal
+4314464,Pinhal da Serra,pinhal da serra
+4314472,Pinhal Grande,pinhal grande
+4314498,Pinheirinho do Vale,pinheirinho do vale
+4314506,Pinheiro Machado,pinheiro machado
+4314548,Pinto Bandeira,pinto bandeira
+4314555,Pirapó,pirapo
+4314605,Piratini,piratini
+4314704,Planalto,planalto
+4314753,Poço das Antas,poco das antas
+4314779,Pontão,pontao
+4314787,Ponte Preta,ponte preta
+4314803,Portão,portao
+4314902,Porto Alegre,porto alegre
+4315008,Porto Lucena,porto lucena
+4315057,Porto Mauá,porto maua
+4315073,Porto Vera Cruz,porto vera cruz
+4315107,Porto Xavier,porto xavier
+4315131,Pouso Novo,pouso novo
+4315149,Presidente Lucena,presidente lucena
+4315156,Progresso,progresso
+4315172,Protásio Alves,protasio alves
+4315206,Putinga,putinga
+4315305,Quaraí,quarai
+4315313,Quatro Irmãos,quatro irmaos
+4315321,Quevedos,quevedos
+4315354,Quinze de Novembro,quinze de novembro
+4315404,Redentora,redentora
+4315453,Relvado,relvado
+4315503,Restinga Sêca,restinga seca
+4315552,Rio dos Índios,rio dos indios
+4315602,Rio Grande,rio grande
+4315701,Rio Pardo,rio pardo
+4315750,Riozinho,riozinho
+4315800,Roca Sales,roca sales
+4315909,Rodeio Bonito,rodeio bonito
+4315958,Rolador,rolador
+4316006,Rolante,rolante
+4316105,Ronda Alta,ronda alta
+4316204,Rondinha,rondinha
+4316303,Roque Gonzales,roque gonzales
+4316402,Rosário do Sul,rosario do sul
+4316428,Sagrada Família,sagrada familia
+4316436,Saldanha Marinho,saldanha marinho
+4316451,Salto do Jacuí,salto do jacui
+4316477,Salvador das Missões,salvador das missoes
+4316501,Salvador do Sul,salvador do sul
+4316600,Sananduva,sananduva
+4316709,Santa Bárbara do Sul,santa barbara do sul
+4316733,Santa Cecília do Sul,santa cecilia do sul
+4316758,Santa Clara do Sul,santa clara do sul
+4316808,Santa Cruz do Sul,santa cruz do sul
+4316907,Santa Maria,santa maria
+4316956,Santa Maria do Herval,santa maria do herval
+4316972,Santa Margarida do Sul,santa margarida do sul
+4317004,Santana da Boa Vista,santana da boa vista
+4317103,Sant'Ana do Livramento,santana do livramento
+4317202,Santa Rosa,santa rosa
+4317251,Santa Tereza,santa tereza
+4317301,Santa Vitória do Palmar,santa vitoria do palmar
+4317400,Santiago,santiago
+4317509,Santo Ângelo,santo angelo
+4317558,Santo Antônio do Palma,santo antonio do palma
+4317608,Santo Antônio da Patrulha,santo antonio da patrulha
+4317707,Santo Antônio das Missões,santo antonio das missoes
+4317756,Santo Antônio do Planalto,santo antonio do planalto
+4317806,Santo Augusto,santo augusto
+4317905,Santo Cristo,santo cristo
+4317954,Santo Expedito do Sul,santo expedito do sul
+4318002,São Borja,sao borja
+4318051,São Domingos do Sul,sao domingos do sul
+4318101,São Francisco de Assis,sao francisco de assis
+4318200,São Francisco de Paula,sao francisco de paula
+4318309,São Gabriel,sao gabriel
+4318408,São Jerônimo,sao jeronimo
+4318424,São João da Urtiga,sao joao da urtiga
+4318432,São João do Polêsine,sao joao do polesine
+4318440,São Jorge,sao jorge
+4318457,São José das Missões,sao jose das missoes
+4318465,São José do Herval,sao jose do herval
+4318481,São José do Hortêncio,sao jose do hortencio
+4318499,São José do Inhacorá,sao jose do inhacora
+4318507,São José do Norte,sao jose do norte
+4318606,São José do Ouro,sao jose do ouro
+4318614,São José do Sul,sao jose do sul
+4318622,São José dos Ausentes,sao jose dos ausentes
+4318705,São Leopoldo,sao leopoldo
+4318804,São Lourenço do Sul,sao lourenco do sul
+4318903,São Luiz Gonzaga,sao luiz gonzaga
+4319000,São Marcos,sao marcos
+4319109,São Martinho,sao martinho
+4319125,São Martinho da Serra,sao martinho da serra
+4319158,São Miguel das Missões,sao miguel das missoes
+4319208,São Nicolau,sao nicolau
+4319307,São Paulo das Missões,sao paulo das missoes
+4319356,São Pedro da Serra,sao pedro da serra
+4319364,São Pedro das Missões,sao pedro das missoes
+4319372,São Pedro do Butiá,sao pedro do butia
+4319406,São Pedro do Sul,sao pedro do sul
+4319505,São Sebastião do Caí,sao sebastiao do cai
+4319604,São Sepé,sao sepe
+4319703,São Valentim,sao valentim
+4319711,São Valentim do Sul,sao valentim do sul
+4319737,São Valério do Sul,sao valerio do sul
+4319752,São Vendelino,sao vendelino
+4319802,São Vicente do Sul,sao vicente do sul
+4319901,Sapiranga,sapiranga
+4320008,Sapucaia do Sul,sapucaia do sul
+4320107,Sarandi,sarandi
+4320206,Seberi,seberi
+4320230,Sede Nova,sede nova
+4320263,Segredo,segredo
+4320305,Selbach,selbach
+4320321,Senador Salgado Filho,senador salgado filho
+4320354,Sentinela do Sul,sentinela do sul
+4320404,Serafina Corrêa,serafina correa
+4320453,Sério,serio
+4320503,Sertão,sertao
+4320552,Sertão Santana,sertao santana
+4320578,Sete de Setembro,sete de setembro
+4320602,Severiano de Almeida,severiano de almeida
+4320651,Silveira Martins,silveira martins
+4320677,Sinimbu,sinimbu
+4320701,Sobradinho,sobradinho
+4320800,Soledade,soledade
+4320859,Tabaí,tabai
+4320909,Tapejara,tapejara
+4321006,Tapera,tapera
+4321105,Tapes,tapes
+4321204,Taquara,taquara
+4321303,Taquari,taquari
+4321329,Taquaruçu do Sul,taquarucu do sul
+4321352,Tavares,tavares
+4321402,Tenente Portela,tenente portela
+4321436,Terra de Areia,terra de areia
+4321451,Teutônia,teutonia
+4321469,Tio Hugo,tio hugo
+4321477,Tiradentes do Sul,tiradentes do sul
+4321493,Toropi,toropi
+4321501,Torres,torres
+4321600,Tramandaí,tramandai
+4321626,Travesseiro,travesseiro
+4321634,Três Arroios,tres arroios
+4321667,Três Cachoeiras,tres cachoeiras
+4321709,Três Coroas,tres coroas
+4321808,Três de Maio,tres de maio
+4321832,Três Forquilhas,tres forquilhas
+4321857,Três Palmeiras,tres palmeiras
+4321907,Três Passos,tres passos
+4321956,Trindade do Sul,trindade do sul
+4322004,Triunfo,triunfo
+4322103,Tucunduva,tucunduva
+4322152,Tunas,tunas
+4322186,Tupanci do Sul,tupanci do sul
+4322202,Tupanciretã,tupancireta
+4322251,Tupandi,tupandi
+4322301,Tuparendi,tuparendi
+4322327,Turuçu,turucu
+4322343,Ubiretama,ubiretama
+4322350,União da Serra,uniao da serra
+4322376,Unistalda,unistalda
+4322400,Uruguaiana,uruguaiana
+4322509,Vacaria,vacaria
+4322525,Vale Verde,vale verde
+4322533,Vale do Sol,vale do sol
+4322541,Vale Real,vale real
+4322558,Vanini,vanini
+4322608,Venâncio Aires,venancio aires
+4322707,Vera Cruz,vera cruz
+4322806,Veranópolis,veranopolis
+4322855,Vespasiano Corrêa,vespasiano correa
+4322905,Viadutos,viadutos
+4323002,Viamão,viamao
+4323101,Vicente Dutra,vicente dutra
+4323200,Victor Graeff,victor graeff
+4323309,Vila Flores,vila flores
+4323358,Vila Lângaro,vila langaro
+4323408,Vila Maria,vila maria
+4323457,Vila Nova do Sul,vila nova do sul
+4323507,Vista Alegre,vista alegre
+4323606,Vista Alegre do Prata,vista alegre do prata
+4323705,Vista Gaúcha,vista gaucha
+4323754,Vitória das Missões,vitoria das missoes
+4323770,Westfália,westfalia
+4323804,Xangri-lá,xangri-la

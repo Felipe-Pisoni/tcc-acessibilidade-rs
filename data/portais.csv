@@ -1,0 +1,498 @@
+codigo_ibge,nome,url_coleta,host_esperado,titulo_descoberta,status_validacao,motivo,origem,tls_status,primeira_sondagem_utc,n_sondagens
+4300034,Aceguá,https://acegua.rs.gov.br/,acegua.rs.gov.br,Site Hospedado na KingHost | Data Center no Brasil,manual,sem_prefeitura,,invalido,2026-10-28T08:21:56Z,1
+4300059,Água Santa,https://aguasanta.rs.gov.br/,aguasanta.rs.gov.br,Prefeitura Municipal de Água Santa/RS,auto,identidade_ok,padrao,valido,2026-10-28T08:21:59Z,1
+4300109,Agudo,https://www.agudo.rs.gov.br/,agudo.rs.gov.br,Home - Prefeitura Municipal de Agudo,auto,identidade_ok,ambos,valido,2026-10-28T08:22:08Z,1
+4300208,Ajuricaba,https://www.ajuricaba.rs.gov.br/,ajuricaba.rs.gov.br,MUNICÍPIO de AJURICABA,auto,identidade_ok,ambos,valido,2026-10-28T08:22:16Z,1
+4300307,Alecrim,https://alecrim.atende.net/,alecrim.atende.net,Portal do Cidadão - MUNICÍPIO DE ALECRIM/RS,manual,dominio_terceiro,ambos,valido,2026-10-28T08:22:22Z,1
+4300406,Alegrete,https://www.alegrete.rs.gov.br/,alegrete.rs.gov.br,Making sure you're not a bot!,manual,sem_prefeitura,,valido,2026-10-28T08:22:29Z,1
+4300455,Alegria,,,,inconclusivo,sem_dns,,,2026-10-28T08:22:33Z,1
+4300471,Almirante Tamandaré do Sul,https://almirantetamandaredosul.rs.gov.br/,almirantetamandaredosul.rs.gov.br,Prefeitura de Almirante Tamandaré do Sul,auto,identidade_ok,ambos,valido,2026-10-28T08:22:35Z,1
+4300505,Alpestre,https://www.alpestre.rs.gov.br/,alpestre.rs.gov.br,Município de Alpestre,auto,identidade_ok,ambos,valido,2026-10-28T08:22:40Z,1
+4300554,Alto Alegre,https://altoalegre.rs.gov.br/,altoalegre.rs.gov.br,Prefeitura Municipal de Alto Alegre/RS,auto,identidade_ok,ambos,valido,2026-10-28T08:22:46Z,1
+4300570,Alto Feliz,https://www.altofeliz.rs.gov.br/web/,altofeliz.rs.gov.br,Prefeitura Municipal de Alto Feliz,auto,identidade_ok,ambos,valido,2026-10-28T08:22:50Z,1
+4300604,Alvorada,https://www.alvorada.rs.gov.br/,alvorada.rs.gov.br,Prefeitura Municipal Alvorada,auto,identidade_ok,ambos,valido,2026-10-28T08:22:56Z,1
+4300638,Amaral Ferrador,https://www.amaralferrador.rs.gov.br/,amaralferrador.rs.gov.br,Prefeitura Municipal de Amaral Ferrador - RS,auto,identidade_ok,ambos,valido,2026-10-28T08:23:00Z,1
+4300646,Ametista do Sul,https://www.ametistadosul.rs.gov.br/,ametistadosul.rs.gov.br,Início | Prefeitura Municipal de Ametista do Sul,auto,identidade_ok,ambos,valido,2026-10-28T08:23:05Z,1
+4300661,André da Rocha,https://www.andredarocha.rs.gov.br/,andredarocha.rs.gov.br,Prefeitura Municipal de André da Rocha/RS,auto,identidade_ok,ambos,valido,2026-10-28T08:23:10Z,1
+4300703,Anta Gorda,https://www.antagorda.rs.gov.br/,antagorda.rs.gov.br,Prefeitura Municipal de Anta Gorda,auto,identidade_ok,ambos,valido,2026-10-28T08:23:14Z,1
+4300802,Antônio Prado,https://www.antonioprado.rs.gov.br/,antonioprado.rs.gov.br,Prefeitura Municipal de Antônio Prado - A cidade mais Italiana do Brasil,auto,identidade_ok,ambos,valido,2026-10-28T08:23:21Z,1
+4300851,Arambaré,https://www.arambare.rs.gov.br/,arambare.rs.gov.br,Arambaré - RS,auto,identidade_ok,ambos,valido,2026-10-28T08:23:28Z,1
+4300877,Araricá,https://www.ararica.rs.gov.br/,ararica.rs.gov.br,Araricá/RS,auto,identidade_ok,ambos,valido,2026-10-28T08:23:33Z,1
+4300901,Aratiba,https://cfo.com.br/,cfo.com.br,"Consulta de empresas do Brasil por CNPJ, CNAE, cidade e UF · CFO",manual,titulo_sem_nome,,valido,2026-10-28T08:23:38Z,1
+4301008,Arroio do Meio,https://arroiodomeio.rs.gov.br/,arroiodomeio.rs.gov.br,Prefeitura Municipal de Arroio do Meio,auto,identidade_ok,ambos,valido,2026-10-28T08:23:42Z,1
+4301057,Arroio do Sal,https://arroiodosal.rs.gov.br/,arroiodosal.rs.gov.br,Prefeitura de Arroio do Sal,auto,identidade_ok,ambos,valido,2026-10-28T08:23:49Z,1
+4301073,Arroio do Padre,https://www.arroiodopadre.rs.gov.br/,arroiodopadre.rs.gov.br,Prefeitura Municipal de Arroio do Padre / RS,auto,identidade_ok,ambos,valido,2026-10-28T08:23:54Z,1
+4301107,Arroio dos Ratos,,,,inconclusivo,http_403,,,2026-10-28T08:23:58Z,1
+4301206,Arroio do Tigre,https://www.arroiodotigre.rs.gov.br/,arroiodotigre.rs.gov.br,,manual,sem_prefeitura,,valido,2026-10-28T08:24:23Z,1
+4301305,Arroio Grande,https://www.arroiogrande.rs.gov.br/,arroiogrande.rs.gov.br,Prefeitura Municipal de Arroio Grande,auto,identidade_ok,ambos,valido,2026-10-28T08:24:27Z,1
+4301404,Arvorezinha,https://www.arvorezinha.rs.gov.br/,arvorezinha.rs.gov.br,Prefeitura Municipal de Arvorezinha,auto,identidade_ok,ambos,valido,2026-10-28T08:24:32Z,1
+4301503,Augusto Pestana,https://www.augustopestana.rs.gov.br/,augustopestana.rs.gov.br,Prefeitura Municipal <br>de Augusto Pestana,auto,identidade_ok,ambos,valido,2026-10-28T08:24:44Z,1
+4301552,Áurea,https://aurea.rs.gov.br/,aurea.rs.gov.br,Prefeitura de Municipal de Áurea – RS – Prefeitura de Municipal de Áurea – RS,auto,identidade_ok,ambos,valido,2026-10-28T08:24:49Z,1
+4301602,Bagé,https://www.bage.rs.gov.br/,bage.rs.gov.br,Início — Prefeitura de Bagé,auto,identidade_ok,ambos,valido,2026-10-28T08:24:55Z,1
+4301636,Balneário Pinhal,https://balneariopinhal.rs.gov.br/,balneariopinhal.rs.gov.br,Poder Executivo Balneário Pinhal,auto,identidade_ok,ambos,valido,2026-10-28T08:24:58Z,1
+4301651,Barão,https://barao.atende.net/,barao.atende.net,Portal do Cidadão - MUNICÍPIO DE BARÃO/RS,manual,dominio_terceiro,ambos,valido,2026-10-28T08:25:04Z,1
+4301701,Barão de Cotegipe,https://www.baraodecotegipe.rs.gov.br/site/,baraodecotegipe.rs.gov.br,Prefeitura Municipal de Barão de Cotegipe/RS,auto,identidade_ok,ambos,valido,2026-10-28T08:25:10Z,1
+4301750,Barão do Triunfo,https://baraodotriunfo.rs.gov.br/,baraodotriunfo.rs.gov.br,Início - Prefeitura de Barão do Triunfo - RS,auto,identidade_ok,ambos,valido,2026-10-28T08:25:18Z,1
+4301800,Barracão,https://www.barracao.rs.gov.br/,barracao.rs.gov.br,Prefeitura Municipal de Barracão/RS,auto,identidade_ok,ambos,valido,2026-10-28T08:25:27Z,1
+4301859,Barra do Guarita,,,,inconclusivo,http_403,,,2026-10-28T08:25:31Z,1
+4301875,Barra do Quaraí,https://barradoquarai.rs.gov.br/,barradoquarai.rs.gov.br,Prefeitura Municipal Barra do Quaraí - RS,auto,identidade_ok,ambos,valido,2026-10-28T08:25:36Z,1
+4301909,Barra do Ribeiro,https://www.barradoribeiro.rs.gov.br/site/,barradoribeiro.rs.gov.br,Município de Barra do Ribeiro - RS,auto,identidade_ok,ambos,valido,2026-10-28T08:25:43Z,1
+4301925,Barra do Rio Azul,https://www.barradorioazul.rs.gov.br/,barradorioazul.rs.gov.br,Prefeitura Municipal de Barra do Rio Azul,auto,identidade_ok,ambos,valido,2026-10-28T08:25:50Z,1
+4301958,Barra Funda,https://www.barrafunda.rs.gov.br/,barrafunda.rs.gov.br,Barra Funda/RS,auto,identidade_ok,ambos,valido,2026-10-28T08:25:56Z,1
+4302006,Barros Cassal,https://www.barroscassal.rs.gov.br/,barroscassal.rs.gov.br,Município de Barros Cassal,auto,identidade_ok,ambos,valido,2026-10-28T08:26:01Z,1
+4302055,Benjamin Constant do Sul,https://www.benjaminconstantdosul.rs.gov.br/,benjaminconstantdosul.rs.gov.br,Prefeitura Municipal de Benjamin Constant do Sul/RS,auto,identidade_ok,ambos,valido,2026-10-28T08:26:07Z,1
+4302105,Bento Gonçalves,https://www.bentogoncalves.rs.gov.br/,bentogoncalves.rs.gov.br,Prefeitura Municipal de Bento Gonçalves,auto,identidade_ok,ambos,valido,2026-10-28T08:26:12Z,1
+4302154,Boa Vista das Missões,https://www.boavistadasmissoes.rs.gov.br/,boavistadasmissoes.rs.gov.br,Prefeitura de Boa Vista das Missões/RS,auto,identidade_ok,ambos,valido,2026-10-28T08:26:38Z,1
+4302204,Boa Vista do Buricá,https://boavistadoburica.rs.gov.br/site,boavistadoburica.rs.gov.br,Boa Vista do Buricá,auto,identidade_ok,ambos,valido,2026-10-28T08:26:43Z,1
+4302220,Boa Vista do Cadeado,https://www.boavistadocadeado.rs.gov.br/,boavistadocadeado.rs.gov.br,Prefeitura Municipal de Boa Vista do Cadeado,auto,identidade_ok,ambos,valido,2026-10-28T08:26:48Z,1
+4302238,Boa Vista do Incra,https://www.boavistadoincra.rs.gov.br/,boavistadoincra.rs.gov.br,Boa Vista do Incra - RS,auto,identidade_ok,ambos,valido,2026-10-28T08:26:54Z,1
+4302253,Boa Vista do Sul,https://www.boavistadosul.rs.gov.br/,boavistadosul.rs.gov.br,Município de Boa Vista do Sul,auto,identidade_ok,ambos,valido,2026-10-28T08:26:59Z,1
+4302303,Bom Jesus,https://www.bomjesus.rs.gov.br/,bomjesus.rs.gov.br,Home - Prefeitura Municipal de Bom de Jesus,auto,identidade_ok,ambos,valido,2026-10-28T08:27:06Z,1
+4302352,Bom Princípio,https://www.bomprincipio.rs.gov.br/,bomprincipio.rs.gov.br,Bom Principio - RS,auto,identidade_ok,ambos,valido,2026-10-28T08:27:13Z,1
+4302378,Bom Progresso,https://bomprogresso.atende.net,bomprogresso.atende.net,Portal do Cidadão - MUNICÍPIO DE BOM PROGRESSO/RS,manual,dominio_terceiro,ambos,valido,2026-10-28T08:27:18Z,1
+4302402,Bom Retiro do Sul,https://bomretirodosul.rs.gov.br/,bomretirodosul.rs.gov.br,Prefeitura Municipal de Bom Retiro do Sul - RS,auto,identidade_ok,ambos,valido,2026-10-28T08:27:23Z,1
+4302451,Boqueirão do Leão,https://www.boqueiraodoleao.rs.gov.br/php/home.php,boqueiraodoleao.rs.gov.br,Principal • Prefeitura de Boqueirão,auto,identidade_ok,ambos,valido,2026-10-28T08:27:28Z,1
+4302501,Bossoroca,https://www.bossoroca.rs.gov.br/site,bossoroca.rs.gov.br,Prefeitura de Bossoroca - RS,auto,identidade_ok,ambos,valido,2026-10-28T08:27:33Z,1
+4302584,Bozano,https://www.bozano.rs.gov.br/,bozano.rs.gov.br,Prefeitura Municipal de Bozano,auto,identidade_ok,ambos,valido,2026-10-28T08:27:38Z,1
+4302600,Braga,https://www.braga.rs.gov.br/site,braga.rs.gov.br,Prefeitura Municipal de Braga - RS,auto,identidade_ok,ambos,valido,2026-10-28T08:27:44Z,1
+4302659,Brochier,https://www.brochier.rs.gov.br/,brochier.rs.gov.br,Brochier - RS,auto,identidade_ok,ambos,valido,2026-10-28T08:27:49Z,1
+4302709,Butiá,https://butia.rs.gov.br/,butia.rs.gov.br,Prefeitura Municipal de Butiá,auto,identidade_ok,ambos,valido,2026-10-28T08:27:54Z,1
+4302808,Caçapava do Sul,https://www.cacapava.rs.gov.br/,cacapava.rs.gov.br,,manual,titulo_sem_nome,,valido,2026-10-28T08:28:00Z,1
+4302907,Cacequi,https://www.cacequi.rs.gov.br/,cacequi.rs.gov.br,Prefeitura Municipal de Cacequi,auto,identidade_ok,ambos,valido,2026-10-28T08:28:13Z,1
+4303004,Cachoeira do Sul,https://www.cachoeiradosul.rs.gov.br/,cachoeiradosul.rs.gov.br,Prefeitura Municipal de Cachoeira do Sul - RS,auto,identidade_ok,ambos,valido,2026-10-28T08:28:18Z,1
+4303103,Cachoeirinha,https://cachoeirinha.rs.gov.br/,cachoeirinha.rs.gov.br,Prefeitura de Cachoeirinha,auto,identidade_ok,ambos,invalido,2026-10-28T08:28:22Z,1
+4303202,Cacique Doble,https://caciquedoble.rs.gov.br/,caciquedoble.rs.gov.br,Prefeitura Municipal de Cacique Doble/RS,auto,identidade_ok,padrao,valido,2026-10-28T08:28:26Z,1
+4303301,Caibaté,https://www.caibate.rs.gov.br/site,caibate.rs.gov.br,Prefeitura Municipal de Caibaté - RS,auto,identidade_ok,ambos,valido,2026-10-28T08:28:33Z,1
+4303400,Caiçara,https://caicara.atende.net/cidadao/,caicara.atende.net,Portal do Cidadão - MUNICÍPIO DE CAIÇARA,manual,dominio_terceiro,ambos,valido,2026-10-28T08:28:39Z,1
+4303509,Camaquã,https://camaqua.atende.net/,camaqua.atende.net,Portal do Cidadão - MUNICÍPIO DE CAMAQUA,manual,dominio_terceiro,ambos,valido,2026-10-28T08:28:44Z,1
+4303558,Camargo,https://pmcamargo.rs.gov.br/,pmcamargo.rs.gov.br,Prefeitura Municipal de Camargo/RS |,auto,identidade_ok,wikidata,valido,2026-10-28T08:28:50Z,1
+4303608,Cambará do Sul,https://www.cambaradosul.rs.gov.br/,cambaradosul.rs.gov.br,Município de Cambará do Sul,auto,identidade_ok,ambos,valido,2026-10-28T08:28:56Z,1
+4303673,Campestre da Serra,https://www.campestredaserra.rs.gov.br/,campestredaserra.rs.gov.br,Home - Prefeitura Municipal de Campestre da Serra,auto,identidade_ok,ambos,valido,2026-10-28T08:29:04Z,1
+4303707,Campina das Missões,https://www.campinadasmissoes.rs.gov.br/,campinadasmissoes.rs.gov.br,Home - Prefeitura Municipal de Campina das Missões,auto,identidade_ok,ambos,valido,2026-10-28T08:29:14Z,1
+4303806,Campinas do Sul,https://www.campinasdosul.rs.gov.br/,campinasdosul.rs.gov.br,Prefeitura Municipal de Campinas do Sul,auto,identidade_ok,ambos,valido,2026-10-28T08:29:22Z,1
+4303905,Campo Bom,https://www.campobom.rs.gov.br/,campobom.rs.gov.br,CAMPO BOM,auto,identidade_ok,ambos,valido,2026-10-28T08:29:30Z,1
+4304002,Campo Novo,https://camponovo.atende.net/,camponovo.atende.net,Portal do Cidadão - MUNICIPIO DE CAMPO NOVO,manual,dominio_terceiro,ambos,valido,2026-10-28T08:29:37Z,1
+4304101,Campos Borges,https://www.camposborges.rs.gov.br/,camposborges.rs.gov.br,Prefeitura Municipal de Campos Borges – Nascente do Progresso!,auto,identidade_ok,ambos,valido,2026-10-28T08:29:45Z,1
+4304200,Candelária,http://portal.candelaria.rs.gov.br,portal.candelaria.rs.gov.br,Portal,manual,titulo_sem_nome,,nao_https,2026-10-28T08:29:51Z,1
+4304309,Cândido Godói,https://www.candidogodoi.rs.gov.br/site,candidogodoi.rs.gov.br,Município de Cândido Godói,auto,identidade_ok,ambos,valido,2026-10-28T08:29:56Z,1
+4304358,Candiota,https://candiota.rs.gov.br/,candiota.rs.gov.br,Prefeitura Municipal de Candiota,auto,identidade_ok,ambos,valido,2026-10-28T08:30:01Z,1
+4304408,Canela,https://www.canela.rs.gov.br/,canela.rs.gov.br,,manual,sem_prefeitura,,valido,2026-10-28T08:30:08Z,1
+4304507,Canguçu,https://www.cangucu.rs.gov.br/,cangucu.rs.gov.br,Prefeitura Municipal de Canguçu - RS,auto,identidade_ok,ambos,valido,2026-10-28T08:30:12Z,1
+4304606,Canoas,https://www.canoas.rs.gov.br/,canoas.rs.gov.br,– Prefeitura Municipal de Canoas,auto,identidade_ok,ambos,valido,2026-10-28T08:30:18Z,1
+4304614,Canudos do Vale,,,,inconclusivo,http_200,,,2026-10-28T08:30:23Z,1
+4304622,Capão Bonito do Sul,https://www.capaobonitodosul.rs.gov.br/,capaobonitodosul.rs.gov.br,Capão Bonito do Sul – Prefeitura Municipal,auto,identidade_ok,ambos,valido,2026-10-28T08:30:29Z,1
+4304630,Capão da Canoa,https://www.capaodacanoa.rs.gov.br/,capaodacanoa.rs.gov.br,Capão da Canoa,auto,identidade_ok,ambos,valido,2026-10-28T08:30:42Z,1
+4304655,Capão do Cipó,https://www.capaodocipo.rs.gov.br/site,capaodocipo.rs.gov.br,Prefeitura Municipal de Capão do Cipó - RS,auto,identidade_ok,ambos,valido,2026-10-28T08:30:48Z,1
+4304663,Capão do Leão,https://www.capaodoleao.rs.gov.br/,capaodoleao.rs.gov.br,Prefeitura Municipal de Capão do Leão,auto,identidade_ok,padrao,valido,2026-10-28T08:30:54Z,1
+4304671,Capivari do Sul,https://capivaridosul.rs.gov.br/,capivaridosul.rs.gov.br,Prefeitura Municipal de Capivari do Sul – Site da Prefeitura Municipal de Capivari do Sul,auto,identidade_ok,ambos,valido,2026-10-28T08:31:06Z,1
+4304689,Capela de Santana,https://www.capeladesantana.rs.gov.br/,capeladesantana.rs.gov.br,Capela de Santana/RS,auto,identidade_ok,ambos,valido,2026-10-28T08:31:13Z,1
+4304697,Capitão,https://www.capitao.rs.gov.br/,capitao.rs.gov.br,Prefeitura Municipal de Capitão,auto,identidade_ok,ambos,valido,2026-10-28T08:31:18Z,1
+4304705,Carazinho,https://www.carazinho.rs.gov.br/,carazinho.rs.gov.br,Portal do Cidadão - MUNICÍPIO DE CARAZINHO/RS,auto,identidade_ok,ambos,valido,2026-10-28T08:31:27Z,1
+4304713,Caraá,https://www.caraa.rs.gov.br/,caraa.rs.gov.br,Prefeitura Municipal de Caraá,auto,identidade_ok,ambos,valido,2026-10-28T08:31:32Z,1
+4304804,Carlos Barbosa,https://www.carlosbarbosa.rs.gov.br/,carlosbarbosa.rs.gov.br,Município de Carlos Barbosa,auto,identidade_ok,ambos,valido,2026-10-28T08:31:37Z,1
+4304853,Carlos Gomes,https://www.carlosgomes.rs.gov.br/site/,carlosgomes.rs.gov.br,Prefeitura Municipal de Carlos Gomes/RS,auto,identidade_ok,ambos,valido,2026-10-28T08:31:45Z,1
+4304903,Casca,https://www.casca.rs.gov.br/,casca.rs.gov.br,Prefeitura Municipal de Casca,auto,identidade_ok,ambos,valido,2026-10-28T08:31:53Z,1
+4304952,Caseiros,https://www.caseiros.rs.gov.br/,caseiros.rs.gov.br,Prefeitura Municipal de Caseiros/RS,auto,identidade_ok,ambos,valido,2026-10-28T08:31:57Z,1
+4305009,Catuípe,https://www.catuipe.rs.gov.br/,catuipe.rs.gov.br,Prefeitura Municipal de CatuûÙpe,auto,identidade_ok,ambos,valido,2026-10-28T08:32:02Z,1
+4305108,Caxias do Sul,https://caxias.rs.gov.br/,caxias.rs.gov.br,Prefeitura de Caxias do Sul,auto,identidade_ok,wikidata,valido,2026-10-28T08:32:08Z,1
+4305116,Centenário,https://www.centenario.rs.gov.br/,centenario.rs.gov.br,Prefeitura Municipal de Centenário,auto,identidade_ok,ambos,valido,2026-10-28T08:32:13Z,1
+4305124,Cerrito,https://www.cerrito.rs.gov.br/,cerrito.rs.gov.br,Prefeitura de Cerrito,auto,identidade_ok,ambos,valido,2026-10-28T08:32:18Z,1
+4305132,Cerro Branco,https://www.pmcerrobranco.rs.gov.br/,pmcerrobranco.rs.gov.br,Prefeitura Municipal de Cerro Branco,auto,identidade_ok,wikidata,valido,2026-10-28T08:32:22Z,1
+4305157,Cerro Grande,https://cerrogrande.rs.gov.br/,cerrogrande.rs.gov.br,Prefeitura Municipal de Cerro Grande,auto,identidade_ok,ambos,valido,2026-10-28T08:32:28Z,1
+4305173,Cerro Grande do Sul,https://www.cerrograndedosul.rs.gov.br/,cerrograndedosul.rs.gov.br,Município de Cerro Grande do Sul – Site oficial!,auto,identidade_ok,ambos,valido,2026-10-28T08:32:36Z,1
+4305207,Cerro Largo,https://www.cerrolargo.rs.gov.br/site,cerrolargo.rs.gov.br,Prefeitura Municipal de Cerro Largo,auto,identidade_ok,ambos,valido,2026-10-28T08:32:44Z,1
+4305306,Chapada,https://www.chapada.rs.gov.br/,chapada.rs.gov.br,Chapada/RS,auto,identidade_ok,ambos,valido,2026-10-28T08:32:49Z,1
+4305355,Charqueadas,https://www.charqueadas.rs.gov.br/,charqueadas.rs.gov.br,Prefeitura de Charqueadas,auto,identidade_ok,ambos,valido,2026-10-28T08:32:54Z,1
+4305371,Charrua,https://www.charrua.rs.gov.br/,charrua.rs.gov.br,Prefeitura de Charrua,auto,identidade_ok,ambos,valido,2026-10-28T08:33:01Z,1
+4305405,Chiapetta,https://chiapetta.rs.gov.br/,chiapetta.rs.gov.br,Prefeitura Municipal de Chiapetta – Poder Executivo,auto,identidade_ok,ambos,valido,2026-10-28T08:33:07Z,1
+4305439,Chuí,https://chui.rs.gov.br/,chui.rs.gov.br,Prefeitura Municipal de Chuí | Gestão 2025-2028,auto,identidade_ok,ambos,valido,2026-10-28T08:33:17Z,1
+4305447,Chuvisca,https://www.chuvisca.rs.gov.br/site,chuvisca.rs.gov.br,Chuvisca - RS,auto,identidade_ok,ambos,valido,2026-10-28T08:33:24Z,1
+4305454,Cidreira,https://cidreira.rs.gov.br/,cidreira.rs.gov.br,Prefeitura de Cidreira,auto,identidade_ok,ambos,valido,2026-10-28T08:33:29Z,1
+4305504,Ciríaco,https://www.ciriaco.rs.gov.br/,ciriaco.rs.gov.br,Home - Prefeitura Municipal de Ciríaco,auto,identidade_ok,ambos,valido,2026-10-28T08:33:36Z,1
+4305587,Colinas,https://colinas.rs.gov.br/,colinas.rs.gov.br,Município de Colinas,auto,identidade_ok,ambos,valido,2026-10-28T08:33:44Z,1
+4305603,Colorado,https://colorado.rs.gov.br/pt_BR,colorado.rs.gov.br,Prefeitura Municipal de Colorado,auto,identidade_ok,ambos,valido,2026-10-28T08:33:55Z,1
+4305702,Condor,https://www.condor.rs.gov.br/,condor.rs.gov.br,Prefeitura Municipal de Condor – Poder Executivo,auto,identidade_ok,ambos,valido,2026-10-28T08:34:04Z,1
+4305801,Constantina,https://constantina.rs.gov.br/,constantina.rs.gov.br,"Prefeitura Municipal de Constantina – RS – Prefeitura Municipal de Constantina, Rua João Mafessoni, 483 – Centro – Constantina – RS – CEP: 99680-000 – Fone: (54) 3363 8100",auto,identidade_ok,ambos,valido,2026-10-28T08:34:15Z,1
+4305835,Coqueiro Baixo,https://coqueirobaixo.rs.gov.br/,coqueirobaixo.rs.gov.br,Prefeitura Municipal de Coqueiro Baixo,auto,identidade_ok,ambos,valido,2026-10-28T08:34:25Z,1
+4305850,Coqueiros do Sul,https://coqueirosdosul.rs.gov.br/,coqueirosdosul.rs.gov.br,Prefeitura Municipal de Coqueiros do Sul,auto,identidade_ok,padrao,valido,2026-10-28T08:34:28Z,1
+4305871,Coronel Barros,https://www.coronelbarros.rs.gov.br/,coronelbarros.rs.gov.br,Município de Coronel Barros,auto,identidade_ok,ambos,valido,2026-10-28T08:34:41Z,1
+4305900,Coronel Bicaco,https://www.coronelbicaco.rs.gov.br/,coronelbicaco.rs.gov.br,,manual,sem_prefeitura,,valido,2026-10-28T08:34:48Z,1
+4305934,Coronel Pilar,https://www.coronelpilar.rs.gov.br/,coronelpilar.rs.gov.br,Município de Coronel Pilar,auto,identidade_ok,ambos,valido,2026-10-28T08:34:52Z,1
+4305959,Cotiporã,https://www.cotipora.rs.gov.br/,cotipora.rs.gov.br,Prefeitura Municipal de Cotiporã/RS,auto,identidade_ok,ambos,valido,2026-10-28T08:34:59Z,1
+4305975,Coxilha,https://www.pmcoxilha.rs.gov.br/,pmcoxilha.rs.gov.br,Prefeitura Municipal de Coxilha/RS,auto,identidade_ok,wikidata,valido,2026-10-28T08:35:03Z,1
+4306007,Crissiumal,https://www.crissiumal.rs.gov.br/,crissiumal.rs.gov.br,Prefeitura Municipal de Crissiumal,auto,identidade_ok,ambos,valido,2026-10-28T08:35:08Z,1
+4306056,Cristal,https://www.cristal.rs.gov.br/,cristal.rs.gov.br,"Prefeitura Municipal de Cristal - União, trabalho e progresso",auto,identidade_ok,ambos,valido,2026-10-28T08:35:21Z,1
+4306072,Cristal do Sul,,,,inconclusivo,http_500,,,2026-10-28T08:35:30Z,1
+4306106,Cruz Alta,https://cruzalta.rs.gov.br/,cruzalta.rs.gov.br,Portal do Cidadão - MUNICIPIO DE CRUZ ALTA/RS,auto,identidade_ok,ambos,invalido,2026-10-28T08:35:34Z,1
+4306130,Cruzaltense,https://www.cruzaltense.rs.gov.br/,cruzaltense.rs.gov.br,Governo Municipal de Cruzaltense,auto,identidade_ok,ambos,valido,2026-10-28T08:35:39Z,1
+4306205,Cruzeiro do Sul,https://cruzeiro.rs.gov.br/,cruzeiro.rs.gov.br,Prefeitura de Cruzeiro do Sul – Prefeitura de Cruzeiro do Sul,auto,identidade_ok,wikidata,valido,2026-10-28T08:35:45Z,1
+4306304,David Canabarro,https://www.davidcanabarro.rs.gov.br/,davidcanabarro.rs.gov.br,Home - Prefeitura Municipal de David Canabarro,auto,identidade_ok,ambos,valido,2026-10-28T08:35:54Z,1
+4306320,Derrubadas,https://derrubadas-rs.com.br/site/,derrubadas-rs.com.br,Municipio de Derrubadas - RS - Página Inicial,auto,identidade_ok,wikidata,valido,2026-10-28T08:36:01Z,1
+4306353,Dezesseis de Novembro,https://www.dezesseisdenovembro.rs.gov.br/site,dezesseisdenovembro.rs.gov.br,Município de Dezesseis de Novembro - RS,auto,identidade_ok,ambos,valido,2026-10-28T08:36:12Z,1
+4306379,Dilermando de Aguiar,https://dilermandodeaguiar.rs.gov.br/,dilermandodeaguiar.rs.gov.br,dilermandodeaguiar.rs.gov.br,auto,identidade_ok,ambos,valido,2026-10-28T08:36:18Z,1
+4306403,Dois Irmãos,https://doisirmaos.rs.gov.br/,doisirmaos.rs.gov.br,Portal do Cidadão - MUNICÍPIO DE DOIS IRMÃOS/RS,auto,identidade_ok,ambos,invalido,2026-10-28T08:36:22Z,1
+4306429,Dois Irmãos das Missões,https://www.doisirmaosdasmissoes.rs.gov.br/,doisirmaosdasmissoes.rs.gov.br,Prefeitura Municipal de Dois Irmãos das Missões – Poder Executivo,auto,identidade_ok,ambos,invalido,2026-10-28T08:36:29Z,1
+4306452,Dois Lajeados,https://www.doislajeados.rs.gov.br/,doislajeados.rs.gov.br,Home - Prefeitura Municipal de Dois Lajeados,auto,identidade_ok,ambos,valido,2026-10-28T08:36:36Z,1
+4306502,Dom Feliciano,https://domfeliciano.rs.gov.br/,domfeliciano.rs.gov.br,Página Inicial - Prefeitura Municipal de Dom Feliciano,auto,identidade_ok,ambos,valido,2026-10-28T08:36:45Z,1
+4306551,Dom Pedro de Alcântara,https://dompedrodealcantara.rs.gov.br/,dompedrodealcantara.rs.gov.br,Prefeitura Municipal de Dom Pedro de Alcântara,auto,identidade_ok,ambos,valido,2026-10-28T08:36:52Z,1
+4306601,Dom Pedrito,https://www.dompedrito.rs.gov.br/,dompedrito.rs.gov.br,Município de Dom Pedrito,auto,identidade_ok,ambos,valido,2026-10-28T08:36:57Z,1
+4306700,Dona Francisca,https://www.donafrancisca.rs.gov.br/,donafrancisca.rs.gov.br,Prefeitura Municipal de Dona Francisca,auto,identidade_ok,ambos,valido,2026-10-28T08:37:03Z,1
+4306734,Doutor Maurício Cardoso,https://www.pdrmcard.com.br/site,pdrmcard.com.br,Prefeitura de Doutor Maurício Cardoso - RS,auto,identidade_ok,wikidata,valido,2026-10-28T08:37:08Z,1
+4306759,Doutor Ricardo,https://doutorricardo.rs.gov.br/,doutorricardo.rs.gov.br,Prefeitura Municipal de Doutor Ricardo,auto,identidade_ok,ambos,valido,2026-10-28T08:37:18Z,1
+4306767,Eldorado do Sul,https://www.eldorado.rs.gov.br/,eldorado.rs.gov.br,Prefeitura Municipal de Eldorado do Sul - RS,auto,identidade_ok,wikidata,valido,2026-10-28T08:37:22Z,1
+4306809,Encantado,https://encantado.rs.gov.br/,encantado.rs.gov.br,Prefeitura Municipal de Encantado,auto,identidade_ok,ambos,valido,2026-10-28T08:37:27Z,1
+4306908,Encruzilhada do Sul,https://www.encruzilhadadosul.rs.gov.br/,encruzilhadadosul.rs.gov.br,Prefeitura de Encruzilhada do Sul - RS,auto,identidade_ok,ambos,valido,2026-10-28T08:37:32Z,1
+4306924,Engenho Velho,https://engenhovelho.rs.gov.br/,engenhovelho.rs.gov.br,ENGENHO VELHO – RS – ENGENHO VELHO – RS,auto,identidade_ok,ambos,valido,2026-10-28T08:37:37Z,1
+4306932,Entre-Ijuís,https://www.entreijuis.rs.gov.br/,entreijuis.rs.gov.br,Prefeitura Municipal de Entre IjuĂ­s,auto,identidade_ok,ambos,valido,2026-10-28T08:37:42Z,1
+4306957,Entre Rios do Sul,https://entreriosdosul.rs.gov.br/,entreriosdosul.rs.gov.br,Prefeitura Municipal de Entre Rios do Sul - Estado do Rio Grande do Sul,auto,identidade_ok,ambos,valido,2026-10-28T08:38:12Z,1
+4306973,Erebango,https://erebango.rs.gov.br/,erebango.rs.gov.br,Página Inicial - Prefeitura Municipal de Erebango,auto,identidade_ok,ambos,valido,2026-10-28T08:38:19Z,1
+4307005,Erechim,https://www.pmerechim.rs.gov.br/,pmerechim.rs.gov.br,Prefeitura Municipal de Erechim,auto,identidade_ok,wikidata,valido,2026-10-28T08:38:26Z,1
+4307054,Ernestina,https://ernestina.rs.gov.br/,ernestina.rs.gov.br,Página Inicial - Ernestina - Prefeitura Municipal,auto,identidade_ok,ambos,valido,2026-10-28T08:38:46Z,1
+4307104,Herval,https://herval.rs.gov.br/,herval.rs.gov.br,Prefeitura de Herval,auto,identidade_ok,ambos,valido,2026-10-28T08:38:50Z,1
+4307203,Erval Grande,https://www.ervalgrande.rs.gov.br/,ervalgrande.rs.gov.br,Município de Erval Grande - RS,auto,identidade_ok,ambos,valido,2026-10-28T08:38:55Z,1
+4307302,Erval Seco,https://www.ervalseco.rs.gov.br/,ervalseco.rs.gov.br,Município de Erval Seco – RS,auto,identidade_ok,ambos,valido,2026-10-28T08:38:59Z,1
+4307401,Esmeralda,https://www.esmeralda.rs.gov.br/,esmeralda.rs.gov.br,Prefeitura de Esmeralda-RS,auto,identidade_ok,ambos,valido,2026-10-28T08:39:07Z,1
+4307450,Esperança do Sul,https://www.esperancadosul.rs.gov.br/site,esperancadosul.rs.gov.br,Esperança do Sul,auto,identidade_ok,ambos,valido,2026-10-28T08:39:12Z,1
+4307500,Espumoso,https://espumoso.rs.gov.br/,espumoso.rs.gov.br,Página Inicial - Espumoso - Prefeitura Municipal,auto,identidade_ok,ambos,valido,2026-10-28T08:39:17Z,1
+4307559,Estação,,,,inconclusivo,sem_dns,,,2026-10-28T08:39:21Z,1
+4307609,Estância Velha,https://estanciavelha.rs.gov.br/,estanciavelha.rs.gov.br,Prefeitura Municipal de Estância Velha,auto,identidade_ok,ambos,valido,2026-10-28T08:39:23Z,1
+4307708,Esteio,https://www.esteio.rs.gov.br/,esteio.rs.gov.br,Portal,manual,sem_prefeitura,,valido,2026-10-28T08:39:30Z,1
+4307807,Estrela,https://estrela.rs.gov.br/,estrela.rs.gov.br,Governo de Estrela,auto,identidade_ok,ambos,invalido,2026-10-28T08:39:34Z,1
+4307815,Estrela Velha,https://www.estrelavelha.rs.gov.br/,estrelavelha.rs.gov.br,,manual,sem_prefeitura,,valido,2026-10-28T08:39:39Z,1
+4307831,Eugênio de Castro,https://eugeniodecastro.rs.gov.br/,eugeniodecastro.rs.gov.br,Prefeitura Municipal de Eugênio de Castro,auto,identidade_ok,padrao,valido,2026-10-28T08:39:42Z,1
+4307864,Fagundes Varela,https://www.fagundesvarela.rs.gov.br/,fagundesvarela.rs.gov.br,Município de Fagundes Varela,auto,identidade_ok,ambos,valido,2026-10-28T08:39:49Z,1
+4307906,Farroupilha,https://www.farroupilha.rs.gov.br/,farroupilha.rs.gov.br,Município de Farroupilha,auto,identidade_ok,ambos,valido,2026-10-28T08:39:54Z,1
+4308003,Faxinal do Soturno,https://www.faxinaldosoturno.rs.gov.br/home,faxinaldosoturno.rs.gov.br,Prefeitura Municipal de Faxinal do Soturno | Município de Faxinal do Soturno,auto,identidade_ok,ambos,valido,2026-10-28T08:39:59Z,1
+4308052,Faxinalzinho,https://www.faxinalzinho.rs.gov.br/,faxinalzinho.rs.gov.br,Prefeitura de Faxinalzinho - RS,auto,identidade_ok,ambos,valido,2026-10-28T08:40:04Z,1
+4308078,Fazenda Vilanova,https://www.fazendavilanova.rs.gov.br/,fazendavilanova.rs.gov.br,Fazenda Vilanova - RS,auto,identidade_ok,ambos,valido,2026-10-28T08:40:09Z,1
+4308102,Feliz,https://www.feliz.rs.gov.br/site/,feliz.rs.gov.br,Prefeitura Municipal de Feliz - Informações e notícias sobre o município,auto,identidade_ok,ambos,valido,2026-10-28T08:40:14Z,1
+4308201,Flores da Cunha,https://www.floresdacunha.rs.gov.br/,floresdacunha.rs.gov.br,Prefeitura Municipal de Flores da Cunha - Home,auto,identidade_ok,ambos,valido,2026-10-28T08:40:19Z,1
+4308250,Floriano Peixoto,https://www.florianopeixoto.rs.gov.br/,florianopeixoto.rs.gov.br,"Prefeitura de Floriano Peixoto - RS | Notícias, Serviços e Transparência",auto,identidade_ok,ambos,valido,2026-10-28T08:40:26Z,1
+4308300,Fontoura Xavier,https://fontouraxavier.rs.gov.br/,fontouraxavier.rs.gov.br,Prefeitura Municipal de Fontoura Xavier,auto,identidade_ok,padrao,valido,2026-10-28T08:40:29Z,1
+4308409,Formigueiro,https://www.formigueiro.rs.gov.br/,formigueiro.rs.gov.br,Prefeitura Municipal de Formigueiro,auto,identidade_ok,ambos,valido,2026-10-28T08:40:37Z,1
+4308433,Forquetinha,https://www.forquetinha.rs.gov.br/,forquetinha.rs.gov.br,Prefeitura Municipal de Forquetinha,auto,identidade_ok,ambos,valido,2026-10-28T08:40:45Z,1
+4308458,Fortaleza dos Valos,https://pmfv.rs.gov.br/,pmfv.rs.gov.br,Prefeitura Municipal de Fortaleza dos Valos,auto,identidade_ok,wikidata,valido,2026-10-28T08:40:50Z,1
+4308508,Frederico Westphalen,https://www.fredericowestphalen-rs.com.br/,fredericowestphalen-rs.com.br,Frederico Westphalen - RS,manual,dominio_terceiro,ambos,valido,2026-10-28T08:40:56Z,1
+4308607,Garibaldi,https://www.garibaldi.rs.gov.br/,garibaldi.rs.gov.br,Home - Prefeitura Municipal de Garibaldi,auto,identidade_ok,ambos,valido,2026-10-28T08:41:01Z,1
+4308656,Garruchos,https://www.garruchos.rs.gov.br/,garruchos.rs.gov.br,Prefeitura Municipal de Garruchos,auto,identidade_ok,ambos,valido,2026-10-28T08:41:04Z,1
+4308706,Gaurama,https://www.gaurama.rs.gov.br/site/,gaurama.rs.gov.br,Prefeitura Municipal de Gaurama/RS,auto,identidade_ok,ambos,valido,2026-10-28T08:41:11Z,1
+4308805,General Câmara,https://generalcamara.rs.gov.br/,generalcamara.rs.gov.br,Município de General Câmara Rio Grande do Sul,manual,camara,,valido,2026-10-28T08:41:19Z,1
+4308854,Gentil,https://www.pmgentil.com.br/,pmgentil.com.br,Prefeitura Municipal de Gentil,auto,identidade_ok,wikidata,valido,2026-10-28T08:41:25Z,1
+4308904,Getúlio Vargas,https://pmgv.rs.gov.br/,pmgv.rs.gov.br,Prefeitura Municipal de Getúlio Vargas,auto,identidade_ok,wikidata,valido,2026-10-28T08:41:34Z,1
+4309001,Giruá,https://www.girua.rs.gov.br/site,girua.rs.gov.br,Giruá,auto,identidade_ok,ambos,valido,2026-10-28T08:41:39Z,1
+4309050,Glorinha,https://glorinha.rs.gov.br/,glorinha.rs.gov.br,Prefeitura de Glorinha - RS,auto,identidade_ok,ambos,valido,2026-10-28T08:41:42Z,1
+4309100,Gramado,https://www.gramado.rs.gov.br/,gramado.rs.gov.br,PREFEITURA DE GRAMADO,auto,identidade_ok,ambos,valido,2026-10-28T08:41:47Z,1
+4309126,Gramado dos Loureiros,https://gramadodosloureiros.rs.gov.br/,gramadodosloureiros.rs.gov.br,Prefeitura Municipal de Gramado dos Loureiros – Administração Municipal,auto,identidade_ok,ambos,valido,2026-10-28T08:41:52Z,1
+4309159,Gramado Xavier,,,,inconclusivo,http_403,,,2026-10-28T08:42:02Z,1
+4309209,Gravataí,https://gravatai.rs.gov.br/,gravatai.rs.gov.br,Município de Gravataí,auto,identidade_ok,ambos,invalido,2026-10-28T08:42:07Z,1
+4309258,Guabiju,https://www.guabiju.rs.gov.br/,guabiju.rs.gov.br,Prefeitura Municipal de Guabiju/RS,auto,identidade_ok,ambos,valido,2026-10-28T08:42:12Z,1
+4309308,Guaíba,https://guaiba.rs.gov.br/,guaiba.rs.gov.br,Portal do Cidadão - MUNICÍPIO DE GUAÍBA,auto,identidade_ok,ambos,invalido,2026-10-28T08:42:16Z,1
+4309407,Guaporé,https://www.guapore.rs.gov.br/,guapore.rs.gov.br,Município de Guaporé,auto,identidade_ok,ambos,valido,2026-10-28T08:42:23Z,1
+4309506,Guarani das Missões,https://www.guaranidasmissoes.rs.gov.br/,guaranidasmissoes.rs.gov.br,Prefeitura Municipal de Guarani das MissĂ”es,auto,identidade_ok,ambos,valido,2026-10-28T08:42:29Z,1
+4309555,Harmonia,https://www.harmonia.rs.gov.br/web/,harmonia.rs.gov.br,Prefeitura Municipal de Harmonia - RS,auto,identidade_ok,ambos,valido,2026-10-28T08:42:35Z,1
+4309571,Herveiras,https://www.herveiras.rs.gov.br/,herveiras.rs.gov.br,Prefeitura Municipal de Herveiras/RS,auto,identidade_ok,ambos,valido,2026-10-28T08:42:41Z,1
+4309605,Horizontina,https://horizontina.atende.net/,horizontina.atende.net,Portal do Cidadão - MUNICIPIO DE HORIZONTINA/RS,manual,dominio_terceiro,ambos,valido,2026-10-28T08:42:46Z,1
+4309654,Hulha Negra,https://hulhanegra.rs.gov.br/,hulhanegra.rs.gov.br,Prefeitura Municipal de Hulha Negra,auto,identidade_ok,ambos,valido,2026-10-28T08:42:58Z,1
+4309704,Humaitá,https://humaita.rs.gov.br/,humaita.rs.gov.br,Principal - Município de Humaitá - RS,auto,identidade_ok,ambos,valido,2026-10-28T08:43:03Z,1
+4309753,Ibarama,https://ibarama.rs.gov.br/,ibarama.rs.gov.br,Prefeitura Municipal de Ibarama - RS,auto,identidade_ok,ambos,valido,2026-10-28T08:43:11Z,1
+4309803,Ibiaçá,https://www.ibiaca.rs.gov.br/,ibiaca.rs.gov.br,Prefeitura Municipal de Ibiaçá/RS,auto,identidade_ok,ambos,valido,2026-10-28T08:43:15Z,1
+4309902,Ibiraiaras,https://www.ibiraiaras.rs.gov.br/,ibiraiaras.rs.gov.br,Ibiraiaras - Prefeitura Municipal,auto,identidade_ok,ambos,valido,2026-10-28T08:43:20Z,1
+4309951,Ibirapuitã,https://ibirapuita.rs.gov.br/,ibirapuita.rs.gov.br,Prefeitura Municipal de Ibirapuitã,auto,identidade_ok,ambos,valido,2026-10-28T08:43:31Z,1
+4310009,Ibirubá,https://ibiruba.rs.gov.br/,ibiruba.rs.gov.br,Inicio - Prefeitura Municipal de Ibirubá,auto,identidade_ok,ambos,valido,2026-10-28T08:43:37Z,1
+4310108,Igrejinha,https://www.igrejinha.rs.gov.br/,igrejinha.rs.gov.br,Prefeitura de Igrejinha,auto,identidade_ok,ambos,valido,2026-10-28T08:43:43Z,1
+4310207,Ijuí,https://www.ijui.rs.gov.br/,ijui.rs.gov.br,Município de Ijuí,auto,identidade_ok,ambos,valido,2026-10-28T08:43:48Z,1
+4310306,Ilópolis,https://www.ilopolis.rs.gov.br/,ilopolis.rs.gov.br,Prefeitura Municipal de Ilópolis,auto,identidade_ok,ambos,valido,2026-10-28T08:43:53Z,1
+4310330,Imbé,https://www.imbe.rs.gov.br/,imbe.rs.gov.br,Portal,manual,sem_prefeitura,,valido,2026-10-28T08:44:03Z,1
+4310363,Imigrante,https://www.imigrante-rs.com.br/,imigrante-rs.com.br,Prefeitura Municipal de Imigrante,manual,multiplos_hosts,ambos,valido,2026-10-28T08:44:08Z,1
+4310405,Independência,https://www.independencia.rs.gov.br/site,independencia.rs.gov.br,Prefeitura Municipal de Independência - RS,auto,identidade_ok,ambos,valido,2026-10-28T08:44:20Z,1
+4310413,Inhacorá,,,,inconclusivo,sem_dns,,,2026-10-28T08:44:43Z,1
+4310439,Ipê,https://www.ipe-rs.com.br/,ipe-rs.com.br,VAI DE BET - Plataforma Oficial de Login no Vaidebet BB no Brasil,manual,titulo_sem_nome,,valido,2026-10-28T08:44:46Z,1
+4310462,Ipiranga do Sul,https://ipirangadosul.rs.gov.br/,ipirangadosul.rs.gov.br,Página Inicial - Prefeitura Municipal de Ipiranga do Sul,auto,identidade_ok,ambos,valido,2026-10-28T08:45:01Z,1
+4310504,Iraí,https://www.irai.rs.gov.br/,irai.rs.gov.br,Município de Iraí,auto,identidade_ok,ambos,valido,2026-10-28T08:45:09Z,1
+4310538,Itaara,https://itaara.rs.gov.br/,itaara.rs.gov.br,Prefeitura de Itaara/RS,auto,identidade_ok,ambos,valido,2026-10-28T08:45:15Z,1
+4310553,Itacurubi,https://itacurubi.rs.gov.br/site,itacurubi.rs.gov.br,Município de Itacurubi - RS | Prefeitura Municipal de Itacurubi - RS,auto,identidade_ok,ambos,valido,2026-10-28T08:45:20Z,1
+4310579,Itapuca,https://www.itapuca.rs.gov.br/,itapuca.rs.gov.br,Prefeitura de Itapuca,auto,identidade_ok,ambos,valido,2026-10-28T08:45:27Z,1
+4310603,Itaqui,https://www.itaqui.rs.gov.br/,itaqui.rs.gov.br,Prefeitura Municipal de Itaqui,auto,identidade_ok,ambos,valido,2026-10-28T08:45:33Z,1
+4310652,Itati,https://www.itati.rs.gov.br/,itati.rs.gov.br,Município de Itati,auto,identidade_ok,ambos,valido,2026-10-28T08:45:39Z,1
+4310702,Itatiba do Sul,https://itatibadosul.rs.gov.br/,itatibadosul.rs.gov.br,Prefeitura de Itatiba do Sul - RS,auto,identidade_ok,padrao,valido,2026-10-28T08:45:42Z,1
+4310751,Ivorá,https://www.ivora.rs.gov.br/home,ivora.rs.gov.br,Prefeitura Municipal de Ivorá | Município de Ivorá,auto,identidade_ok,ambos,valido,2026-10-28T08:45:49Z,1
+4310801,Ivoti,https://www.ivoti.rs.gov.br/,ivoti.rs.gov.br,Ivoti - Cidade das Flores - 2021,auto,identidade_ok,ambos,valido,2026-10-28T08:45:54Z,1
+4310850,Jaboticaba,,,,inconclusivo,sem_dns,,,2026-10-28T08:46:01Z,1
+4310876,Jacuizinho,https://www.jacuizinho.rs.gov.br/,jacuizinho.rs.gov.br,"Prefeitura Municipal de Jacuizinho, RS – Portal oficial da Prefeitura Municipal de Jacuizinho, Rio Grande do Sul",auto,identidade_ok,ambos,valido,2026-10-28T08:46:03Z,1
+4310900,Jacutinga,https://jacutinga.rs.gov.br/,jacutinga.rs.gov.br,Página Inicial - Prefeitura Municipal de Jacutinga,auto,identidade_ok,ambos,valido,2026-10-28T08:46:10Z,1
+4311007,Jaguarão,https://www.jaguarao.rs.gov.br/,jaguarao.rs.gov.br,Prefeitura de Jaguarão,auto,identidade_ok,ambos,valido,2026-10-28T08:46:17Z,1
+4311106,Jaguari,https://www.jaguari.rs.gov.br/,jaguari.rs.gov.br,Prefeitura Municipal de Jaguari,auto,identidade_ok,ambos,valido,2026-10-28T08:46:22Z,1
+4311122,Jaquirana,https://www.jaquirana.rs.gov.br/,jaquirana.rs.gov.br,Município de Jaquirana,auto,identidade_ok,ambos,valido,2026-10-28T08:46:28Z,1
+4311130,Jari,https://www.jari.rs.gov.br/home,jari.rs.gov.br,Home | Município de Jari,auto,identidade_ok,ambos,valido,2026-10-28T08:46:34Z,1
+4311155,Jóia,https://joia.rs.gov.br/,joia.rs.gov.br,Prefeitura Municipal de Jóia,auto,identidade_ok,ambos,valido,2026-10-28T08:46:38Z,1
+4311205,Júlio de Castilhos,https://www.juliodecastilhos.rs.gov.br/,juliodecastilhos.rs.gov.br,Prefeitura Municipal JC,auto,identidade_ok,ambos,valido,2026-10-28T08:46:43Z,1
+4311239,Lagoa Bonita do Sul,https://www.lagoabonita.rs.gov.br/,lagoabonita.rs.gov.br,,manual,titulo_sem_nome,,valido,2026-10-28T08:46:48Z,1
+4311254,Lagoão,https://www.lagoao.rs.gov.br/,lagoao.rs.gov.br,Prefeitura Municipal de Lagoão/RS,auto,identidade_ok,ambos,valido,2026-10-28T08:46:52Z,1
+4311270,Lagoa dos Três Cantos,https://lagoa3cantos.rs.gov.br/,lagoa3cantos.rs.gov.br,Página Inicial - Lagoa dos Três Cantos - Prefeitura Municipal,auto,identidade_ok,wikidata,valido,2026-10-28T08:46:59Z,1
+4311304,Lagoa Vermelha,https://lagoavermelha.rs.gov.br/,lagoavermelha.rs.gov.br,Portal do Cidadão - MUNICÍPIO DE LAGOA VERMELHA,auto,identidade_ok,ambos,valido,2026-10-28T08:47:09Z,1
+4311403,Lajeado,https://www.lajeado.rs.gov.br/,lajeado.rs.gov.br,Portal,manual,sem_prefeitura,,valido,2026-10-28T08:47:14Z,1
+4311429,Lajeado do Bugre,https://lajeadodobugre.rs.gov.br/,lajeadodobugre.rs.gov.br,Prefeitura Municipal de Lajeado do Bugre – Poder Executivo,auto,identidade_ok,ambos,valido,2026-10-28T08:47:21Z,1
+4311502,Lavras do Sul,https://www.lavrasdosul.rs.gov.br/,lavrasdosul.rs.gov.br,Prefeitura Municipal de Lavras do Sul,auto,identidade_ok,ambos,valido,2026-10-28T08:47:29Z,1
+4311601,Liberato Salzano,https://www.liberatosalzano.rs.gov.br/,liberatosalzano.rs.gov.br,,manual,sem_prefeitura,,valido,2026-10-28T08:47:37Z,1
+4311627,Lindolfo Collor,https://www.lindolfocollor.rs.gov.br/,lindolfocollor.rs.gov.br,Home - Prefeitura Municipal de Lindolfo Collor,auto,identidade_ok,ambos,valido,2026-10-28T08:47:42Z,1
+4311643,Linha Nova,https://www.linhanova.rs.gov.br/,linhanova.rs.gov.br,Município de Linha Nova,auto,identidade_ok,ambos,valido,2026-10-28T08:47:51Z,1
+4311700,Machadinho,https://machadinho.rs.gov.br/,machadinho.rs.gov.br,Prefeitura Municipal de Machadinho - Estado do Rio Grande do Sul,auto,identidade_ok,ambos,valido,2026-10-28T08:47:56Z,1
+4311718,Maçambará,https://macambara.atende.net/,macambara.atende.net,Portal do Cidadão - MUNICÍPIO DE MAÇAMBARÁ/RS,manual,dominio_terceiro,ambos,valido,2026-10-28T08:48:02Z,1
+4311734,Mampituba,https://mampituba.rs.gov.br/,mampituba.rs.gov.br,Prefeitura Municipal de Mampituba | RS – Prefeitura Municipal de Mampituba | RS,auto,identidade_ok,ambos,valido,2026-10-28T08:48:08Z,1
+4311759,Manoel Viana,https://www.manoelviana.rs.gov.br/,manoelviana.rs.gov.br,Prefeitura Municipal de Manoel Viana,auto,identidade_ok,ambos,valido,2026-10-28T08:48:15Z,1
+4311775,Maquiné,https://www.maquine.rs.gov.br/,maquine.rs.gov.br,Maquiné/RS,auto,identidade_ok,ambos,valido,2026-10-28T08:48:20Z,1
+4311791,Maratá,https://www.marata.rs.gov.br/site/,marata.rs.gov.br,Prefeitura Municipal de Maratá,auto,identidade_ok,ambos,valido,2026-10-28T08:48:25Z,1
+4311809,Marau,https://www.pmmarau.com.br/,pmmarau.com.br,Prefeitura de Marau (RS) - Inicial,auto,identidade_ok,wikidata,valido,2026-10-28T08:48:30Z,1
+4311908,Marcelino Ramos,https://www.marcelinoramos.rs.gov.br/,marcelinoramos.rs.gov.br,Município de Marcelino Ramos,auto,identidade_ok,ambos,valido,2026-10-28T08:48:35Z,1
+4311981,Mariana Pimentel,https://www.marianapimentel.rs.gov.br/,marianapimentel.rs.gov.br,Prefeitura Municipal de Mariana Pimentel,auto,identidade_ok,ambos,valido,2026-10-28T08:48:42Z,1
+4312005,Mariano Moro,https://marianomoro.rs.gov.br/,marianomoro.rs.gov.br,Prefeitura Municipal de Mariano Moro/RS,auto,identidade_ok,padrao,valido,2026-10-28T08:48:44Z,1
+4312054,Marques de Souza,https://www.marquesdesouza.rs.gov.br/,marquesdesouza.rs.gov.br,Home - Prefeitura de Marques de Souza,auto,identidade_ok,ambos,valido,2026-10-28T08:48:51Z,1
+4312104,Mata,https://mata.rs.gov.br/,mata.rs.gov.br,Prefeitura de Mata/RS – Prefeitura de Mata/RS,auto,identidade_ok,ambos,valido,2026-10-28T08:48:57Z,1
+4312138,Mato Castelhano,https://matocastelhano.rs.gov.br/,matocastelhano.rs.gov.br,Prefeitura Municipal de Mato Castelhano/RS,auto,identidade_ok,padrao,valido,2026-10-28T10:38:07Z,1
+4312153,Mato Leitão,https://matoleitao.rs.gov.br/,matoleitao.rs.gov.br,Prefeitura de Mato Leitão | Prefeitura de Mato Leitão,auto,identidade_ok,ambos,valido,2026-10-28T10:38:12Z,1
+4312179,Mato Queimado,https://www.matoqueimado-rs.com.br/site,matoqueimado-rs.com.br,Prefeitura Municipal de Mato Queimado - RS,auto,identidade_ok,wikidata,valido,2026-10-28T10:38:28Z,1
+4312203,Maximiliano de Almeida,https://www.maximilianodealmeida.rs.gov.br/,maximilianodealmeida.rs.gov.br,Prefeitura Municipal de Maximiliano de Almeida,auto,identidade_ok,ambos,valido,2026-10-28T10:38:46Z,1
+4312252,Minas do Leão,https://www.minasdoleao.rs.gov.br/,minasdoleao.rs.gov.br,Minas do Leão,auto,identidade_ok,ambos,valido,2026-10-28T10:38:50Z,1
+4312302,Miraguaí,https://www.miraguai.rs.gov.br/,miraguai.rs.gov.br,Prefeitura Municipal de Miraguaí,auto,identidade_ok,ambos,valido,2026-10-28T10:38:55Z,1
+4312351,Montauri,https://www.montauri.rs.gov.br/,montauri.rs.gov.br,Município de Montauri,auto,identidade_ok,padrao,valido,2026-10-28T10:38:59Z,1
+4312377,Monte Alegre dos Campos,https://www.montealegredoscampos.rs.gov.br/,montealegredoscampos.rs.gov.br,Home - Prefeitura Municipal de Monte Alegre dos Campos,auto,identidade_ok,ambos,valido,2026-10-28T10:39:10Z,1
+4312385,Monte Belo do Sul,https://www.montebelodosul.rs.gov.br/,montebelodosul.rs.gov.br,Prefeitura Municipal de Monte Belo do Sul - RS,auto,identidade_ok,ambos,valido,2026-10-28T10:39:18Z,1
+4312401,Montenegro,https://www.montenegro.rs.gov.br/,montenegro.rs.gov.br,Página Inicial — Prefeitura de Montenegro,auto,identidade_ok,ambos,valido,2026-10-28T10:39:23Z,1
+4312427,Mormaço,https://www.mormaco.rs.gov.br/,mormaco.rs.gov.br,Prefeitura Municipal de Mormaço/RS - Lugar bom de se Viver!,auto,identidade_ok,padrao,valido,2026-10-28T10:39:26Z,1
+4312443,Morrinhos do Sul,https://morrinhosdosul.rs.gov.br/,morrinhosdosul.rs.gov.br,Prefeitura Municipal de Morrinhos do Sul/RS,auto,identidade_ok,padrao,valido,2026-10-28T10:39:35Z,1
+4312450,Morro Redondo,https://www.morroredondo.rs.gov.br/,morroredondo.rs.gov.br,Prefeitura Municipal de Morro Redondo - RS,auto,identidade_ok,ambos,valido,2026-10-28T10:39:42Z,1
+4312476,Morro Reuter,https://www.morroreuter.rs.gov.br/,morroreuter.rs.gov.br,Município de Morro Reuter,auto,identidade_ok,ambos,valido,2026-10-28T10:39:47Z,1
+4312500,Mostardas,https://www.mostardas.rs.gov.br/,mostardas.rs.gov.br,Mostardas/RS,auto,identidade_ok,ambos,valido,2026-10-28T10:39:52Z,1
+4312609,Muçum,https://mucum.rs.gov.br/,mucum.rs.gov.br,Prefeitura Municipal de Muçum (RS) - Início,auto,identidade_ok,padrao,valido,2026-10-28T10:39:55Z,1
+4312617,Muitos Capões,https://www.muitoscapoes.rs.gov.br/,muitoscapoes.rs.gov.br,Prefeitura Municipal de Muitos Capões.,auto,identidade_ok,ambos,valido,2026-10-28T10:40:03Z,1
+4312625,Muliterno,https://www.muliterno.rs.gov.br/,muliterno.rs.gov.br,Prefeitura Municipal de Muliterno – Prefeitura Municipal,auto,identidade_ok,ambos,valido,2026-10-28T10:40:08Z,1
+4312658,Não-Me-Toque,https://naometoque.rs.gov.br/,naometoque.rs.gov.br,Página Inicial - Poder Executivo de Não-Me-Toque,auto,identidade_ok,ambos,valido,2026-10-28T10:40:15Z,1
+4312674,Nicolau Vergueiro,https://www.nicolauvergueiro.rs.gov.br/,nicolauvergueiro.rs.gov.br,Prefeitura Municipal de Nicolau Vergueiro/RS - PM Nicolau Vergueiro - RS,auto,identidade_ok,ambos,valido,2026-10-28T10:40:30Z,1
+4312708,Nonoai,https://www.nonoai.rs.gov.br/,nonoai.rs.gov.br,Município de Nonoai-RS - Início,auto,identidade_ok,ambos,valido,2026-10-28T10:40:34Z,1
+4312757,Nova Alvorada,https://novaalvorada.rs.gov.br/,novaalvorada.rs.gov.br,Prefeitura Municipal de Nova Alvorada/RS,auto,identidade_ok,padrao,valido,2026-10-28T10:40:39Z,1
+4312807,Nova Araçá,https://www.novaaraca.rs.gov.br/,novaaraca.rs.gov.br,Home - Prefeitura Municipal de Nova Araçá,auto,identidade_ok,ambos,valido,2026-10-28T10:40:47Z,1
+4312906,Nova Bassano,https://novabassano.rs.gov.br/,novabassano.rs.gov.br,Nova Bassano - RS,auto,identidade_ok,ambos,valido,2026-10-28T10:40:56Z,1
+4312955,Nova Boa Vista,https://www.novaboavista.rs.gov.br/pt_BR,novaboavista.rs.gov.br,Prefeitura Municipal de Nova Boa Vista,auto,identidade_ok,ambos,valido,2026-10-28T10:41:01Z,1
+4313003,Nova Bréscia,https://novabrescia.rs.gov.br/,novabrescia.rs.gov.br,Prefeitura Municipal de Nova Bréscia,auto,identidade_ok,padrao,valido,2026-10-28T10:41:06Z,1
+4313011,Nova Candelária,https://www.novacandelaria.rs.gov.br/site,novacandelaria.rs.gov.br,Município de Nova Candelária - RS,auto,identidade_ok,ambos,valido,2026-10-28T10:41:17Z,1
+4313037,Nova Esperança do Sul,https://www.novaesperancadosul.rs.gov.br/site,novaesperancadosul.rs.gov.br,Município de Nova Esperança do Sul,auto,identidade_ok,ambos,valido,2026-10-28T10:41:23Z,1
+4313060,Nova Hartz,https://www.novahartz.rs.gov.br/,novahartz.rs.gov.br,Município de Nova Hartz,auto,identidade_ok,ambos,valido,2026-10-28T10:41:28Z,1
+4313086,Nova Pádua,https://www.novapadua.rs.gov.br/,novapadua.rs.gov.br,Município de Nova Pádua - O Pequeno Paraíso Italiano,auto,identidade_ok,ambos,valido,2026-10-28T10:41:33Z,1
+4313102,Nova Palma,https://www.novapalma.rs.gov.br/home,novapalma.rs.gov.br,Home | Município de Nova Palma,auto,identidade_ok,ambos,valido,2026-10-28T10:41:40Z,1
+4313201,Nova Petrópolis,https://www.novapetropolis.rs.gov.br/,novapetropolis.rs.gov.br,Prefeitura de Nova Petrópolis - Jardim da Serra Gaúcha,auto,identidade_ok,ambos,valido,2026-10-28T10:41:47Z,1
+4313300,Nova Prata,https://novaprata.rs.gov.br/,novaprata.rs.gov.br,Home - Município de Nova Prata,auto,identidade_ok,padrao,valido,2026-10-28T10:41:55Z,1
+4313334,Nova Ramada,https://www.novaramada.rs.gov.br/,novaramada.rs.gov.br,Início - Município de Nova Ramada,auto,identidade_ok,ambos,valido,2026-10-28T10:42:07Z,1
+4313359,Nova Roma do Sul,https://www.novaromadosul.rs.gov.br/,novaromadosul.rs.gov.br,Município de Nova Roma do Sul,auto,identidade_ok,ambos,valido,2026-10-28T10:42:11Z,1
+4313375,Nova Santa Rita,,,,inconclusivo,http_500,,,2026-10-28T10:42:17Z,1
+4313391,Novo Cabrais,https://www.novocabrais.rs.gov.br/,novocabrais.rs.gov.br,Prefeitura Municipal de Novo Cabrais,auto,identidade_ok,ambos,valido,2026-10-28T10:42:20Z,1
+4313409,Novo Hamburgo,https://www.novohamburgo.rs.gov.br/,novohamburgo.rs.gov.br,| Prefeitura Municipal de Novo Hamburgo,auto,identidade_ok,ambos,valido,2026-10-28T10:42:25Z,1
+4313425,Novo Machado,https://www.novomachado.rs.gov.br/site,novomachado.rs.gov.br,Novo Machado - RS,auto,identidade_ok,ambos,valido,2026-10-28T10:42:30Z,1
+4313441,Novo Tiradentes,https://www.novotiradentesrs.com.br/site,novotiradentesrs.com.br,Novo Tiradentes,auto,identidade_ok,ambos,valido,2026-10-28T10:42:35Z,1
+4313466,Novo Xingu,https://www.novoxingu.rs.gov.br/,novoxingu.rs.gov.br,Município de Novo Xingu-RS - Início,auto,identidade_ok,ambos,valido,2026-10-28T10:42:45Z,1
+4313490,Novo Barreiro,https://www.novobarreiro.rs.gov.br/,novobarreiro.rs.gov.br,,manual,sem_prefeitura,,valido,2026-10-28T10:42:51Z,1
+4313508,Osório,,,,inconclusivo,http_403,,,2026-10-28T10:42:56Z,1
+4313607,Paim Filho,https://www.paimfilho.rs.gov.br/,paimfilho.rs.gov.br,Prefeitura Municipal de Paim Filho/RS,auto,identidade_ok,ambos,valido,2026-10-28T10:43:00Z,1
+4313656,Palmares do Sul,https://palmaresdosul.rs.gov.br/novosite/,palmaresdosul.rs.gov.br,Prefeitura Municipal de Palmares do Sul – Site Oficial da Prefeitura de Palmares do Sul,auto,identidade_ok,ambos,valido,2026-10-28T10:43:06Z,1
+4313706,Palmeira das Missões,https://palmeiradasmissoes.atende.net/,palmeiradasmissoes.atende.net,Portal do Cidadão - MUNICÍPIO DE PALMEIRA DAS MISSÕES,manual,dominio_terceiro,ambos,valido,2026-10-28T10:43:20Z,1
+4313805,Palmitinho,,,,inconclusivo,sem_resposta,,,2026-10-28T10:43:33Z,1
+4313904,Panambi,,,,inconclusivo,http_500,,,2026-10-28T10:43:57Z,1
+4313953,Pantano Grande,https://www.pantanogrande.rs.gov.br/,pantanogrande.rs.gov.br,Prefeitura Municipal de Pântano Grande - RS,auto,identidade_ok,ambos,valido,2026-10-28T10:43:59Z,1
+4314001,Paraí,https://www.parai.rs.gov.br/,parai.rs.gov.br,Município de Paraí - RS,auto,identidade_ok,ambos,valido,2026-10-28T10:44:04Z,1
+4314027,Paraíso do Sul,https://www.paraisodosul.rs.gov.br/,paraisodosul.rs.gov.br,Prefeitura Municipal de ParaĂ­so do Sul,auto,identidade_ok,ambos,valido,2026-10-28T10:44:09Z,1
+4314035,Pareci Novo,https://www.parecinovo.rs.gov.br/site/,parecinovo.rs.gov.br,Prefeitura Municipal de Pareci Novo,auto,identidade_ok,ambos,valido,2026-10-28T10:44:16Z,1
+4314050,Parobé,https://parobe.atende.net/,parobe.atende.net,Portal do Cidadão - PREFEITURA MUNICIPAL DE PAROBE/RS,manual,dominio_terceiro,ambos,valido,2026-10-28T10:44:22Z,1
+4314068,Passa Sete,https://www.passasete.rs.gov.br/,passasete.rs.gov.br,,manual,sem_prefeitura,,valido,2026-10-28T10:44:47Z,1
+4314076,Passo do Sobrado,https://passodosobrado.rs.gov.br/,passodosobrado.rs.gov.br,Página Inicial - Prefeitura Municipal de Passo do Sobrado,auto,identidade_ok,ambos,valido,2026-10-28T10:44:52Z,1
+4314100,Passo Fundo,,,,inconclusivo,sem_resposta,,,2026-10-28T10:45:00Z,1
+4314134,Paulo Bento,https://www.paulobento.rs.gov.br/,paulobento.rs.gov.br,Prefeitura Municipal de Paulo Bento/RS,auto,identidade_ok,ambos,valido,2026-10-28T10:45:44Z,1
+4314159,Paverama,https://paverama.rs.gov.br/,paverama.rs.gov.br,Prefeitura Municipal de Paverama,auto,identidade_ok,ambos,valido,2026-10-28T10:45:47Z,1
+4314175,Pedras Altas,https://www.pedrasaltas.rs.gov.br/,pedrasaltas.rs.gov.br,Pedras Altas,manual,sem_prefeitura,,valido,2026-10-28T10:45:52Z,1
+4314209,Pedro Osório,https://www.pedroosorio.rs.gov.br/,pedroosorio.rs.gov.br,Prefeitura Municipal de Pedro Osório,auto,identidade_ok,ambos,valido,2026-10-28T10:46:00Z,1
+4314308,Pejuçara,https://www.pejucara.rs.gov.br/,pejucara.rs.gov.br,Prefeitura Municipal de Pejuçara,auto,identidade_ok,ambos,valido,2026-10-28T10:46:07Z,1
+4314407,Pelotas,https://www.pelotas.rs.gov.br/,pelotas.rs.gov.br,Prefeitura Municipal de Pelotas,auto,identidade_ok,ambos,valido,2026-10-28T10:46:13Z,1
+4314423,Picada Café,https://www.picadacafe.rs.gov.br/,picadacafe.rs.gov.br,Município de Picada Café,auto,identidade_ok,ambos,valido,2026-10-28T10:46:20Z,1
+4314456,Pinhal,https://pinhal.atende.net/,pinhal.atende.net,Portal do Cidadão - MUNICÍPIO DE PINHAL,manual,dominio_terceiro,ambos,valido,2026-10-28T10:46:26Z,1
+4314464,Pinhal da Serra,https://www.pinhaldaserra.rs.gov.br/,pinhaldaserra.rs.gov.br,Prefeitura Municipal de Pinhal da Serra,auto,identidade_ok,ambos,valido,2026-10-28T10:46:33Z,1
+4314472,Pinhal Grande,https://www.pinhalgrande.rs.gov.br/home,pinhalgrande.rs.gov.br,Prefeitura Municipal de Pinhal Grande,auto,identidade_ok,ambos,valido,2026-10-28T10:46:38Z,1
+4314498,Pinheirinho do Vale,https://pinheirinhodovale.rs.gov.br/,pinheirinhodovale.rs.gov.br,Município Pinheirinho do Vale | Nosso povo merece o melhor!,auto,identidade_ok,ambos,valido,2026-10-28T10:46:43Z,1
+4314506,Pinheiro Machado,https://www.pinheiromachado.rs.gov.br/,pinheiromachado.rs.gov.br,Prefeitura Municipal,auto,identidade_ok,ambos,valido,2026-10-28T10:46:49Z,1
+4314548,Pinto Bandeira,https://www.pintobandeira.rs.gov.br/,pintobandeira.rs.gov.br,Prefeitura Municipal de Pinto Bandeira - Município de Pinto Bandeira,auto,identidade_ok,ambos,valido,2026-10-28T10:46:54Z,1
+4314555,Pirapó,https://www.pirapo.rs.gov.br/site,pirapo.rs.gov.br,Prefeitura Municipal de Pirapó - RS,auto,identidade_ok,ambos,valido,2026-10-28T10:47:02Z,1
+4314605,Piratini,https://www.prefeiturapiratini.rs.gov.br/,prefeiturapiratini.rs.gov.br,Prefeitura de Piratini,auto,identidade_ok,wikidata,valido,2026-10-28T10:47:06Z,1
+4314704,Planalto,https://planalto.rs.gov.br/,planalto.rs.gov.br,Prefeitura Municipal de Planalto – Juntos Podemos Mais!,auto,identidade_ok,ambos,valido,2026-10-28T10:47:11Z,1
+4314753,Poço das Antas,https://www.pocodasantas.rs.gov.br/,pocodasantas.rs.gov.br,Home - Prefeitura Municipal de Poço das Antas,auto,identidade_ok,ambos,valido,2026-10-28T10:47:20Z,1
+4314779,Pontão,https://www.pontao.rs.gov.br/,pontao.rs.gov.br,Município de Pontão - Início,auto,identidade_ok,ambos,valido,2026-10-28T10:47:29Z,1
+4314787,Ponte Preta,https://www.pontepreta.rs.gov.br/site/,pontepreta.rs.gov.br,Prefeitura Municipal de Ponte Preta/RS,auto,identidade_ok,ambos,valido,2026-10-28T10:47:35Z,1
+4314803,Portão,https://www.portao.rs.gov.br/,portao.rs.gov.br,Prefeitura de Portão,auto,identidade_ok,ambos,valido,2026-10-28T10:47:43Z,1
+4314902,Porto Alegre,https://prefeitura.poa.br/,prefeitura.poa.br,InûÙcio | Prefeitura de Porto Alegre,auto,identidade_ok,wikidata,valido,2026-10-28T10:47:47Z,1
+4315008,Porto Lucena,https://www.portolucena.rs.gov.br/site,portolucena.rs.gov.br,Prefeitura Municipal de Porto Lucena,auto,identidade_ok,ambos,valido,2026-10-28T10:47:56Z,1
+4315057,Porto Mauá,https://www.portomaua.rs.gov.br/site,portomaua.rs.gov.br,Município de Porto Mauá - RS,auto,identidade_ok,ambos,valido,2026-10-28T10:48:01Z,1
+4315073,Porto Vera Cruz,https://www.portoveracruz.rs.gov.br/site,portoveracruz.rs.gov.br,Prefeitura Municipal de Porto Vera Cruz - RS,auto,identidade_ok,ambos,valido,2026-10-28T10:48:06Z,1
+4315107,Porto Xavier,https://www.portoxavier.rs.gov.br/site,portoxavier.rs.gov.br,Prefeitura Municipal de Porto Xavier,auto,identidade_ok,ambos,valido,2026-10-28T10:48:11Z,1
+4315131,Pouso Novo,https://www.pousonovo.rs.gov.br/,pousonovo.rs.gov.br,Município de Pouso Novo/RS,auto,identidade_ok,ambos,valido,2026-10-28T10:48:16Z,1
+4315149,Presidente Lucena,https://www.presidentelucena.rs.gov.br/,presidentelucena.rs.gov.br,Home - Prefeitura Municipal de Presidente Lucena,auto,identidade_ok,ambos,valido,2026-10-28T10:48:22Z,1
+4315156,Progresso,https://progresso.rs.gov.br/,progresso.rs.gov.br,Prefeitura Municipal de Progresso,auto,identidade_ok,ambos,valido,2026-10-28T10:48:31Z,1
+4315172,Protásio Alves,https://www.protasioalves.rs.gov.br/,protasioalves.rs.gov.br,Prefeitura Municipal de Protásio Alves-RS,auto,identidade_ok,ambos,valido,2026-10-28T10:48:38Z,1
+4315206,Putinga,https://putinga.rs.gov.br/,putinga.rs.gov.br,Prefeitura Municipal de Putinga,auto,identidade_ok,ambos,valido,2026-10-28T10:48:42Z,1
+4315305,Quaraí,https://www.quarai.rs.gov.br/,quarai.rs.gov.br,Prefeitura Municipal de QuaraÍ,auto,identidade_ok,ambos,valido,2026-10-28T10:48:48Z,1
+4315313,Quatro Irmãos,https://www.quatroirmaos.rs.gov.br/,quatroirmaos.rs.gov.br,Prefeitura de Quatro Irmãos - RS,auto,identidade_ok,ambos,valido,2026-10-28T10:48:54Z,1
+4315321,Quevedos,https://quevedos.rs.gov.br/,quevedos.rs.gov.br,Prefeitura Municipal de Quevedos,auto,identidade_ok,ambos,valido,2026-10-28T10:48:59Z,1
+4315354,Quinze de Novembro,https://www.quinzedenovembro.rs.gov.br/,quinzedenovembro.rs.gov.br,,auto,identidade_ok,ambos,valido,2026-10-28T10:49:04Z,1
+4315404,Redentora,https://www.redentora.rs.gov.br/site,redentora.rs.gov.br,Redentora - RS,auto,identidade_ok,ambos,valido,2026-10-28T10:49:09Z,1
+4315453,Relvado,https://relvado.rs.gov.br/,relvado.rs.gov.br,Prefeitura Municipal de Relvado,auto,identidade_ok,ambos,valido,2026-10-28T10:49:16Z,1
+4315503,Restinga Sêca,https://www.restingaseca.rs.gov.br/,restingaseca.rs.gov.br,Prefeitura Municipal de Restinga Sêca,auto,identidade_ok,ambos,valido,2026-10-28T10:49:26Z,1
+4315552,Rio dos Índios,https://www.riodosindios.rs.gov.br/,riodosindios.rs.gov.br,Prefeitura Municipal de Rio dos Índios/RS,auto,identidade_ok,ambos,valido,2026-10-28T10:49:31Z,1
+4315602,Rio Grande,https://www2.riogrande.rs.gov.br/,www2.riogrande.rs.gov.br,Portal,manual,titulo_sem_nome,,valido,2026-10-28T10:49:35Z,1
+4315701,Rio Pardo,https://www.riopardo.rs.gov.br/,riopardo.rs.gov.br,Prefeitura Municipal de Rio Pardo - RS,auto,identidade_ok,ambos,valido,2026-10-28T10:49:40Z,1
+4315750,Riozinho,https://riozinho.rs.gov.br/,riozinho.rs.gov.br,Prefeitura Municipal de Riozinho,auto,identidade_ok,padrao,valido,2026-10-28T10:49:45Z,1
+4315800,Roca Sales,https://www.rocasales.rs.gov.br,rocasales.rs.gov.br,Roca Sales,auto,identidade_ok,ambos,valido,2026-10-28T10:50:01Z,1
+4315909,Rodeio Bonito,https://www.rodeiobonito.rs.gov.br/,rodeiobonito.rs.gov.br,Prefeitura Municipal de Rodeio Bonito,auto,identidade_ok,ambos,valido,2026-10-28T10:50:33Z,1
+4315958,Rolador,https://www.rolador.rs.gov.br/site,rolador.rs.gov.br,Prefeitura Municipal de Rolador - RS,auto,identidade_ok,ambos,valido,2026-10-28T10:50:39Z,1
+4316006,Rolante,https://www.rolante.rs.gov.br/site,rolante.rs.gov.br,ROLANTE - RS,auto,identidade_ok,ambos,valido,2026-10-28T10:50:54Z,1
+4316105,Ronda Alta,https://www.rondaalta.rs.gov.br/site,rondaalta.rs.gov.br,Prefeitura Municipal de Ronda Alta,auto,identidade_ok,ambos,valido,2026-10-28T10:50:59Z,1
+4316204,Rondinha,https://www.rondinha.rs.gov.br/site,rondinha.rs.gov.br,Rondinha,auto,identidade_ok,ambos,valido,2026-10-28T10:51:04Z,1
+4316303,Roque Gonzales,https://www.roquegonzales.rs.gov.br/site,roquegonzales.rs.gov.br,Município de Roque Gonzales,auto,identidade_ok,ambos,valido,2026-10-28T10:51:09Z,1
+4316402,Rosário do Sul,https://rosariodosul.rs.gov.br/,rosariodosul.rs.gov.br,Rosário do Sul - RS,auto,identidade_ok,padrao,valido,2026-10-28T10:51:13Z,1
+4316428,Sagrada Família,https://www.sagradafamilia.rs.gov.br/,sagradafamilia.rs.gov.br,Prefeitura Municipal de Sagrada Família,auto,identidade_ok,ambos,valido,2026-10-28T10:51:24Z,1
+4316436,Saldanha Marinho,https://www.saldanhamarinho.rs.gov.br/,saldanhamarinho.rs.gov.br,,manual,sem_prefeitura,,valido,2026-10-28T10:51:31Z,1
+4316451,Salto do Jacuí,https://www.saltodojacui.rs.gov.br/,saltodojacui.rs.gov.br,Prefeitura de Salto do Jacuí – RS – Capital Gaúcha da Energia Elétrica,auto,identidade_ok,ambos,valido,2026-10-28T10:51:35Z,1
+4316477,Salvador das Missões,https://salvadordasmissoes.rs.gov.br/?pg=principal,salvadordasmissoes.rs.gov.br,Prefeitura de Salvador das Missões - A Capital Missioneira do Cooperativismo,auto,identidade_ok,padrao,valido,2026-10-28T10:51:38Z,1
+4316501,Salvador do Sul,https://www.salvadordosul.rs.gov.br/site/,salvadordosul.rs.gov.br,"Prefeitura Municipal de Salvador do Sul, RS",auto,identidade_ok,ambos,valido,2026-10-28T10:51:47Z,1
+4316600,Sananduva,https://www.sananduva.rs.gov.br/,sananduva.rs.gov.br,Prefeitura Municipal de Sananduva,auto,identidade_ok,ambos,valido,2026-10-28T10:51:52Z,1
+4316709,Santa Bárbara do Sul,https://www.santabarbaradosul.rs.gov.br/site,santabarbaradosul.rs.gov.br,Prefeitura de Santa Bárbara do Sul - RS,auto,identidade_ok,ambos,valido,2026-10-28T10:51:57Z,1
+4316733,Santa Cecília do Sul,https://www.santaceciliadosul.rs.gov.br/,santaceciliadosul.rs.gov.br,Prefeitura Municipal de Santa Cecília do Sul/RS,auto,identidade_ok,ambos,valido,2026-10-28T10:52:02Z,1
+4316758,Santa Clara do Sul,https://www.santaclaradosul.rs.gov.br/,santaclaradosul.rs.gov.br,"Prefeitura Municipal de Santa Clara do Sul | Santa Clara do Sul RS | 615, Av. Emancipação - Centro, Santa Clara do Sul - RS, 95915-000",auto,identidade_ok,ambos,valido,2026-10-28T10:52:07Z,1
+4316808,Santa Cruz do Sul,https://www.santacruz.rs.gov.br/,santacruz.rs.gov.br,"Prefeitura Municipal de Santa Cruz do Sul, RS, Brasil",auto,identidade_ok,wikidata,valido,2026-10-28T10:52:12Z,1
+4316907,Santa Maria,https://www.santamaria.rs.gov.br/,santamaria.rs.gov.br,Prefeitura Municipal de Santa Maria,auto,identidade_ok,ambos,valido,2026-10-28T10:52:17Z,1
+4316956,Santa Maria do Herval,https://www.santamariadoherval.rs.gov.br/,santamariadoherval.rs.gov.br,Home - Prefeitura Municipal de Santa Maria do Herval,auto,identidade_ok,ambos,valido,2026-10-28T10:52:22Z,1
+4316972,Santa Margarida do Sul,https://www.santamargaridadosul.rs.gov.br/,santamargaridadosul.rs.gov.br,Prefeitura Municipal de Santa Margarida do Sul – Bem vindo ao site da Prefeitura Municipal de Santa Margarida do Sul,auto,identidade_ok,ambos,valido,2026-10-28T10:52:32Z,1
+4317004,Santana da Boa Vista,https://www.santanadaboavista.rs.gov.br/,santanadaboavista.rs.gov.br,Prefeitura Municipal de Santana da Boa Vista,auto,identidade_ok,ambos,valido,2026-10-28T10:52:45Z,1
+4317103,Sant'Ana do Livramento,https://sdolivramento.com.br/,sdolivramento.com.br,Sant'Ana do Livramento,manual,sem_prefeitura,,valido,2026-10-28T10:52:50Z,1
+4317202,Santa Rosa,https://prefeitura.santarosa.rs.gov.br/,prefeitura.santarosa.rs.gov.br,Prefeitura Municipal de Santa Rosa/RS – www.santarosa.rs.gov.br,auto,identidade_ok,ambos,valido,2026-10-28T10:53:02Z,1
+4317251,Santa Tereza,https://www.santatereza.rs.gov.br/,santatereza.rs.gov.br,,auto,identidade_ok,ambos,valido,2026-10-28T10:53:08Z,1
+4317301,Santa Vitória do Palmar,https://www.santavitoriadopalmar.rs.gov.br/,santavitoriadopalmar.rs.gov.br,Página Inicial - Prefeitura Municipal de Santa Vitória do Palmar,auto,identidade_ok,ambos,valido,2026-10-28T10:53:13Z,1
+4317400,Santiago,https://www.santiago.rs.gov.br/,santiago.rs.gov.br,Prefeitura de Santiago,auto,identidade_ok,ambos,valido,2026-10-28T10:53:17Z,1
+4317509,Santo Ângelo,https://www.santoangelo.rs.gov.br/,santoangelo.rs.gov.br,Prefeitura Municipal de Santo Ângelo - RS,auto,identidade_ok,ambos,valido,2026-10-28T10:53:22Z,1
+4317558,Santo Antônio do Palma,https://www.pmpalma.com.br/,pmpalma.com.br,PMPALMA,manual,titulo_sem_nome,,valido,2026-10-28T10:53:25Z,1
+4317608,Santo Antônio da Patrulha,https://www.santoantoniodapatrulha.rs.gov.br/,santoantoniodapatrulha.rs.gov.br,Início - Prefeitura SAP,auto,identidade_ok,ambos,valido,2026-10-28T10:53:29Z,1
+4317707,Santo Antônio das Missões,https://www.santoantoniodasmissoes.rs.gov.br/site,santoantoniodasmissoes.rs.gov.br,Prefeitura Municipal de Santo Antônio das Missões - RS,auto,identidade_ok,ambos,valido,2026-10-28T10:53:42Z,1
+4317756,Santo Antônio do Planalto,https://santoantoniodoplanalto.rs.gov.br/,santoantoniodoplanalto.rs.gov.br,Santo Antônio do Planalto,auto,identidade_ok,ambos,valido,2026-10-28T10:53:48Z,1
+4317806,Santo Augusto,https://santoaugusto.rs.gov.br/,santoaugusto.rs.gov.br,Principal 2 - Prefeitura Municipal de Santo AugustoPrefeitura Municipal de Santo Augusto,auto,identidade_ok,ambos,valido,2026-10-28T10:53:56Z,1
+4317905,Santo Cristo,https://www.santocristo.rs.gov.br/site,santocristo.rs.gov.br,Santo Cristo - RS,auto,identidade_ok,ambos,valido,2026-10-28T10:54:02Z,1
+4317954,Santo Expedito do Sul,https://www.santoexpeditodosul.rs.gov.br/,santoexpeditodosul.rs.gov.br,Prefeitura Municipal de Santo Expedito do Sul,auto,identidade_ok,ambos,valido,2026-10-28T10:54:09Z,1
+4318002,São Borja,https://portal.saoborja.rs.gov.br/,portal.saoborja.rs.gov.br,Prefeitura de São Borja - Terra dos Presidentes,auto,identidade_ok,ambos,valido,2026-10-28T10:54:14Z,1
+4318051,São Domingos do Sul,https://www.saodomingosdosul.rs.gov.br/,saodomingosdosul.rs.gov.br,Prefeitura Municipal de São Domingos do Sul/RS,auto,identidade_ok,ambos,valido,2026-10-28T10:54:19Z,1
+4318101,São Francisco de Assis,https://www.saofranciscodeassis.rs.gov.br/,saofranciscodeassis.rs.gov.br,Prefeitura de São Francisco de Assis - RS,auto,identidade_ok,ambos,valido,2026-10-28T10:54:24Z,1
+4318200,São Francisco de Paula,https://www.saofranciscodepaula.rs.gov.br/,saofranciscodepaula.rs.gov.br,Município de São Francisco de Paula,auto,identidade_ok,ambos,valido,2026-10-28T10:54:29Z,1
+4318309,São Gabriel,https://www.saogabriel.rs.gov.br/,saogabriel.rs.gov.br,Prefeitura Municipal de São Gabriel,auto,identidade_ok,ambos,valido,2026-10-28T10:54:34Z,1
+4318408,São Jerônimo,https://www.saojeronimo.rs.gov.br/,saojeronimo.rs.gov.br,Prefeitura Municipal de São Jerônimo,auto,identidade_ok,ambos,valido,2026-10-28T10:54:42Z,1
+4318424,São João da Urtiga,https://saojoaodaurtiga.rs.gov.br/,saojoaodaurtiga.rs.gov.br,Prefeitura Municipal de São João da Urtiga/RS,auto,identidade_ok,padrao,valido,2026-10-28T10:54:45Z,1
+4318432,São João do Polêsine,https://saojoaodopolesine.rs.gov.br/,saojoaodopolesine.rs.gov.br,Prefeitura de São João de Polêsine,auto,identidade_ok,ambos,valido,2026-10-28T10:54:52Z,1
+4318440,São Jorge,https://www.saojorge.rs.gov.br/,saojorge.rs.gov.br,Prefeitura Municipal de São Jorge/RS,auto,identidade_ok,ambos,valido,2026-10-28T10:54:57Z,1
+4318457,São José das Missões,https://saojosedasmissoes.rs.gov.br/,saojosedasmissoes.rs.gov.br,Prefeitura Municipal de São José das Missões – RS – Prefeitura Municipal de São José das Missões Portal da transparência,auto,identidade_ok,ambos,valido,2026-10-28T10:55:02Z,1
+4318465,São José do Herval,https://www.saojosedoherval.rs.gov.br/,saojosedoherval.rs.gov.br,"Prefeitura Municipal de São José do Herval – RS: Portal do Poder Municipal de São José do Herval, Rio Grande do Sul Prefeitura Municipal de São José do Herval – RS",auto,identidade_ok,ambos,valido,2026-10-28T10:55:09Z,1
+4318481,São José do Hortêncio,https://www.saojosedohortencio.rs.gov.br/,saojosedohortencio.rs.gov.br,Home - Prefeitura Municipal de São José do Hortêncio,auto,identidade_ok,ambos,valido,2026-10-28T10:55:15Z,1
+4318499,São José do Inhacorá,https://www.saojosedoinhacora.rs.gov.br/site,saojosedoinhacora.rs.gov.br,Município de São José do Inhacorá - RS,auto,identidade_ok,ambos,valido,2026-10-28T10:55:22Z,1
+4318507,São José do Norte,https://www.saojosedonorte.rs.gov.br/,saojosedonorte.rs.gov.br,Município de São José do Norte,auto,identidade_ok,ambos,valido,2026-10-28T10:55:27Z,1
+4318606,São José do Ouro,https://saojosedoouro.rs.gov.br/,saojosedoouro.rs.gov.br,Prefeitura Municipal de São José do Ouro/RS,auto,identidade_ok,ambos,valido,2026-10-28T10:55:35Z,1
+4318614,São José do Sul,https://www.saojosedosul.rs.gov.br/web/,saojosedosul.rs.gov.br,Prefeitura Municipal de São José do Sul - RS,auto,identidade_ok,ambos,valido,2026-10-28T10:55:40Z,1
+4318622,São José dos Ausentes,https://www.saojosedosausentes.rs.gov.br/,saojosedosausentes.rs.gov.br,Home - São José dos Ausentes,auto,identidade_ok,ambos,valido,2026-10-28T10:55:47Z,1
+4318705,São Leopoldo,https://www.saoleopoldo.rs.gov.br/,saoleopoldo.rs.gov.br,Portal,manual,sem_prefeitura,,valido,2026-10-28T10:55:58Z,1
+4318804,São Lourenço do Sul,https://www.saolourencodosul.rs.gov.br/,saolourencodosul.rs.gov.br,São Lourenço do Sul - RS,auto,identidade_ok,ambos,valido,2026-10-28T10:56:02Z,1
+4318903,São Luiz Gonzaga,https://www.saoluizgonzaga.rs.gov.br/site,saoluizgonzaga.rs.gov.br,Prefeitura Municipal de São Luiz Gonzaga - RS,auto,identidade_ok,ambos,valido,2026-10-28T10:56:07Z,1
+4319000,São Marcos,https://www.saomarcos.rs.gov.br/,saomarcos.rs.gov.br,Município de São Marcos,auto,identidade_ok,ambos,valido,2026-10-28T10:56:12Z,1
+4319109,São Martinho,https://www.saomartinho.rs.gov.br/site,saomartinho.rs.gov.br,Prefeitura Municipal de São Martinho,auto,identidade_ok,ambos,valido,2026-10-28T10:56:18Z,1
+4319125,São Martinho da Serra,https://www.saomartinhodaserra.rs.gov.br/,saomartinhodaserra.rs.gov.br,Prefeitura Municipal de São Martinho da Serra,auto,identidade_ok,ambos,valido,2026-10-28T10:56:23Z,1
+4319158,São Miguel das Missões,,,,inconclusivo,http_503,,,2026-10-28T10:56:30Z,1
+4319208,São Nicolau,https://www.saonicolau.rs.gov.br/site,saonicolau.rs.gov.br,Prefeitura Municipal de São Nicolau - RS - Primeira Querência do Rio Grande,auto,identidade_ok,ambos,valido,2026-10-28T10:56:37Z,1
+4319307,São Paulo das Missões,https://www.saopaulodasmissoes.rs.gov.br/site,saopaulodasmissoes.rs.gov.br,PREFEITURA MUNICIPAL DE SÃO PAULO DAS MISSÕES,auto,identidade_ok,ambos,valido,2026-10-28T10:56:42Z,1
+4319356,São Pedro da Serra,https://www.saopedrodaserra.rs.gov.br/,saopedrodaserra.rs.gov.br,São Pedro da Serra,manual,sem_prefeitura,,valido,2026-10-28T10:56:49Z,1
+4319364,São Pedro das Missões,https://saopedrodasmissoes.rs.gov.br/,saopedrodasmissoes.rs.gov.br,Prefeitura Municipal de São Pedro das Missões – Poder Executivo,auto,identidade_ok,ambos,valido,2026-10-28T10:56:55Z,1
+4319372,São Pedro do Butiá,https://www.saopedrodobutia.rs.gov.br/site,saopedrodobutia.rs.gov.br,Prefeitura Municipal de São Pedro do Butiá,auto,identidade_ok,ambos,valido,2026-10-28T10:57:05Z,1
+4319406,São Pedro do Sul,,,,inconclusivo,sem_dns,,,2026-10-28T10:57:08Z,1
+4319505,São Sebastião do Caí,https://www.saosebastiaodocai.rs.gov.br/,saosebastiaodocai.rs.gov.br,Prefeitura Municipal de Săo Sebastiăo do Caí,auto,identidade_ok,ambos,valido,2026-10-28T10:57:12Z,1
+4319604,São Sepé,https://saosepe.rs.gov.br/,saosepe.rs.gov.br,Prefeitura de São Sepé (RS) | Portal do Município de São Sepé,auto,identidade_ok,ambos,valido,2026-10-28T10:57:18Z,1
+4319703,São Valentim,https://www.saovalentim.rs.gov.br/site/,saovalentim.rs.gov.br,Prefeitura Municipal de São Valentim/RS,auto,identidade_ok,ambos,valido,2026-10-28T10:57:23Z,1
+4319711,São Valentim do Sul,https://www.saovalentimdosul.rs.gov.br/,saovalentimdosul.rs.gov.br,Município de São Valentim do Sul,auto,identidade_ok,ambos,valido,2026-10-28T10:57:29Z,1
+4319737,São Valério do Sul,https://www.saovaleriodosul.rs.gov.br/site,saovaleriodosul.rs.gov.br,Prefeitura Municipal de São Valério do Sul,auto,identidade_ok,ambos,valido,2026-10-28T10:57:38Z,1
+4319752,São Vendelino,https://www.saovendelino.rs.gov.br/site/,saovendelino.rs.gov.br,"Prefeitura Municipal de São Vendelino, RS",auto,identidade_ok,ambos,valido,2026-10-28T10:57:43Z,1
+4319802,São Vicente do Sul,https://saovicentedosul.rs.gov.br/site/,saovicentedosul.rs.gov.br,Prefeitura Municipal de São Vicente do Sul,auto,identidade_ok,ambos,valido,2026-10-28T10:57:49Z,1
+4319901,Sapiranga,https://www.sapiranga.rs.gov.br/,sapiranga.rs.gov.br,Prefeitura de Sapiranga,auto,identidade_ok,ambos,valido,2026-10-28T10:57:57Z,1
+4320008,Sapucaia do Sul,https://www.sapucaiadosul.rs.gov.br/,sapucaiadosul.rs.gov.br,Prefeitura Municipal de Sapucaia do Sul – Prefeitura Municipal de Sapucaia do Sul,auto,identidade_ok,ambos,valido,2026-10-28T10:58:05Z,1
+4320107,Sarandi,https://sarandi.rs.gov.br/,sarandi.rs.gov.br,Prefeitura Municipal de Sarandi/RS – Site Oficial da Prefeitura Municipal de Sarandi/RS,auto,identidade_ok,ambos,valido,2026-10-28T10:58:17Z,1
+4320206,Seberi,https://pmseberi.com.br/,pmseberi.com.br,,manual,titulo_sem_nome,,valido,2026-10-28T10:58:23Z,1
+4320230,Sede Nova,,,,inconclusivo,http_500,,,2026-10-28T10:58:52Z,1
+4320263,Segredo,https://www.segredo.rs.gov.br/,segredo.rs.gov.br,Município de Segredo,auto,identidade_ok,ambos,valido,2026-10-28T10:59:17Z,1
+4320305,Selbach,https://selbach.rs.gov.br/pt_BR,selbach.rs.gov.br,Prefeitura Municipal de Selbach,auto,identidade_ok,ambos,valido,2026-10-28T10:59:23Z,1
+4320321,Senador Salgado Filho,https://senadorsalgadofilho.atende.net/,senadorsalgadofilho.atende.net,Portal do Cidadão - MUNICÍPIO DE SENADOR SALGADO FILHO,manual,dominio_terceiro,ambos,valido,2026-10-28T10:59:31Z,1
+4320354,Sentinela do Sul,https://www.sentineladosul.rs.gov.br/,sentineladosul.rs.gov.br,Home - Prefeitura Municipal de Sentinela do Sul,auto,identidade_ok,ambos,valido,2026-10-28T10:59:40Z,1
+4320404,Serafina Corrêa,https://www.serafinacorrea.rs.gov.br/,serafinacorrea.rs.gov.br,Município de Serafina Corrêa,auto,identidade_ok,ambos,valido,2026-10-28T10:59:46Z,1
+4320453,Sério,https://www.serio.rs.gov.br/,serio.rs.gov.br,Município de Sério,auto,identidade_ok,ambos,valido,2026-10-28T10:59:52Z,1
+4320503,Sertão,https://www.sertao.rs.gov.br/,sertao.rs.gov.br,Prefeitura Municipal de Sertão,auto,identidade_ok,ambos,valido,2026-10-28T11:00:05Z,1
+4320552,Sertão Santana,https://www.sertaosantana.rs.gov.br/,sertaosantana.rs.gov.br,Prefeitura Municipal de Sertão Santana,auto,identidade_ok,ambos,valido,2026-10-28T11:00:12Z,1
+4320578,Sete de Setembro,https://www.setedesetembro.rs.gov.br/site,setedesetembro.rs.gov.br,Prefeitura Municipal de Sete de Setembro - RS,auto,identidade_ok,ambos,valido,2026-10-28T11:00:23Z,1
+4320602,Severiano de Almeida,https://www.severianodealmeida.rs.gov.br/site/,severianodealmeida.rs.gov.br,Prefeitura Municipal de Severiano de Almeida,auto,identidade_ok,ambos,valido,2026-10-28T11:00:30Z,1
+4320651,Silveira Martins,https://www.silveiramartins.rs.gov.br/,silveiramartins.rs.gov.br,Prefeitura Municipal de Silveira Martins,auto,identidade_ok,ambos,valido,2026-10-28T11:00:34Z,1
+4320677,Sinimbu,https://www.sinimbu.rs.gov.br/,sinimbu.rs.gov.br,Município de Sinimbu - RS,auto,identidade_ok,ambos,valido,2026-10-28T11:00:41Z,1
+4320701,Sobradinho,https://www.sobradinho-rs.com.br/,sobradinho-rs.com.br,,manual,titulo_sem_nome,,valido,2026-10-28T11:00:46Z,1
+4320800,Soledade,https://www.soledade.rs.gov.br/,soledade.rs.gov.br,Município de Soledade,auto,identidade_ok,ambos,valido,2026-10-28T11:00:55Z,1
+4320859,Tabaí,https://tabai.rs.gov.br/,tabai.rs.gov.br,Prefeitura Municipal de Tabaí,auto,identidade_ok,ambos,valido,2026-10-28T11:01:00Z,1
+4320909,Tapejara,https://www.tapejara.rs.gov.br/,tapejara.rs.gov.br,Prefeitura Municipal de Tapejara RS,auto,identidade_ok,ambos,valido,2026-10-28T11:01:05Z,1
+4321006,Tapera,https://www.tapera.rs.gov.br/,tapera.rs.gov.br,Prefeitura de Tapera,auto,identidade_ok,ambos,valido,2026-10-28T11:01:09Z,1
+4321105,Tapes,https://www.tapes.rs.gov.br/,tapes.rs.gov.br,Prefeitura de Tapes,auto,identidade_ok,ambos,valido,2026-10-28T11:01:15Z,1
+4321204,Taquara,https://www.taquara.rs.gov.br/,taquara.rs.gov.br,Portal,manual,sem_prefeitura,,valido,2026-10-28T11:01:40Z,1
+4321303,Taquari,https://www.taquari.rs.gov.br/,taquari.rs.gov.br,Prefeitura Municipal de Taquari,auto,identidade_ok,ambos,valido,2026-10-28T11:01:45Z,1
+4321329,Taquaruçu do Sul,https://taquarucudosul.rs.gov.br/,taquarucudosul.rs.gov.br,Prefeitura Municipal de Taquaruçu do Sul,auto,identidade_ok,padrao,valido,2026-10-28T11:01:48Z,1
+4321352,Tavares,https://tavares.rs.gov.br/,tavares.rs.gov.br,Prefeitura Municipal de Tavares - RS,auto,identidade_ok,ambos,valido,2026-10-28T11:01:55Z,1
+4321402,Tenente Portela,https://www.tenenteportela.rs.gov.br/,tenenteportela.rs.gov.br,Prefeitura Municipal de Tenente Portela,auto,identidade_ok,ambos,valido,2026-10-28T11:02:02Z,1
+4321436,Terra de Areia,https://www.terradeareia.rs.gov.br/,terradeareia.rs.gov.br,Terra de Areia/RS,auto,identidade_ok,ambos,valido,2026-10-28T11:02:09Z,1
+4321451,Teutônia,https://teutonia.rs.gov.br/,teutonia.rs.gov.br,Prefeitura Municipal de Teutônia,auto,identidade_ok,ambos,valido,2026-10-28T11:02:13Z,1
+4321469,Tio Hugo,https://tiohugo.rs.gov.br/,tiohugo.rs.gov.br,Página Inicial - Tio Hugo - Prefeitura Municipal,auto,identidade_ok,ambos,valido,2026-10-28T11:02:19Z,1
+4321477,Tiradentes do Sul,https://www.tiradentesdosul.rs.gov.br/site,tiradentesdosul.rs.gov.br,Prefeitura Municipal de Tiradentes do Sul - RS,auto,identidade_ok,ambos,valido,2026-10-28T11:02:25Z,1
+4321493,Toropi,https://toropi.rs.gov.br/,toropi.rs.gov.br,Página Inicial - Prefeitura Municipal de Toropi - RS,auto,identidade_ok,ambos,valido,2026-10-28T11:02:30Z,1
+4321501,Torres,https://torres.rs.gov.br/,torres.rs.gov.br,"Prefeitura de Torres/RS – Site oficial – Turismo, notícias, editais, legislação e todas as informações sobre a cidade de Torres/RS",auto,identidade_ok,ambos,valido,2026-10-28T11:02:37Z,1
+4321600,Tramandaí,https://www.tramandai.rs.gov.br/,tramandai.rs.gov.br,Prefeitura Municipal de Tramandaí,auto,identidade_ok,ambos,invalido,2026-10-28T11:02:43Z,1
+4321626,Travesseiro,https://travesseiro.rs.gov.br/,travesseiro.rs.gov.br,Município de Travesseiro,auto,identidade_ok,ambos,valido,2026-10-28T11:02:47Z,1
+4321634,Três Arroios,https://tresarroios.rs.gov.br/,tresarroios.rs.gov.br,Prefeitura Municipal de Três Arroios – RS – Três Arroios – RS,auto,identidade_ok,ambos,valido,2026-10-28T11:02:53Z,1
+4321667,Três Cachoeiras,https://trescachoeiras.rs.gov.br/,trescachoeiras.rs.gov.br,Prefeitura Municipal de Três Cachoeiras,auto,identidade_ok,ambos,valido,2026-10-28T11:03:03Z,1
+4321709,Três Coroas,https://www.trescoroas.rs.gov.br/,trescoroas.rs.gov.br,Prefeitura Municipal de Três Coroas | trescoroas.rs.gov.br,auto,identidade_ok,ambos,valido,2026-10-28T11:03:07Z,1
+4321808,Três de Maio,https://www.pmtresdemaio.com.br/site,pmtresdemaio.com.br,Prefeitura Municipal de Três de Maio,manual,multiplos_hosts,ambos,valido,2026-10-28T11:03:13Z,1
+4321832,Três Forquilhas,https://www.tresforquilhas.rs.gov.br/,tresforquilhas.rs.gov.br,Três Forquilhas/RS,auto,identidade_ok,ambos,valido,2026-10-28T11:03:24Z,1
+4321857,Três Palmeiras,https://www.trespalmeiras.rs.gov.br/,trespalmeiras.rs.gov.br,Prefeitura Municipal de Três Palmeiras,auto,identidade_ok,ambos,valido,2026-10-28T11:03:28Z,1
+4321907,Três Passos,https://trespassos.rs.gov.br/novo/,trespassos.rs.gov.br,Portal do Município de Três Passos / RS,auto,identidade_ok,padrao,valido,2026-10-28T11:03:34Z,1
+4321956,Trindade do Sul,https://www.trindadedosul.rs.gov.br/,trindadedosul.rs.gov.br,Prefeitura Municipal de Trindade do Sul,auto,identidade_ok,ambos,valido,2026-10-28T11:03:44Z,1
+4322004,Triunfo,https://www.triunfo.rs.gov.br/,triunfo.rs.gov.br,Triunfo/RS,auto,identidade_ok,ambos,valido,2026-10-28T11:03:53Z,1
+4322103,Tucunduva,https://www.tucunduva.rs.gov.br/site,tucunduva.rs.gov.br,TUCUNDUVA,auto,identidade_ok,ambos,valido,2026-10-28T11:03:58Z,1
+4322152,Tunas,https://www.tunas.rs.gov.br/,tunas.rs.gov.br,"Prefeitura Municipal de Tunas, RS – Tunas é um município brasileiro do estado do Rio Grande do Sul.",auto,identidade_ok,ambos,valido,2026-10-28T11:04:03Z,1
+4322186,Tupanci do Sul,https://www.tupancidosul.rs.gov.br/,tupancidosul.rs.gov.br,Prefeitura Municipal de Tupanci do Sul/RS,auto,identidade_ok,ambos,valido,2026-10-28T11:04:08Z,1
+4322202,Tupanciretã,https://www.tupancireta.rs.gov.br/,tupancireta.rs.gov.br,Prefeitura Municipal de Tupanciretã,auto,identidade_ok,ambos,valido,2026-10-28T11:04:13Z,1
+4322251,Tupandi,https://www.tupandi.rs.gov.br/web/,tupandi.rs.gov.br,Prefeitura Municipal de Tupandi,auto,identidade_ok,ambos,valido,2026-10-28T11:04:17Z,1
+4322301,Tuparendi,https://www.tuparendi.rs.gov.br/site,tuparendi.rs.gov.br,Prefeitura Municipal de Tuparendi - RS,auto,identidade_ok,ambos,valido,2026-10-28T11:04:22Z,1
+4322327,Turuçu,https://www.turucu.rs.gov.br/,turucu.rs.gov.br,Prefeitura de Turuçu-RS,auto,identidade_ok,ambos,valido,2026-10-28T11:04:28Z,1
+4322343,Ubiretama,https://www.ubiretama.rs.gov.br/site,ubiretama.rs.gov.br,UBIRETAMA,auto,identidade_ok,ambos,valido,2026-10-28T11:04:33Z,1
+4322350,União da Serra,https://www.uniaodaserra.rs.gov.br/,uniaodaserra.rs.gov.br,Home - Prefeitura Municipal de União da Serra,auto,identidade_ok,ambos,valido,2026-10-28T11:04:37Z,1
+4322376,Unistalda,https://unistalda.rs.gov.br/,unistalda.rs.gov.br,,auto,identidade_ok,ambos,valido,2026-10-28T11:04:47Z,1
+4322400,Uruguaiana,https://www.uruguaiana.rs.gov.br/,uruguaiana.rs.gov.br,Prefeitura Municipal de Uruguaiana/RS,auto,identidade_ok,ambos,valido,2026-10-28T11:04:54Z,1
+4322509,Vacaria,https://www.vacaria.rs.gov.br/,vacaria.rs.gov.br,Prefeitura Municipal de Vacaria,auto,identidade_ok,ambos,valido,2026-10-28T11:04:59Z,1
+4322525,Vale Verde,https://www.valeverde.rs.gov.br/,valeverde.rs.gov.br,Município de Vale Verde,auto,identidade_ok,ambos,valido,2026-10-28T11:05:05Z,1
+4322533,Vale do Sol,https://www.valedosol.rs.gov.br/,valedosol.rs.gov.br,Município de Vale do Sol - RS,auto,identidade_ok,ambos,valido,2026-10-28T11:05:12Z,1
+4322541,Vale Real,https://www.valereal.rs.gov.br/,valereal.rs.gov.br,Vale Real,auto,identidade_ok,ambos,valido,2026-10-28T11:05:17Z,1
+4322558,Vanini,https://pmvanini.rs.gov.br/,pmvanini.rs.gov.br,Home - Prefeitura de Vanini,auto,identidade_ok,wikidata,valido,2026-10-28T11:05:22Z,1
+4322608,Venâncio Aires,https://www.venancioaires.rs.gov.br/,venancioaires.rs.gov.br,PMVA,auto,identidade_ok,ambos,valido,2026-10-28T11:05:29Z,1
+4322707,Vera Cruz,https://www.veracruz.rs.gov.br/,veracruz.rs.gov.br,Vera Cruz / RS,auto,identidade_ok,ambos,valido,2026-10-28T11:05:34Z,1
+4322806,Veranópolis,https://www.veranopolis.rs.gov.br/,veranopolis.rs.gov.br,Veranópolis,auto,identidade_ok,ambos,valido,2026-10-28T11:05:39Z,1
+4322855,Vespasiano Corrêa,https://vespasianocorrea.rs.gov.br/,vespasianocorrea.rs.gov.br,Prefeitura de Vespasiano Corrêa,auto,identidade_ok,ambos,valido,2026-10-28T11:05:43Z,1
+4322905,Viadutos,https://www.viadutos.rs.gov.br/,viadutos.rs.gov.br,Prefeitura de Viadutos - RS,auto,identidade_ok,ambos,valido,2026-10-28T11:05:53Z,1
+4323002,Viamão,https://www.viamao.rs.gov.br/,viamao.rs.gov.br,Prefeitura Municipal Viamão-RS,auto,identidade_ok,ambos,valido,2026-10-28T11:05:59Z,1
+4323101,Vicente Dutra,https://www.vicentedutra.rs.gov.br/,vicentedutra.rs.gov.br,Prefeitura de Vicente Dutra,auto,identidade_ok,ambos,valido,2026-10-28T11:06:03Z,1
+4323200,Victor Graeff,https://victorgraeff.rs.gov.br/,victorgraeff.rs.gov.br,Página Inicial - Victor Graeff,auto,identidade_ok,ambos,valido,2026-10-28T11:06:10Z,1
+4323309,Vila Flores,https://www.vilaflores.rs.gov.br/,vilaflores.rs.gov.br,Home - Prefeitura Municipal de Vila Flores,auto,identidade_ok,ambos,valido,2026-10-28T11:06:17Z,1
+4323358,Vila Lângaro,https://www.vilalangaro.rs.gov.br/,vilalangaro.rs.gov.br,Prefeitura Municipal de Vila Lângaro/RS,auto,identidade_ok,ambos,valido,2026-10-28T11:06:26Z,1
+4323408,Vila Maria,https://www.vilamaria.rs.gov.br/,vilamaria.rs.gov.br,Prefeitura Municipal de Vila Maria/RS,auto,identidade_ok,ambos,valido,2026-10-28T11:06:30Z,1
+4323457,Vila Nova do Sul,https://www.vilanovadosul.rs.gov.br/,vilanovadosul.rs.gov.br,Prefeitura Municipal de Vila Nova do Sul,auto,identidade_ok,ambos,valido,2026-10-28T11:06:35Z,1
+4323507,Vista Alegre,https://www.pmvistaalegre.com.br/,pmvistaalegre.com.br,PREFEITURA MUNICIPAL DE VISTA ALEGRE RS,auto,identidade_ok,wikidata,valido,2026-10-28T11:06:40Z,1
+4323606,Vista Alegre do Prata,https://vistalegredoprata.rs.gov.br/,vistalegredoprata.rs.gov.br,Prefeitura de Vista Alegre do Prata,auto,identidade_ok,wikidata,valido,2026-10-28T11:06:48Z,1
+4323705,Vista Gaúcha,https://www.vistagaucha-rs.com.br/site/index.php/inicio1,vistagaucha-rs.com.br,Prefeitura Municipal de Vista Gaúcha - RS,auto,identidade_ok,wikidata,valido,2026-10-28T11:06:53Z,1
+4323754,Vitória das Missões,https://www.vitoriadasmissoes.rs.gov.br/,vitoriadasmissoes.rs.gov.br,Município de Vitória das Missões,auto,identidade_ok,ambos,valido,2026-10-28T11:07:04Z,1
+4323770,Westfália,https://westfalia.rs.gov.br/site/home,westfalia.rs.gov.br,Westfália,auto,identidade_ok,ambos,valido,2026-10-28T11:07:11Z,1
+4323804,Xangri-lá,https://xangrila.rs.gov.br/,xangrila.rs.gov.br,Prefeitura Municipal de Xangri-Lá / RS,auto,identidade_ok,ambos,valido,2026-10-28T11:07:20Z,1
