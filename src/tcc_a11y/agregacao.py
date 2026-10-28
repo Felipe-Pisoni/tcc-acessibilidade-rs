@@ -35,10 +35,10 @@ def agregar(resultados: list[tuple[str, int | None]]) -> Agregado:
     aplicaveis = contagens["pass"] + contagens["fail"]
     na = contagens["not_applicable"]
     falhas = contagens["fail"]
-    validas = aplicaveis + na
+    denominador = aplicaveis + na
     if contagens["manual"]:
         status = "manual"
-    elif validas == 0:
+    elif denominador == 0:
         status = "error"
     elif na > aplicaveis:
         status = "not_applicable"
@@ -54,8 +54,8 @@ def agregar(resultados: list[tuple[str, int | None]]) -> Agregado:
                  if resultado in ("pass", "fail")]
     return Agregado(
         status=status, n_elementos=float(median(elementos)) if elementos else None,
-        falha_observada=falhas > 0, frequencia_falha=falhas / validas if validas else None,
-        n_validas=validas, n_fail=falhas, n_pass=contagens["pass"], n_na=na,
+        falha_observada=falhas > 0, frequencia_falha=falhas / denominador if denominador else None,
+        n_validas=len(resultados), n_fail=falhas, n_pass=contagens["pass"], n_na=na,
         n_manual=contagens["manual"], n_erro=contagens["error"] + contagens["informative"],
     )
 

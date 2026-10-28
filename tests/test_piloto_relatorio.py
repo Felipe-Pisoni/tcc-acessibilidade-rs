@@ -72,6 +72,7 @@ def test_relatorio_secoes(piloto, cfg):
     caminho = piloto_relatorio.gerar_relatorio(cfg, piloto)
     assert caminho == piloto / "processed/piloto/relatorio.md"
     texto = caminho.read_text(encoding="utf-8")
+    assert "Status:" not in texto
     for trecho in ("R recomendado para o censo: 3", "(a)", "(b)", "0.0000", "1.0000",
                    "Sensibilidade", "Tempos", "Auditorias", "Municípios", "cobertura_ok=0",
                    "dom_instavel", "iframe_dominante", "Erros", "Divergências", "Tentativas"):

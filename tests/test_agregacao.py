@@ -40,9 +40,14 @@ def test_mediana_pass_zero_e_erros_fora_do_denominador():
     assert resultado.n_elementos == 1.5
     assert resultado.frequencia_falha == 0.5
     assert resultado.n_erro == 2
-    assert resultado.n_validas == 2
+    assert resultado.n_validas == 4
     vazio = agregacao.agregar([("manual", None), ("error", None)])
     assert vazio.n_elementos is vazio.frequencia_falha is None
+
+
+def test_n_validas_conta_todas():
+    resultado = agregacao.agregar([("manual", None), ("manual", None), ("error", None)])
+    assert resultado.n_validas == 3
 
 
 def execucao(rodada, status="sucesso", codigo="4314902", **valores):

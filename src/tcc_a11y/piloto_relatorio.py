@@ -222,8 +222,7 @@ def gerar_relatorio(cfg: dict, raiz: Path = Path("data")) -> Path:
     for _, titulo, linhas in ocorrencias:
         partes.extend([f"## {titulo} ({len(linhas)})", _tabela(linhas, colunas_ocorrencias)])
     partes.extend(["## Erros de auditoria", _tabela(erros_auditorias, COLUNAS_AUDITORIAS),
-                   "Os CSVs relatorio_*.csv acompanham as tabelas e preservam o detalhe das execuções e dos pares.",
-                   "Status: DONE"])
+                   "Os CSVs relatorio_*.csv acompanham as tabelas e preservam o detalhe das execuções e dos pares."])
     caminho = pasta / "relatorio.md"
     util.gravar_atomico(caminho, ("\n\n".join(partes) + "\n").encode("utf-8"))
     return caminho
