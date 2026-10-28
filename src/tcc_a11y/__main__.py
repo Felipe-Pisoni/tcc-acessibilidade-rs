@@ -3,9 +3,12 @@
 import argparse
 import os
 import subprocess
+from pathlib import Path
 
 from tcc_a11y.ambiente import AmbienteDivergente, caminho_chrome, conferir_versoes
 from tcc_a11y.config import ConfigInvalida, carregar_config
+from tcc_a11y.municipios import baixar_municipios, linhas_municipios
+from tcc_a11y.util import escrever_csv
 
 
 def main() -> None:
@@ -14,8 +17,18 @@ def main() -> None:
     ambiente = subcomandos.add_parser("ambiente", help="Preparar e conferir ferramentas")
     ambiente.add_argument("--instalar-chrome", action="store_true", help="Instalar o Chrome configurado")
     ambiente.add_argument("--conferir", action="store_true", help="Conferir versões instaladas")
+    subcomandos.add_parser("municipios", help="Baixar a lista de municípios do IBGE")
     argumentos = parser.parse_args()
     try:
+        if argumentos.subcomando == "municipios":
+            dados = baixar_municipios(Path("data/raw"))
+            linhas = linhas_municipios(dados)
+            escrever_csv(
+                Path("data/municipios.csv"), linhas,
+                ["codigo_ibge", "nome", "nome_normalizado"],
+            )
+            print(f"Municípios gravados: {len(linhas)}")
+            return
         cfg = carregar_config()
         if argumentos.instalar_chrome:
             versao = cfg["lighthouse"]["chrome_versao"]
