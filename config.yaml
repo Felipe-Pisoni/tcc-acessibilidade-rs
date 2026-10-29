@@ -12,7 +12,7 @@ descoberta:
   texto_curto_max: 1000
   permitir_destino_privado: false
   padroes_erro: ["pagina nao encontrada", "page not found", "404", "manutencao", "under construction", "index of", "apache2 default page", "it works", "welcome to nginx", "iis windows server", "dominio registrado", "this domain", "suspended", "conta suspensa"]
-  padroes_bloqueio: ["just a moment", "attention required", "captcha", "access denied", "acesso negado"]
+  padroes_bloqueio: ["just a moment", "attention required", "captcha", "access denied", "acesso negado", "not a bot"]
   padroes_so_titulo: ["404"]
 coleta:
   repeticoes_censo: 3
