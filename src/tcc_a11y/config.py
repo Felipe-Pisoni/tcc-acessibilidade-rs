@@ -30,7 +30,17 @@ _CHAVES = {
     "limiares_sensibilidade": dict.fromkeys(("iframe", "dom_variacao")),
     "overlays": None,
     "tradutores_libras": None,
-    "fontes": {"populacao": dict.fromkeys(("tabela", "variavel", "periodo"))},
+    "fontes": {
+        "populacao": dict.fromkeys(("tabela", "variavel", "periodo")),
+        "siconfi": dict.fromkeys((
+            "url", "exercicio", "anexo", "cod_conta", "coluna_bruta",
+            "colunas_deducao", "intervalo_s",
+        )),
+        "idese": dict.fromkeys(("arquivo", "codificacao", "tipo_unidade", "variavel", "ano")),
+    },
+    "analise": dict.fromkeys((
+        "semente", "n_bootstrap", "n_permutacoes", "limites_rho", "subamostra_manual",
+    )),
 }
 
 

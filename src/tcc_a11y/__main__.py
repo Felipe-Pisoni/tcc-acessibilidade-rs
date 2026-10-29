@@ -13,6 +13,7 @@ from tcc_a11y.cobertura import CoberturaDivergente, gerar_esperadas, validar_cob
 from tcc_a11y.coleta import orquestrador
 from tcc_a11y.descoberta import executar
 from tcc_a11y.extracao import extrair
+from tcc_a11y.fontes_municipais import baixar_receitas
 from tcc_a11y.indicios import gerar_indicios
 from tcc_a11y.municipios import baixar_municipios, linhas_municipios
 from tcc_a11y.mapeamento import gerar_mapeamentos
@@ -32,6 +33,7 @@ def main() -> None:
     ambiente.add_argument("--instalar-chrome", action="store_true", help="Instalar o Chrome configurado")
     ambiente.add_argument("--conferir", action="store_true", help="Conferir versões instaladas")
     subcomandos.add_parser("municipios", help="Baixar a lista de municípios do IBGE")
+    subcomandos.add_parser("fontes-receita", help="Baixar receitas municipais do Siconfi")
     descoberta = subcomandos.add_parser("descobrir", help="Sondar candidatos a portais municipais")
     modos = descoberta.add_mutually_exclusive_group()
     modos.add_argument("--ressondar", action="store_true", help="Repetir sondagens inconclusivas elegíveis")
@@ -67,6 +69,11 @@ def main() -> None:
             print(f"Municípios gravados: {len(linhas)}")
             return
         cfg = carregar_config()
+        if argumentos.subcomando == "fontes-receita":
+            raiz = Path("data")
+            codigos = [linha["codigo_ibge"] for linha in ler_csv(raiz / "municipios.csv")]
+            print(f"Receitas gravadas: {baixar_receitas(cfg, codigos, raiz / 'fontes')}")
+            return
         if argumentos.subcomando == "agregar":
             totais = agregar_arquivos(argumentos.fase, cfg)
             print(f"Municípios agregados: {totais['municipios']}; auditorias agregadas: {totais['auditorias']}")

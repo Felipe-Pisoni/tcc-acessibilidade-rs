@@ -46,3 +46,11 @@ overlays: ["userway", "accessibe", "acsbapp", "equalweb", "audioeye"]
 tradutores_libras: ["vlibras", "handtalk", "rybena"]
 fontes:
   populacao: {tabela: 4709, variavel: 93, periodo: 2022}
+  siconfi: {url: "https://apidatalake.tesouro.gov.br/ords/siconfi/tt/dca", exercicio: 2024, anexo: "DCA-Anexo I-C", cod_conta: "RO1.0.0.0.00.0.0", coluna_bruta: "Receitas Brutas Realizadas", colunas_deducao: ["Deduções - FUNDEB", "Outras Deduções da Receita"], intervalo_s: 1}
+  idese: {arquivo: "base_idese.csv", codificacao: "latin-1", tipo_unidade: "Municipio", variavel: "Idese", ano: 2024}
+analise:
+  semente: 20261029
+  n_bootstrap: 10000
+  n_permutacoes: 10000
+  limites_rho: [0.10, 0.30, 0.50]
+  subamostra_manual: 12
