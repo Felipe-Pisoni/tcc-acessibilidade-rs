@@ -1,0 +1,11 @@
+codigo_ibge,quintil_populacao,populacao,justificativa
+4314787,1,1575,um dos 20 menos populosos; plataforma com caminho /site; usa o overlay UserWay
+4302378,1,2096,"portal no atende.net (IPM), domínio oficial redireciona; decidido na revisão manual"
+4307815,2,3070,WordPress; destino de meta refresh decidido na revisão manual
+4323200,2,2780,fornecedor prefonline.com.br (indício nos scripts); classificação automática
+4305124,3,5808,scripts da Lacuna Software; classificação automática
+4301750,3,5889,Joomla; classificação automática
+4301503,4,7149,plataforma sem indício de fornecedor; classificação automática
+4320701,4,14226,WordPress; http trocado por https na revisão manual
+4321204,5,53242,página inicial montada por JavaScript (cookie e recarga); decidida na revisão manual
+4314902,5,1332845,"capital, obrigatória no quintil superior; Drupal em prefeitura.poa.br"
