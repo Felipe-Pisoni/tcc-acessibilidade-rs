@@ -1,0 +1,44 @@
+codigo_ibge,decisao,url,observacao,revisado_em
+4300034,url,https://acegua.atende.net/,acegua.rs.gov.br mostra página da hospedagem e www dá erro do atende.net; portal real no atende.net,2026-10-28
+4300307,aceitar,,domínio oficial redireciona para o atende.net (IPM); portal da prefeitura,2026-10-28
+4300406,aceitar,,domínio oficial do município; responde com o desafio anti-bot Anubis (título Making sure you're not a bot!) em vez do portal; nada de contornar o bloqueio,2026-10-28
+4300901,url,https://www.pmaratiba.rs.gov.br/,pmaratiba.com.br (Wikidata) redireciona para cfo.com.br; portal atual em pmaratiba.rs.gov.br,2026-10-28
+4301206,url,https://www.arroiodotigre.rs.gov.br/site/,domínio oficial redireciona por meta refresh para esta página; portal da prefeitura; mesma página em https com certificado válido,2026-10-28
+4301651,aceitar,,domínio oficial redireciona para o atende.net (IPM); portal da prefeitura,2026-10-28
+4302378,aceitar,,domínio oficial redireciona para o atende.net (IPM); portal da prefeitura,2026-10-28
+4302808,url,https://cacapavadosul.rs.gov.br/,cacapava.rs.gov.br (Wikidata) redireciona por meta refresh para este domínio; a hospedagem mostra Account Suspended desde a descoberta; último snapshot bom no Wayback (06/06/2026) com o título da prefeitura,2026-10-28
+4303400,aceitar,,domínio oficial redireciona para o atende.net (IPM); portal da prefeitura,2026-10-28
+4303509,aceitar,,domínio oficial redireciona para o atende.net (IPM); portal da prefeitura,2026-10-28
+4304002,aceitar,,domínio oficial redireciona para o atende.net (IPM); portal da prefeitura,2026-10-28
+4304200,url,https://portal.candelaria.rs.gov.br/,página inicial carregada por JS (define cookie e recarrega); renderizada é o portal da prefeitura; mesma página em https com certificado válido,2026-10-28
+4304408,url,https://canela.rs.gov.br/sitenovo/,domínio oficial redireciona por meta refresh para esta página; portal da prefeitura,2026-10-28
+4305900,url,https://coronelbicaco.atende.net/cidadao/,domínio oficial redireciona por meta refresh para esta página; portal da prefeitura,2026-10-28
+4307708,aceitar,,página inicial carregada por JS (define cookie e recarrega); renderizada é o portal da prefeitura,2026-10-28
+4307815,url,https://estrelavelha.rs.gov.br/portal/,domínio oficial redireciona por meta refresh para esta página; portal da prefeitura,2026-10-28
+4308508,aceitar,,fredericowestphalen.rs.gov.br redireciona para este domínio; portal da prefeitura,2026-10-28
+4308805,aceitar,,falso positivo do filtro de Câmara: o nome do município contém Câmara,2026-10-28
+4309605,aceitar,,domínio oficial redireciona para o atende.net (IPM); portal da prefeitura,2026-10-28
+4310330,aceitar,,página inicial carregada por JS (define cookie e recarrega); renderizada é o portal da prefeitura,2026-10-28
+4310363,url,https://www.imigrante.rs.gov.br/,mesmo site responde no .com.br e no .rs.gov.br; mantido o .rs.gov.br,2026-10-28
+4310439,url,https://pmipe.rs.gov.br/,ipe-rs.com.br (Wikidata) virou site de apostas e ipe.rs.gov.br é o IPERGS; portal atual em pmipe.rs.gov.br,2026-10-28
+4311239,url,https://lagoabonitadosul.atende.net/,domínio oficial redireciona por meta refresh para esta página; portal da prefeitura,2026-10-28
+4311403,aceitar,,página inicial carregada por JS (define cookie e recarrega); renderizada é o portal da prefeitura,2026-10-28
+4311601,url,https://liberatosalzano.atende.net/,domínio oficial redireciona por meta refresh para esta página; portal da prefeitura,2026-10-28
+4311718,aceitar,,domínio oficial redireciona para o atende.net (IPM); portal da prefeitura,2026-10-28
+4313490,url,https://www.novobarreiro.rs.gov.br/portal/,domínio oficial redireciona por meta refresh para esta página; portal da prefeitura,2026-10-28
+4313706,aceitar,,domínio oficial redireciona para o atende.net (IPM); portal da prefeitura,2026-10-28
+4314050,aceitar,,domínio oficial redireciona para o atende.net (IPM); portal da prefeitura,2026-10-28
+4314068,url,https://passasete.rs.gov.br/portal/,domínio oficial redireciona por meta refresh para esta página; portal da prefeitura; mesma página em https com certificado válido,2026-10-28
+4314175,aceitar,,título só com o nome; texto e domínio oficial confirmam a prefeitura,2026-10-28
+4314456,aceitar,,domínio oficial redireciona para o atende.net (IPM); portal da prefeitura,2026-10-28
+4315602,aceitar,,página inicial carregada por JS (define cookie e recarrega); renderizada é o portal da prefeitura,2026-10-28
+4316436,url,https://saldanhamarinho.prefeitura.rs/,domínio oficial redireciona por meta refresh para esta página; portal da prefeitura (domínio .rs de terceiro),2026-10-28
+4317103,url,https://santanadolivramento.rs.gov.br/,mesmo site responde no .com.br e no .rs.gov.br; mantido o .rs.gov.br,2026-10-28
+4317558,aceitar,,pmpalma.com.br traz Santo Antônio do Palma e a prefeitura no texto; sem .rs.gov.br ativo,2026-10-28
+4318705,aceitar,,página inicial carregada por JS (define cookie e recarrega); renderizada é o portal da prefeitura,2026-10-28
+4319356,aceitar,,título só com o nome; domínio oficial e texto confirmam o município,2026-10-28
+4320206,url,https://seberi.atende.net/,seberi.rs.gov.br e pmseberi.com.br redirecionam por meta refresh até o atende.net; portal da prefeitura,2026-10-28
+4320321,aceitar,,domínio oficial redireciona para o atende.net (IPM); portal da prefeitura,2026-10-28
+4320701,url,https://www.sobradinho.rs.gov.br/portal/,domínio oficial redireciona por meta refresh para esta página; portal da prefeitura; mesma página em https com certificado válido,2026-10-28
+4321204,aceitar,,página inicial carregada por JS (define cookie e recarrega); renderizada é o portal da prefeitura,2026-10-28
+4321808,url,https://www.tresdemaio.rs.gov.br/site,mesmo site responde no .com.br e no .rs.gov.br; mantido o .rs.gov.br,2026-10-28
