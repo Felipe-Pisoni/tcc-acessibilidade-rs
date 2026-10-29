@@ -7,6 +7,7 @@ import sys
 from pathlib import Path
 
 from tcc_a11y.agregacao import agregar_arquivos
+from tcc_a11y.analise.executar import executar_analise
 from tcc_a11y.ambiente import AmbienteDivergente, caminho_chrome, conferir_versoes
 from tcc_a11y.config import ConfigInvalida, carregar_config
 from tcc_a11y.cobertura import CoberturaDivergente, gerar_esperadas, validar_cobertura
@@ -56,6 +57,8 @@ def main() -> None:
     extracao.add_argument("--fase", choices=("piloto", "censo"), required=True)
     agregacao = subcomandos.add_parser("agregar", help="Agregar tabelas de execuções e auditorias")
     agregacao.add_argument("--fase", choices=("piloto", "censo"), required=True)
+    analise = subcomandos.add_parser("analisar", help="Gerar tabelas e figuras da análise municipal")
+    analise.add_argument("--fase", choices=("piloto", "censo"), required=True)
     subcomandos.add_parser("piloto-relatorio", help="Gerar relatório e recomendação do piloto")
     argumentos = parser.parse_args()
     try:
@@ -69,6 +72,9 @@ def main() -> None:
             print(f"Municípios gravados: {len(linhas)}")
             return
         cfg = carregar_config()
+        if argumentos.subcomando == "analisar":
+            print(executar_analise(argumentos.fase, cfg))
+            return
         if argumentos.subcomando == "fontes-receita":
             raiz = Path("data")
             codigos = [linha["codigo_ibge"] for linha in ler_csv(raiz / "municipios.csv")]
