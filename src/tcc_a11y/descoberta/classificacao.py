@@ -90,6 +90,13 @@ def aplicar_revisao(portal: dict, revisao: dict | None, sondagens: list[dict]) -
         resultado.update(status_validacao="manual", motivo="revisado")
     elif decisao == "sem_site":
         resultado.update(url_coleta="", status_validacao="sem_site", motivo="revisado")
+    elif decisao == "confirmado":
+        url = revisao["url"]
+        resultado.update(
+            url_coleta=url, host_esperado=host_sem_www(urlsplit(url).hostname),
+            titulo_descoberta="", tls_status="",
+            status_validacao="manual", motivo="revisado_confirmado",
+        )
     elif decisao == "url":
         url = revisao["url"]
         correspondentes = [
@@ -139,7 +146,8 @@ def gerar_portais(
 
 def fila_revisao(portais: list[dict], cfg: dict) -> list[dict]:
     return [portal for portal in portais if (
-        portal["status_validacao"] == "manual" and portal["motivo"] != "revisado"
+        portal["status_validacao"] == "manual"
+        and portal["motivo"] not in {"revisado", "revisado_confirmado"}
     ) or (
         portal["status_validacao"] == "inconclusivo"
         and int(portal["n_sondagens"]) >= cfg["descoberta"]["max_sondagens"]
@@ -148,5 +156,6 @@ def fila_revisao(portais: list[dict], cfg: dict) -> list[dict]:
 
 def elegivel_coleta(portal: dict) -> bool:
     return portal["status_validacao"] == "auto" or (
-        portal["status_validacao"] == "manual" and portal["motivo"] == "revisado"
+        portal["status_validacao"] == "manual"
+        and portal["motivo"] in {"revisado", "revisado_confirmado"}
     )

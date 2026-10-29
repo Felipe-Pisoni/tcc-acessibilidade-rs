@@ -174,6 +174,38 @@ def test_revisao_url_sem_resposta(cfg, status, arquivo):
     assert fila_revisao([resultado], cfg) == [resultado]
 
 
+def test_revisao_confirmado_inconclusivo(cfg):
+    portal = classificar_linhas(cfg)
+    original = portal.copy()
+    revisao = {"decisao": "confirmado", "url": "https://www.Ijui.rs.gov.br/"}
+    resultado = aplicar_revisao(portal, revisao, [])
+    assert resultado["url_coleta"] == "https://www.Ijui.rs.gov.br/"
+    assert resultado["host_esperado"] == "ijui.rs.gov.br"
+    assert resultado["status_validacao"] == "manual"
+    assert resultado["motivo"] == "revisado_confirmado"
+    assert resultado["titulo_descoberta"] == ""
+    assert resultado["tls_status"] == ""
+    assert elegivel_coleta(resultado) is True
+    assert fila_revisao([resultado], cfg) == []
+    assert portal == original
+    assert resultado is not portal
+
+
+def test_revisao_confirmado_ignora_sondagens(cfg):
+    portal = classificar_linhas(cfg, sondagem())
+    revisao = {"decisao": "confirmado", "url": "https://www.Ijui.rs.gov.br/"}
+    linha = sondagem(origem="revisao", candidato_url="https://www.Ijui.rs.gov.br/")
+    resultado = aplicar_revisao(portal, revisao, [linha])
+    assert resultado["url_coleta"] == "https://www.Ijui.rs.gov.br/"
+    assert resultado["host_esperado"] == "ijui.rs.gov.br"
+    assert resultado["status_validacao"] == "manual"
+    assert resultado["motivo"] == "revisado_confirmado"
+    assert resultado["titulo_descoberta"] == ""
+    assert resultado["tls_status"] == ""
+    assert elegivel_coleta(resultado) is True
+    assert fila_revisao([resultado], cfg) == []
+
+
 def test_revisao_aceitar_inconclusivo_falha(cfg):
     portal = classificar_linhas(cfg)
     with pytest.raises(ValueError, match="4310207"):
@@ -198,12 +230,14 @@ def test_fila_revisao(cfg):
         {"status_validacao": "inconclusivo", "motivo": "sem_dns", "n_sondagens": "1"},
         {"status_validacao": "auto", "motivo": "identidade_ok", "n_sondagens": "3"},
         {"status_validacao": "sem_site", "motivo": "revisado", "n_sondagens": "3"},
+        {"status_validacao": "manual", "motivo": "revisado_confirmado", "n_sondagens": "1"},
     ]
     assert fila_revisao(portais, cfg) == [portais[0], portais[2]]
 
 
 @pytest.mark.parametrize("status, motivo, esperado", [
     ("auto", "identidade_ok", True), ("manual", "revisado", True),
+    ("manual", "revisado_confirmado", True),
     ("manual", "revisado_sem_sondagem", False), ("manual", "revisado_sem_resposta", False),
     ("manual", "bloqueio", False), ("inconclusivo", "sem_dns", False),
     ("sem_site", "revisado", False),

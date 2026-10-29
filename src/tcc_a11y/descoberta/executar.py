@@ -46,9 +46,9 @@ def _revisoes(raiz: Path) -> list[dict]:
     problemas = []
     for numero, linha in enumerate(linhas, 2):
         codigo = linha["codigo_ibge"]
-        if linha["decisao"] not in {"aceitar", "url", "sem_site"}:
+        if linha["decisao"] not in {"aceitar", "url", "sem_site", "confirmado"}:
             problemas.append(f"linha {numero}: decisão desconhecida: {linha['decisao']!r}")
-        if linha["decisao"] == "url":
+        if linha["decisao"] in {"url", "confirmado"}:
             try:
                 url = urlsplit(linha["url"])
                 valida = url.scheme.lower() in {"http", "https"} and bool(url.hostname)

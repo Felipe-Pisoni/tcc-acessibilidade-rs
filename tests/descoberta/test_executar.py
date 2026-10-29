@@ -120,6 +120,14 @@ def test_revisao_invalida_lista_problemas(ambiente):
     assert all(trecho in mensagem for trecho in ("decisão", "URL", "inexistente", "repetido"))
 
 
+def test_revisao_confirmado_valida_url(ambiente):
+    revisar(ambiente, decisao="confirmado", url="exemplo.com")
+    with pytest.raises(ValueError, match="URL inválida"):
+        executar._revisoes(ambiente)
+    revisar(ambiente, decisao="confirmado", url="https://ijui.rs.gov.br/")
+    assert len(executar._revisoes(ambiente)) == 1
+
+
 def test_descobrir_grava_por_municipio_e_consolida(cfg, ambiente):
     resultado = rodar(cfg, ambiente)
     linhas = ler_csv(ambiente / "sondagens.csv")
@@ -302,7 +310,13 @@ def test_revisadas_nao_repete(cfg, ambiente):
     assert rodar(cfg, ambiente, modo="revisadas", sondar_fn=lambda *args: pytest.fail("Revisão já sondada")) == {"municipios": 0, "linhas": 0}
 
 
-@pytest.mark.parametrize("decisao", ["sem_site", "url"])
+def test_revisadas_ignora_confirmado(cfg, ambiente):
+    revisar(ambiente, decisao="confirmado", url="https://ijui.rs.gov.br/")
+    assert rodar(cfg, ambiente, modo="revisadas",
+                 sondar_fn=lambda *args: pytest.fail("confirmado não é sondado")) == {"municipios": 0, "linhas": 0}
+
+
+@pytest.mark.parametrize("decisao", ["sem_site", "url", "confirmado"])
 def test_ressondar_respeita_revisao(cfg, ambiente, decisao):
     rodar(cfg, ambiente)
     revisar(ambiente, decisao=decisao)
