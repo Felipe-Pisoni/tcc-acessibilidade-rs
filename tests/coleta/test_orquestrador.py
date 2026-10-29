@@ -296,6 +296,43 @@ def test_portais_congelado_ignora_revisao_posterior(tmp_path, cfg):
     assert antes['4310207'].titulo_descoberta == 'Prefeitura de Ijuí'
 
 
+def test_retomada_repara_manifesto_antes_de_congelar(tmp_path, cfg, monkeypatch):
+    from tcc_a11y.coleta import orquestrador as o
+
+    cfg["coleta"].update(repeticoes_censo=1, rodadas_reposicao_max=0)
+    monkeypatch.setattr(o, "conferir_versoes", lambda cfg: {})
+    monkeypatch.setattr(o, "validar_cobertura", lambda cfg: None)
+    monkeypatch.setattr(o, "carregar_esperadas", lambda: {"executadas": ["image-alt"]})
+    portais = [dict(codigo_ibge="4310207", nome="Ijuí",
+                    url_coleta="https://ijui.rs.gov.br/", host_esperado="ijui.rs.gov.br",
+                    titulo_descoberta="Prefeitura de Ijuí", status_validacao="auto", motivo="")]
+    util.escrever_csv(tmp_path / "portais.csv", portais, list(portais[0]))
+    congelado, _ = o.congelar_portais("censo", tmp_path)
+    antes = congelado.read_bytes()
+    caminho = tmp_path / "manifest.csv"
+    linha = dict.fromkeys(manifesto.COLUNAS_MANIFESTO, "")
+    linha.update(fase="censo", id_execucao="censo_4310207_r1_t1", codigo_ibge="4310207",
+                 rodada=1, tentativa=1, status="sucesso", conta_tentativa=1, recuperado=0)
+    manifesto.acrescentar(caminho, linha)
+    linha.update(id_execucao="censo_4310207_r2_t1", rodada=2, mensagem_erro="Município")
+    manifesto.acrescentar(caminho, linha)
+    dados = caminho.read_bytes()
+    corte = dados.index("Município".encode("utf-8")) + len(b"Munic") + 1
+    assert dados[corte - 1] == 0xC3
+    caminho.write_bytes(dados[:corte])
+    portais[0]["url_coleta"] = "https://outra.rs.gov.br/"
+    util.escrever_csv(tmp_path / "portais.csv", portais, list(portais[0]))
+
+    def executar(*args):
+        pytest.fail("Execução já concluída foi repetida")
+
+    relogio = Relogio()
+    assert o.coletar("censo", cfg, tmp_path, executar, relogio.dormir, relogio.agora)["sucesso"] == 1
+    assert len(manifesto.ler(caminho)) == 1
+    assert "UTF-8 incompleto" in (tmp_path / "manifest_reparos.log").read_text(encoding="utf-8")
+    assert congelado.read_bytes() == antes
+
+
 def test_piloto_invalido_aborta(tmp_path, cfg, monkeypatch):
     from tcc_a11y.coleta import orquestrador as o
 

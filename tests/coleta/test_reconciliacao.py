@@ -277,6 +277,48 @@ def test_reconcilia_limpeza_confirmada_e_aviso(estado, monkeypatch, capsys):
     assert "Aviso" in capsys.readouterr().err
 
 
+def test_quarentena_falha_sem_id_duplicado(estado, monkeypatch, capsys):
+    from tcc_a11y.coleta import reconciliacao
+
+    criar, reconciliar, trabalho, caminho, *_ = estado
+    criar(1)
+    original = reconciliacao._quarentena
+
+    def ocupada(*args):
+        raise PermissionError("ocupado")
+
+    monkeypatch.setattr(reconciliacao, "_quarentena", ocupada)
+    totais = reconciliar()
+    assert totais["incompletas"] == 1
+    assert totais["corrompidas"] == 0
+    linha, = manifesto.ler(caminho)
+    assert linha["codigo_erro"] == "INTERROMPIDA"
+    assert "Aviso" in capsys.readouterr().err
+    monkeypatch.setattr(reconciliacao, "_quarentena", original)
+    assert reconciliar()["limpas"] == 1
+    assert len(manifesto.ler(caminho)) == 1
+    assert not trabalho.exists()
+
+
+def test_excecao_depois_da_linha_sem_duplicar(estado, monkeypatch, capsys):
+    from tcc_a11y.coleta import reconciliacao
+
+    criar, reconciliar, _, caminho, raw, _ = estado
+    criar(5)
+
+    def falhar(*args):
+        raise RuntimeError("erro depois da linha")
+
+    monkeypatch.setattr(reconciliacao, "_apagar", falhar)
+    reconciliar()
+    linha, = manifesto.ler(caminho)
+    assert linha["status"] == "sucesso"
+    arquivo = raw.parent / linha["arquivo_json"]
+    assert arquivo.exists()
+    assert util.sha256_arquivo(arquivo) == linha["sha256_json"]
+    assert "erro depois da linha" in capsys.readouterr().err
+
+
 def test_manifesto_mensagem_com_quebra_preservada(tmp_path):
     from tcc_a11y.coleta.reconciliacao import reparar_manifesto
     caminho = tmp_path / 'manifest.csv'

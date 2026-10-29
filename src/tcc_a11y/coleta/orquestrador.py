@@ -136,9 +136,9 @@ def _coletar(fase, cfg, raiz, executar, dormir, agora) -> dict:
     with prevenir_suspensao():
         conferir_versoes(cfg)
         validar_cobertura(cfg)
+        reparar_manifesto(caminho_manifesto)
         itens = itens_base(fase, cfg, raiz)
         _, resumo = congelar_portais(fase, raiz)
-        reparar_manifesto(caminho_manifesto)
         contexto = {
             "semente_ordem": semente + 1, "sha256_portais": resumo,
             "esperadas": frozenset(carregar_esperadas()["executadas"]),

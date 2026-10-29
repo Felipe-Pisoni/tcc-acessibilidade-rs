@@ -1,11 +1,76 @@
 """Proteção da limpeza de processos pela pasta exclusiva da execução."""
 
 import os
+from pathlib import Path
 from unittest.mock import MagicMock
 
 import pytest
 
 from tcc_a11y.coleta import lighthouse_cli
+
+
+def test_mata_processo_por_caminho_relativo(tmp_path, monkeypatch):
+    monkeypatch.chdir(tmp_path)
+    relativa = Path("data/raw/piloto/4310207/_trabalho/piloto_4310207_r1_t1")
+    pasta = tmp_path / relativa
+    pasta.mkdir(parents=True)
+    argumentos = ["node", "node_modules/lighthouse/cli/index.js", "https://ijui.rs.gov.br/",
+                  f"--output-path={relativa / 'lhr.json'}", f"-GA={relativa / 'artefatos'}"]
+    alvo, vizinho, absoluto, alheio = [MagicMock() for _ in range(4)]
+    alvo.info = {"cmdline": argumentos}
+    vizinho.info = {"cmdline": [a.replace("piloto_4310207_r1_t1", "piloto_4310207_r1_t12")
+                               for a in argumentos]}
+    absoluto.info = {"cmdline": ["chrome.exe", f"--user-data-dir={pasta / 'tmp' / 'lighthouse.1'}"]}
+    alheio.info = {"cmdline": ["node", "outro.js", "--output-path=lhr.json"]}
+    monkeypatch.setattr(lighthouse_cli.psutil, "process_iter", lambda *args: [alvo, vizinho, absoluto, alheio])
+    esperados = []
+    monkeypatch.setattr(lighthouse_cli, "_esperar_processos", esperados.append)
+    lighthouse_cli._matar_processos_temporarios(str(pasta.resolve()))
+    alvo.kill.assert_called_once_with()
+    absoluto.kill.assert_called_once_with()
+    vizinho.kill.assert_not_called()
+    alheio.kill.assert_not_called()
+    assert esperados == [[alvo, absoluto]]
+
+
+def test_apagar_some_no_meio_retenta(tmp_path, monkeypatch):
+    pasta = tmp_path / "trabalho"
+    pasta.mkdir()
+    (pasta / "dados.txt").write_text("teste", encoding="utf-8")
+    original = lighthouse_cli.shutil.rmtree
+    chamadas = []
+    esperas = []
+
+    def apagar(caminho):
+        chamadas.append(caminho)
+        if len(chamadas) == 1:
+            raise FileNotFoundError
+        original(caminho)
+
+    monkeypatch.setattr(lighthouse_cli.shutil, "rmtree", apagar)
+    monkeypatch.setattr(lighthouse_cli.time, "sleep", esperas.append)
+    assert lighthouse_cli.apagar_com_retentativas(pasta, tentativas=3, espera_s=0.5)
+    assert len(chamadas) == 2
+    assert esperas == [0.5]
+
+
+def test_apagar_pasta_sumida_nao_espera(tmp_path, monkeypatch):
+    pasta = tmp_path / "trabalho"
+    pasta.mkdir()
+    original = lighthouse_cli.shutil.rmtree
+    chamadas = []
+    esperas = []
+
+    def apagar(caminho):
+        chamadas.append(caminho)
+        original(caminho)
+        raise FileNotFoundError
+
+    monkeypatch.setattr(lighthouse_cli.shutil, "rmtree", apagar)
+    monkeypatch.setattr(lighthouse_cli.time, "sleep", esperas.append)
+    assert lighthouse_cli.apagar_com_retentativas(pasta, tentativas=3, espera_s=0.5)
+    assert len(chamadas) == 1
+    assert esperas == []
 
 
 def test_apaga_caminho_longo(tmp_path):

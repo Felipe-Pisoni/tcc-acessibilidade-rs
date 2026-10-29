@@ -221,10 +221,13 @@ def reconciliar(
                 linha = linha_manifesto(item, avaliacao, None, info_segura, {}, contexto_item, cfg)
                 linha["recuperado"] = 1
                 manifesto.acrescentar(caminho_manifesto, linha)
+                ids.add(item.id_execucao)
                 destino = raiz_raw / "_quarentena" / fase / item.codigo_ibge
-                for final in finais:
-                    _quarentena(final, destino)
-                _quarentena(trabalho, destino)
+                for caminho in [*finais, trabalho]:
+                    try:
+                        _quarentena(caminho, destino)
+                    except OSError as erro_quarentena:
+                        print(f"Aviso: {erro_quarentena}", file=sys.stderr)
                 totais["corrompidas" if erro else "incompletas"] += 1
             else:
                 if lhr is not None and axe_caminho is None:
@@ -241,24 +244,29 @@ def reconciliar(
                 linha = linha_manifesto(item, avaliacao, lhr, info, arquivos, contexto_item, cfg)
                 linha["recuperado"] = 1
                 manifesto.acrescentar(caminho_manifesto, linha)
+                ids.add(item.id_execucao)
                 caminhos_confirmados.update(p.resolve() for k, p in arquivos.items() if k in {"json", "axe"})
                 _apagar(trabalho)
                 totais["recuperadas"] += 1
-            ids.add(item.id_execucao)
         except KeyboardInterrupt:
             raise
         except BaseException as falha:
+            if trabalho.name in ids:
+                print(f"Aviso: {type(falha).__name__}: {falha}", file=sys.stderr)
+                continue
             linha = dict.fromkeys(manifesto.COLUNAS_MANIFESTO, "")
             linha.update(id_execucao=trabalho.name, codigo_ibge=item.codigo_ibge, fase=fase,
                          rodada=item.rodada, tentativa=item.tentativa, status="falha",
                          codigo_erro="CORROMPIDA", conta_tentativa=0, recuperado=1,
                          mensagem_erro=f"{type(falha).__name__}: {falha}")
             manifesto.acrescentar(caminho_manifesto, linha)
-            destino = raiz_raw / "_quarentena" / fase / item.codigo_ibge
-            for final in finais:
-                _quarentena(final, destino)
-            _quarentena(trabalho, destino)
             ids.add(trabalho.name)
+            destino = raiz_raw / "_quarentena" / fase / item.codigo_ibge
+            for caminho in [*finais, trabalho]:
+                try:
+                    _quarentena(caminho, destino)
+                except OSError as erro:
+                    print(f"Aviso: {erro}", file=sys.stderr)
             totais["corrompidas"] += 1
     for final in sorted((raiz_raw / fase).glob("*/*")):
         if final.is_file() and re.fullmatch(r"\d{8}T\d{6}Z_run\d+_t\d+(?:_axe\.json\.gz|\.json)", final.name):

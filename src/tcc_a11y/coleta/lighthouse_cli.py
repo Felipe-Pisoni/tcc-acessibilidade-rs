@@ -138,7 +138,14 @@ def _pasta_execucao_segura(env: dict[str, str]) -> str | None:
 def _matar_processos_temporarios(pasta_tmp: str | None) -> None:
     if not pasta_tmp:
         return
-    pasta = os.path.normcase(os.path.abspath(pasta_tmp)).rstrip(os.sep)
+    pasta_absoluta = os.path.abspath(pasta_tmp)
+    pasta = os.path.normcase(pasta_absoluta).rstrip(os.sep)
+    try:
+        relativa = os.path.normcase(os.path.relpath(pasta_absoluta))
+    except ValueError:
+        relativa = None
+    if relativa is not None and (relativa == "." or relativa.startswith("..")):
+        relativa = None
     processos = []
     for processo in psutil.process_iter(["cmdline"]):
         try:
@@ -149,7 +156,12 @@ def _matar_processos_temporarios(pasta_tmp: str | None) -> None:
             if any(
                 pasta + os.sep in argumento or argumento == pasta
                 or argumento.endswith("=" + pasta)
+                or relativa is not None and (valor == relativa or valor.startswith(relativa + os.sep))
                 for argumento in argumentos
+                for valor in [
+                    argumento.split("=", 1)[1]
+                    if argumento.startswith("-") and "=" in argumento else argumento
+                ]
             ):
                 processos.append(processo)
         except (psutil.NoSuchProcess, psutil.AccessDenied):
@@ -170,9 +182,9 @@ def apagar_com_retentativas(pasta: Path, tentativas: int = 5, espera_s: float = 
         try:
             shutil.rmtree(caminho)
             break
-        except FileNotFoundError:
-            break
         except OSError:
+            if not pasta.exists():
+                break
             if tentativa + 1 < tentativas:
                 time.sleep(espera_s)
     return not pasta.exists()
