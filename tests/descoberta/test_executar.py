@@ -225,10 +225,10 @@ def test_html_enderecado_por_conteudo(cfg, ambiente, monkeypatch):
     assert linhas[1]["identidade_ok"] == "0"
 
 
-def test_ressondar_respeita_24h(cfg, ambiente):
+def test_ressondar_respeita_12h(cfg, ambiente):
     rodar(cfg, ambiente)
-    assert rodar(cfg, ambiente, modo="ressondar", agora=AGORA + timedelta(hours=23))["municipios"] == 0
-    assert rodar(cfg, ambiente, modo="ressondar", agora=AGORA + timedelta(hours=25))["municipios"] == 4
+    assert rodar(cfg, ambiente, modo="ressondar", agora=AGORA + timedelta(hours=11))["municipios"] == 0
+    assert rodar(cfg, ambiente, modo="ressondar", agora=AGORA + timedelta(hours=13))["municipios"] == 4
     assert arquivo(ambiente, "4310207", 2).exists()
 
 

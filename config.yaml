@@ -6,7 +6,7 @@ descoberta:
   timeout_leitura_s: 20
   max_redirecionamentos: 10
   max_corpo_bytes: 5000000
-  ressondar_min_horas: 24
+  ressondar_min_horas: 12
   max_sondagens: 3
   texto_inicio_chars: 2000
   texto_curto_max: 1000
