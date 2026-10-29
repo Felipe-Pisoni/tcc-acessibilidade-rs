@@ -238,6 +238,6 @@ def test_coleta_outro_host(cfg):
     assert verificar(cfg, modo="coleta", host_esperado="ijui.rs.gov.br", titulo="Just a moment").motivo == "host_divergente"
 
 
-@pytest.mark.parametrize("titulo, motivo", [("404", "pagina_erro"), ("Captcha", "bloqueio"), ("Making sure you're not a bot!", "bloqueio")])
+@pytest.mark.parametrize("titulo, motivo", [("404", "pagina_erro"), ("Captcha", "bloqueio"), ("Making sure you're not a bot!", "bloqueio"), ("Um momento…", "bloqueio")])
 def test_coleta_verifica_padroes(cfg, titulo, motivo):
     assert verificar(cfg, modo="coleta", host_esperado="portal.exemplo.com.br", titulo=titulo).motivo == motivo
