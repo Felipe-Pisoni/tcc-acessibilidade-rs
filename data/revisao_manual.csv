@@ -4,10 +4,10 @@ codigo_ibge,decisao,url,observacao,revisado_em
 4300406,aceitar,,domínio oficial do município; responde com o desafio anti-bot Anubis (título Making sure you're not a bot!) em vez do portal; nada de contornar o bloqueio,2026-10-28
 4300455,url,https://pmalegria.rs.gov.br/site,inconclusivo: domínios do Wikidata e gerados sem DNS; portal da prefeitura em pmalegria.rs.gov.br (variante com pm),2026-10-29
 4300901,url,https://www.pmaratiba.rs.gov.br/,pmaratiba.com.br (Wikidata) redireciona para cfo.com.br; portal atual em pmaratiba.rs.gov.br,2026-10-28
-4301107,confirmado,https://www.arroiodosratos.rs.gov.br/,"inconclusivo: a sonda recebe 403 e o Lighthouse recebe o desafio do Cloudflare (Um momento…); no meu navegador o portal abre; a coleta vai registrar o bloqueio, sem contornar",2026-10-29
+4301107,confirmado,https://www.arroiodosratos.rs.gov.br/,"inconclusivo: a sonda recebe 403 e o Lighthouse recebe o desafio do Cloudflare (Um momento…); no navegador, na conferência manual o portal abre; a coleta vai registrar o bloqueio, sem contornar",2026-10-29
 4301206,url,https://www.arroiodotigre.rs.gov.br/site/,domínio oficial redireciona por meta refresh para esta página; portal da prefeitura; mesma página em https com certificado válido,2026-10-28
 4301651,aceitar,,domínio oficial redireciona para o atende.net (IPM); portal da prefeitura,2026-10-28
-4301859,url,https://barradoguarita.atende.net/,inconclusivo: barradoguarita.rs.gov.br não abre nem no meu navegador (acesso negado (403)); portal institucional ativo no atende.net (IPM),2026-10-29
+4301859,url,https://barradoguarita.atende.net/,inconclusivo: barradoguarita.rs.gov.br não abre nem no navegador, na conferência manual (acesso negado (403)); portal institucional ativo no atende.net (IPM),2026-10-29
 4302378,aceitar,,domínio oficial redireciona para o atende.net (IPM); portal da prefeitura,2026-10-28
 4302808,url,https://cacapavadosul.rs.gov.br/,cacapava.rs.gov.br (Wikidata) redireciona por meta refresh para este domínio; a hospedagem mostra Account Suspended desde a descoberta; último snapshot bom no Wayback (06/06/2026) com o título da prefeitura,2026-10-28
 4303400,aceitar,,domínio oficial redireciona para o atende.net (IPM); portal da prefeitura,2026-10-28
@@ -17,13 +17,13 @@ codigo_ibge,decisao,url,observacao,revisado_em
 4304408,url,https://canela.rs.gov.br/sitenovo/,domínio oficial redireciona por meta refresh para esta página; portal da prefeitura,2026-10-28
 4304614,confirmado,https://www.canudosdovale.rs.gov.br/,inconclusivo: o servidor (Vercel) responde 200 sem Content-Type e a sonda descarta o corpo; no Lighthouse do projeto a página abre com o título Prefeitura de Canudos do Vale,2026-10-29
 4305900,url,https://coronelbicaco.atende.net/cidadao/,domínio oficial redireciona por meta refresh para esta página; portal da prefeitura,2026-10-28
-4306072,url,https://cristaldosul.atende.net/,inconclusivo: cristaldosul.rs.gov.br não abre nem no meu navegador (certificado com nome inválido e erro 500); portal institucional ativo no atende.net (IPM),2026-10-29
+4306072,url,https://cristaldosul.atende.net/,inconclusivo: cristaldosul.rs.gov.br não abre nem no navegador, na conferência manual (certificado com nome inválido e erro 500); portal institucional ativo no atende.net (IPM),2026-10-29
 4307559,url,https://pmestacao.rs.gov.br/,inconclusivo: domínios do Wikidata e gerados sem DNS; portal da prefeitura em pmestacao.rs.gov.br (variante com pm),2026-10-29
 4307708,aceitar,,página inicial carregada por JS (define cookie e recarrega); renderizada é o portal da prefeitura,2026-10-28
 4307815,url,https://estrelavelha.rs.gov.br/portal/,domínio oficial redireciona por meta refresh para esta página; portal da prefeitura,2026-10-28
 4308508,aceitar,,fredericowestphalen.rs.gov.br redireciona para este domínio; portal da prefeitura,2026-10-28
 4308805,aceitar,,falso positivo do filtro de Câmara: o nome do município contém Câmara,2026-10-28
-4309159,url,https://gramadoxavier.atende.net/,inconclusivo: gramadoxavier.rs.gov.br não abre nem no meu navegador (acesso negado (403)); portal institucional ativo no atende.net (IPM),2026-10-29
+4309159,url,https://gramadoxavier.atende.net/,inconclusivo: gramadoxavier.rs.gov.br não abre nem no navegador, na conferência manual (acesso negado (403)); portal institucional ativo no atende.net (IPM),2026-10-29
 4309605,aceitar,,domínio oficial redireciona para o atende.net (IPM); portal da prefeitura,2026-10-28
 4310330,aceitar,,página inicial carregada por JS (define cookie e recarrega); renderizada é o portal da prefeitura,2026-10-28
 4310363,url,https://www.imigrante.rs.gov.br/,mesmo site responde no .com.br e no .rs.gov.br; mantido o .rs.gov.br,2026-10-28
@@ -34,12 +34,12 @@ codigo_ibge,decisao,url,observacao,revisado_em
 4311403,aceitar,,página inicial carregada por JS (define cookie e recarrega); renderizada é o portal da prefeitura,2026-10-28
 4311601,url,https://liberatosalzano.atende.net/,domínio oficial redireciona por meta refresh para esta página; portal da prefeitura,2026-10-28
 4311718,aceitar,,domínio oficial redireciona para o atende.net (IPM); portal da prefeitura,2026-10-28
-4313375,url,https://novasantarita.atende.net/,inconclusivo: novasantarita.rs.gov.br não abre nem no meu navegador (certificado com nome inválido e erro 500); portal institucional ativo no atende.net (IPM),2026-10-29
+4313375,url,https://novasantarita.atende.net/,inconclusivo: novasantarita.rs.gov.br não abre nem no navegador, na conferência manual (certificado com nome inválido e erro 500); portal institucional ativo no atende.net (IPM),2026-10-29
 4313490,url,https://www.novobarreiro.rs.gov.br/portal/,domínio oficial redireciona por meta refresh para esta página; portal da prefeitura,2026-10-28
-4313508,url,https://osorio.atende.net/,inconclusivo: osorio.rs.gov.br não abre nem no meu navegador (certificado com nome inválido no www e 403 sem www); portal institucional ativo no atende.net (IPM),2026-10-29
+4313508,url,https://osorio.atende.net/,inconclusivo: osorio.rs.gov.br não abre nem no navegador, na conferência manual (certificado com nome inválido no www e 403 sem www); portal institucional ativo no atende.net (IPM),2026-10-29
 4313706,aceitar,,domínio oficial redireciona para o atende.net (IPM); portal da prefeitura,2026-10-28
 4313805,url,https://palmitinho.atende.net/,inconclusivo: palmitinho.rs.gov.br resolve mas não aceita conexão (nem no Chrome do projeto); portal institucional ativo no atende.net (IPM),2026-10-29
-4313904,url,https://panambi.atende.net/,inconclusivo: panambi.rs.gov.br não abre nem no meu navegador (certificado com nome inválido e erro 500); portal institucional ativo no atende.net (IPM),2026-10-29
+4313904,url,https://panambi.atende.net/,inconclusivo: panambi.rs.gov.br não abre nem no navegador, na conferência manual (certificado com nome inválido e erro 500); portal institucional ativo no atende.net (IPM),2026-10-29
 4314050,aceitar,,domínio oficial redireciona para o atende.net (IPM); portal da prefeitura,2026-10-28
 4314068,url,https://passasete.rs.gov.br/portal/,domínio oficial redireciona por meta refresh para esta página; portal da prefeitura; mesma página em https com certificado válido,2026-10-28
 4314100,url,https://www.pmpf.rs.gov.br/,inconclusivo: passofundo.rs.gov.br (Wikidata) resolve mas não aceita conexão; portal da prefeitura em pmpf.rs.gov.br (Inicial - Prefeitura de Passo Fundo),2026-10-29
@@ -54,7 +54,7 @@ codigo_ibge,decisao,url,observacao,revisado_em
 4319356,aceitar,,título só com o nome; domínio oficial e texto confirmam o município,2026-10-28
 4319406,url,https://saopedrodosul.atende.net/,inconclusivo: saopedrodosul.rs.gov.br sem DNS; portal da prefeitura no atende.net (IPM),2026-10-29
 4320206,url,https://seberi.atende.net/,seberi.rs.gov.br e pmseberi.com.br redirecionam por meta refresh até o atende.net; portal da prefeitura,2026-10-28
-4320230,url,https://sedenova.atende.net/,inconclusivo: sedenova.rs.gov.br não abre nem no meu navegador (certificado com nome inválido e erro 500); portal institucional ativo no atende.net (IPM),2026-10-29
+4320230,url,https://sedenova.atende.net/,inconclusivo: sedenova.rs.gov.br não abre nem no navegador, na conferência manual (certificado com nome inválido e erro 500); portal institucional ativo no atende.net (IPM),2026-10-29
 4320321,aceitar,,domínio oficial redireciona para o atende.net (IPM); portal da prefeitura,2026-10-28
 4320701,url,https://www.sobradinho.rs.gov.br/portal/,domínio oficial redireciona por meta refresh para esta página; portal da prefeitura; mesma página em https com certificado válido,2026-10-28
 4321204,aceitar,,página inicial carregada por JS (define cookie e recarrega); renderizada é o portal da prefeitura,2026-10-28
