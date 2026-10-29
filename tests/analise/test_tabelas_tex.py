@@ -35,3 +35,24 @@ def test_sinal_nos_intervalos():
     texto = tabela_tex([{"ic": "[−0,500; −0,100]"}], [("ic", "IC", "r", None)], "Intervalo", "ic")
     assert r"[$-$0,500; $-$0,100]" in texto
     assert "−" not in texto
+
+
+def test_valor_p():
+    from tcc_a11y.analise.tabelas_tex import valor_p
+
+    assert valor_p(1.03e-5) == "< 0,001"
+    assert valor_p(1.03e-5, tex=True) == r"$<$\,0,001"
+    assert valor_p(0.0344) == "0,034"
+    assert valor_p(1.0) == "1,000"
+    assert valor_p(None) == "--"
+    assert valor_p(float("nan")) == "--"
+    assert valor_p(0.001) == "0,001"
+    texto = tabela_tex([{"p": valor_p(1e-6, tex=True)}], [("p", "p", "r", None)], "Teste", "p")
+    assert r"$<$\,0,001" in texto
+    assert r"\textbackslash" not in texto
+
+
+def test_tabela_tex_tamanho():
+    texto = tabela_tex([], [], "Teste", "x", tamanho="small")
+    assert "\\centering\n\\small\n" in texto
+    assert r"\small" not in tabela_tex([], [], "Teste", "x")

@@ -7,7 +7,7 @@ import shutil
 from tcc_a11y import util
 from tcc_a11y.analise import associacao, descritiva, medidas, plataforma
 from tcc_a11y.analise.figuras import gerar_figuras
-from tcc_a11y.analise.tabelas_tex import numero, tabela_tex
+from tcc_a11y.analise.tabelas_tex import numero, tabela_tex, valor_p
 from tcc_a11y.populacao import quintis
 
 
@@ -19,6 +19,8 @@ ETAPAS = {
 }
 MEDIDAS = {"m1_nota": "M1", "m2_regras_wcag": "M2", "m3_densidade_wcag": "M3"}
 VARIAVEIS = {"populacao": "População", "idese": "Idese", "receita_pc": "Receita per capita"}
+IMPACTOS = {"critical": "crítico", "serious": "sério", "moderate": "moderado", "minor": "menor"}
+INTENSIDADES = {"desprezivel": "desprezível", "fraca": "fraca", "moderada": "moderada", "forte": "forte"}
 
 
 def _ler_numeros(caminho: Path, campos: list[str]) -> list[dict]:
@@ -41,20 +43,28 @@ def _resumo(med, regras, resumo, impactos, familia, permutacao) -> str:
     percentual = 100 * m2["n_zero"] / m2["n"] if m2["n"] else None
     linhas.append(f"Municípios com M2 = 0: {numero(m2['n_zero'], 0)} ({numero(percentual, 1)}%).")
     linhas.extend(["", "## Regras e critérios", ""])
-    linhas.extend(f"Regra {r['regra']}: {numero(r['pct_municipios'], 1)}%." for r in regras[:5])
-    linhas.extend(f"Municípios com pelo menos uma violação {r['impacto']}: {numero(r['pct_municipios'], 1)}%."
+    linhas.append("5 regras WCAG mais violadas:")
+    wcag = [r for r in regras if r["classe"] == "wcag"]
+    linhas.extend(f"Regra {r['regra']}: {numero(r['pct_municipios'], 1)}%." for r in wcag[:5])
+    boas_praticas = [r for r in regras if r["classe"] == "boa_pratica"]
+    if boas_praticas:
+        r = boas_praticas[0]
+        linhas.append(f"Regra de boa prática mais frequente: {r['regra']} ({numero(r['pct_municipios'], 1)}%).")
+    else:
+        linhas.append("Regra de boa prática mais frequente: nenhuma.")
+    linhas.extend(f"Municípios com pelo menos uma violação de impacto {IMPACTOS[r['impacto']]}: {numero(r['pct_municipios'], 1)}%."
                   for r in impactos if r["impacto"] in ("critical", "serious"))
     linhas.extend(["", "## Associação", ""])
     principal = {(r["variavel"], r["desfecho"]): r for r in familia if r["cenario"] == "principal"}
     for (variavel, desfecho), r in principal.items():
         linhas.append(f"{VARIAVEIS[variavel]} × {MEDIDAS[desfecho]}: ρ = {numero(r['rho'], 3)}; "
                       f"IC 95% [{numero(r['ic_inf'], 3)}; {numero(r['ic_sup'], 3)}]; "
-                      f"p ajustado = {numero(r['p_holm'], 4)}; intensidade: {r['intensidade'] or '--'}.")
+                      f"p ajustado = {valor_p(r['p_holm'])}; intensidade: {INTENSIDADES.get(r['intensidade'], '--')}.")
     linhas.extend(["", "## Plataforma", ""])
     r = permutacao[0]
     linhas.append(f"Permutação da similaridade de Jaccard: dentro = {numero(r['dentro'], 3)}; "
                   f"entre = {numero(r['entre'], 3)}; diferença = {numero(r['diferenca'], 3)}; "
-                  f"p = {numero(r['p'], 4)}; permutações = {numero(r['n_perm'], 0)}.")
+                  f"p = {valor_p(r['p'])}; permutações = {numero(r['n_perm'], 0)}.")
     linhas.extend(["", "## Sensibilidade", ""])
     mudancas = []
     for r in familia:
@@ -65,7 +75,7 @@ def _resumo(med, regras, resumo, impactos, familia, permutacao) -> str:
         if p is not None and atual is not None and math.isfinite(p) and math.isfinite(atual):
             if (p < 0.05) != (atual < 0.05):
                 mudancas.append(f"Cenário {r['cenario']}, {VARIAVEIS[r['variavel']]} × {MEDIDAS[r['desfecho']]}: "
-                                f"p ajustado principal = {numero(p, 4)}; p ajustado no cenário = {numero(atual, 4)}.")
+                                f"p ajustado principal = {valor_p(p)}; p ajustado no cenário = {valor_p(atual)}.")
     linhas.extend(mudancas or ["Cenários com p ajustado cruzando 0,05 em relação ao principal: nenhum."])
     return "\n".join([*linhas, ""])
 
@@ -94,9 +104,25 @@ def executar_analise(fase: str, cfg: dict, raiz: Path = Path("data")) -> Path:
     gerar_figuras(pasta, med.municipios, regras, criterios, variaveis, quintis(variaveis["populacao"]))
     tabelas = pasta / "tabelas"
     tabelas.mkdir()
+    for nome, texto in _tabelas(med, regras, criterios, resumo, familia, comparacao).items():
+        (tabelas / f"{nome}.tex").write_text(texto, encoding="utf-8")
+    (pasta / "resumo.md").write_text(
+        _resumo(med, regras, resumo, descritiva.tabela_impactos(med), familia, permutacao), encoding="utf-8")
+    return pasta
+
+
+def _tabelas(med, regras, criterios, resumo, familia, comparacao) -> dict[str, str]:
+    classes = {"wcag": "WCAG", "boa_pratica": "boa prática", "experimental": "experimental",
+               "sem_mapeamento": "sem mapeamento"}
+    regras_tabela = [{**r, "classe": classes[r["classe"]], "criterios": r["criterios"] or "--",
+                     "impacto_predominante": IMPACTOS[r["impacto_predominante"]]}
+                     for r in regras[:15]]
     nomes_medidas = {**MEDIDAS, "m2b_regras_boa_pratica": "M2b", "m3b_ocorrencias_wcag": "M3b"}
     resumo_tabela = [{**r, "medida": nomes_medidas[r["medida"]]} for r in resumo]
-    familia_tabela = [{**r, "variavel": VARIAVEIS[r["variavel"]], "desfecho": MEDIDAS[r["desfecho"]]}
+    familia_tabela = [{**r, "variavel": VARIAVEIS[r["variavel"]], "desfecho": MEDIDAS[r["desfecho"]],
+                       "intervalo": f"[{numero(r['ic_inf'], 3)}; {numero(r['ic_sup'], 3)}]",
+                       "p_holm": valor_p(r["p_holm"], tex=True),
+                       "intensidade": INTENSIDADES.get(r["intensidade"], "--")}
                       for r in familia if r["cenario"] == "principal"]
     comparacao_tabela = []
     for r in comparacao:
@@ -114,9 +140,10 @@ def executar_analise(fase: str, cfg: dict, raiz: Path = Path("data")) -> Path:
          + [(c, t, "r", 2) for c, t in (("minimo", "Mínimo"), ("p10", "P10"), ("q1", "Q1"),
                                          ("mediana", "Mediana"), ("q3", "Q3"), ("p90", "P90"), ("maximo", "Máximo"))],
          "Resumo das medidas municipais"),
-        ("t3_regras", regras[:15],
-         [("regra", "Regra", "l", None), ("impacto_predominante", "Impacto", "l", None),
-          ("n_municipios", "n", "r", 0), ("pct_municipios", "Municípios (%)", "r", 1)],
+        ("t3_regras", regras_tabela,
+         [("regra", "Regra", "l", None), ("classe", "Classe", "l", None),
+          ("criterios", "Critério(s)", "l", None), ("impacto_predominante", "Impacto", "l", None),
+          ("pct_municipios", "Municípios (%)", "r", 1)],
          "Regras mais frequentemente violadas"),
         ("t4_criterios", criterios,
          [("criterio", "Critério WCAG", "l", None), ("principio", "Princípio", "l", None),
@@ -124,8 +151,8 @@ def executar_analise(fase: str, cfg: dict, raiz: Path = Path("data")) -> Path:
           ("pct_municipios", "Municípios (%)", "r", 1)], "Violações por critério WCAG"),
         ("t5_spearman", familia_tabela,
          [("variavel", "Variável", "l", None), ("desfecho", "Medida", "l", None), ("n", "n", "r", 0)]
-         + [(c, t, "r", casas) for c, t, casas in (("rho", "Correlação", 3), ("ic_inf", "IC inferior", 3),
-                                                   ("ic_sup", "IC superior", 3), ("p", "p bruto", 4), ("p_holm", "p ajustado", 4))]
+         + [("rho", "ρ", "r", 3), ("intervalo", "IC 95%", "r", None),
+            ("p_holm", "p ajustado", "r", None)]
          + [("intensidade", "Intensidade", "l", None)], "Associações de Spearman no cenário principal"),
         ("t6_plataforma", comparacao_tabela,
          [("medida", "Medida", "l", None), ("n_grupo", "n", "r", 0),
@@ -134,8 +161,6 @@ def executar_analise(fase: str, cfg: dict, raiz: Path = Path("data")) -> Path:
           ("intervalo", "IC 95%", "r", None)],
          "Comparação entre atende.net e demais portais: mediana [Q1; Q3]"),
     ]
-    for nome, linhas, colunas, legenda in definicoes:
-        (tabelas / f"{nome}.tex").write_text(tabela_tex(linhas, colunas, legenda, nome), encoding="utf-8")
-    (pasta / "resumo.md").write_text(
-        _resumo(med, regras, resumo, descritiva.tabela_impactos(med), familia, permutacao), encoding="utf-8")
-    return pasta
+    return {nome: tabela_tex(linhas, colunas, legenda, nome,
+                            tamanho="small" if nome in ("t5_spearman", "t6_plataforma") else None)
+            for nome, linhas, colunas, legenda in definicoes}

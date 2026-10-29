@@ -3,10 +3,11 @@ import gzip
 import json
 import sys
 from functools import partial
+from copy import deepcopy
 
 from tcc_a11y import util
 from tcc_a11y.analise import associacao
-from tcc_a11y.analise.executar import _resumo, executar_analise
+from tcc_a11y.analise.executar import _resumo, _tabelas, executar_analise
 from tcc_a11y.analise.medidas import Medidas
 from tcc_a11y.fontes_municipais import carregar_idese
 from tcc_a11y.populacao import carregar_populacao
@@ -88,7 +89,7 @@ def test_resumo_sensibilidade():
 
     def gerar(cenarios):
         return _resumo(Medidas([], [], [], [dict(etapa="municipios", n=10)]),
-                       [dict(regra="color-contrast", pct_municipios=70)], resumo,
+                       [dict(regra="color-contrast", classe="wcag", pct_municipios=70)], resumo,
                        [dict(impacto="serious", pct_municipios=80)],
                        [principal, *cenarios], permutacao)
 
@@ -99,4 +100,97 @@ def test_resumo_sensibilidade():
     assert "Cenário indefinido" not in texto
     assert "Municípios com M2 = 0: 2 (20,0%)" in texto
     assert "ρ = −0,300" in texto
-    assert "p ajustado principal = 0,0400; p ajustado no cenário = 0,0500" in texto
+    assert "p ajustado principal = 0,040; p ajustado no cenário = 0,050" in texto
+
+
+def dados_texto():
+    return dict(
+        med=Medidas([], [], [], [dict(etapa="municipios", n=10)]),
+        regras=[dict(regra="color-contrast", classe="wcag", criterios="1.4.3",
+                     impacto_predominante="critical", pct_municipios=70, n_municipios=7)],
+        resumo=[dict(medida="m2_regras_wcag", n=10, n_zero=2, mediana=3, q1=1, q3=4)],
+        impactos=[dict(impacto="critical", pct_municipios=70)],
+        familia=[dict(cenario="principal", variavel="populacao", desfecho="m1_nota", n=10,
+                      rho=0.01, ic_inf=-0.1, ic_sup=0.1, p=1e-6, p_holm=1e-6,
+                      intensidade="desprezivel")],
+        permutacao=[dict(dentro=0.5, entre=0.2, diferenca=0.3, p=1e-6, n_perm=50)],
+    )
+
+
+def test_resumo_sem_p_zero():
+    dados = dados_texto()
+    dados["familia"].append(dict(dados["familia"][0], cenario="mudou", p_holm=0.06))
+    texto = _resumo(**dados)
+    assert "0,0000" not in texto
+    assert "p ajustado = < 0,001" in texto
+    assert "p = < 0,001" in texto
+    assert "p ajustado principal = < 0,001; p ajustado no cenário = 0,060" in texto
+
+
+def tabelas_texto(dados):
+    return _tabelas(**{c: dados[c] for c in ("med", "regras", "resumo", "familia")},
+                    criterios=[], comparacao=[])
+
+
+def test_t5_p_sem_zero():
+    dados = dados_texto()
+    antes = deepcopy(dados)
+    texto = tabelas_texto(dados)["t5_spearman"]
+    assert r"$<$\,0,001" in texto
+    assert "0,0000" not in texto
+    assert dados == antes
+
+
+def test_t3_classe_e_criterio():
+    dados = dados_texto()
+    dados["regras"].insert(0, dict(regra="empty-heading", classe="boa_pratica", criterios="",
+                                  impacto_predominante="serious", pct_municipios=90, n_municipios=9))
+    texto = tabelas_texto(dados)["t3_regras"]
+    assert "Classe" in texto and "Critério(s)" in texto
+    assert "empty-heading & boa prática & --" in texto
+    assert "color-contrast & WCAG & 1.4.3" in texto
+
+
+def test_resumo_regras_so_wcag():
+    dados = dados_texto()
+    dados["regras"] = [dict(regra="empty-heading", classe="boa_pratica", pct_municipios=99)]
+    dados["regras"].extend(dict(regra=f"wcag-{i}", classe="wcag", pct_municipios=90 - i) for i in range(6))
+    texto = _resumo(**dados)
+    wcag = texto.split("5 regras WCAG mais violadas:")[1].split("Regra de boa prática")[0]
+    assert "empty-heading" not in wcag
+    assert all(f"wcag-{i}" in wcag for i in range(5))
+    assert "wcag-5" not in wcag
+    assert "Regra de boa prática mais frequente: empty-heading (99,0%)" in texto
+
+
+def test_t5_t6_compactas():
+    dados = dados_texto()
+    antes = deepcopy(dados)
+    tabelas = tabelas_texto(dados)
+    t5 = tabelas["t5_spearman"]
+    assert "\\centering\n\\small\n" in t5
+    assert "\\centering\n\\small\n" in tabelas["t6_plataforma"]
+    assert "p bruto" not in t5
+    assert "IC inferior" not in t5 and "IC superior" not in t5
+    assert r"IC 95\%" in t5
+    assert r"$\rho$" in t5
+    linha = next(l for l in t5.splitlines() if l.startswith("População &"))
+    assert linha.count(" & ") == 6
+    assert "[$-$0,100; 0,100]" in linha
+    assert r"$<$\,0,001" in linha
+    assert dados == antes
+
+
+def test_rotulos_portugues():
+    dados = dados_texto()
+    antes = deepcopy(dados)
+    resumo = _resumo(**dados)
+    tabelas = tabelas_texto(dados)
+    assert "crítico" in resumo
+    assert "desprezível" in resumo
+    assert "crítico" in tabelas["t3_regras"]
+    assert "desprezível" in tabelas["t5_spearman"]
+    for texto in (resumo, tabelas["t3_regras"], tabelas["t5_spearman"]):
+        assert "critical" not in texto
+        assert "desprezivel" not in texto
+    assert dados == antes

@@ -57,11 +57,15 @@ def gerar_figuras(
 
     fig, ax = plt.subplots(figsize=(8, 6))
     maiores = sorted(regras, key=lambda r: (-r["pct_municipios"], r["regra"]))[:15]
-    ax.barh([r["regra"] for r in maiores], [r["pct_municipios"] for r in maiores],
-            color=[CORES_IMPACTO[r["impacto_predominante"]] for r in maiores])
+    barras = ax.barh([r["regra"] for r in maiores], [r["pct_municipios"] for r in maiores],
+                    color=[CORES_IMPACTO[r["impacto_predominante"]] for r in maiores])
+    for barra, regra in zip(barras, maiores):
+        if regra["classe"] != "wcag":
+            barra.set_hatch("//")
     ax.invert_yaxis()
     ax.set(xlabel="Municípios com violação (%)", ylabel="Regra")
-    ax.legend(handles=[Patch(facecolor=cor, label=IMPACTOS[i]) for i, cor in CORES_IMPACTO.items()],
+    ax.legend(handles=[Patch(facecolor=cor, label=IMPACTOS[i]) for i, cor in CORES_IMPACTO.items()]
+              + [Patch(facecolor="white", hatch="//", label="boa prática (não WCAG)")],
               title="Impacto", loc="lower right")
     salvar(fig, "f2_regras", "y")
 
