@@ -1,6 +1,6 @@
 # Acessibilidade dos portais municipais do RS — coleta
 
-Pipeline de coleta usado no TCC de Engenharia de Software (UNIJUÍ) sobre a acessibilidade das páginas iniciais dos portais oficiais das prefeituras dos 497 municípios do Rio Grande do Sul. Ele descobre o portal de cada município, executa o Lighthouse (categoria accessibility) com contagem do DOM na mesma navegação, guarda o JSON bruto de cada execução e gera tabelas para análise.
+Pipeline de coleta usado no TCC de Engenharia de Software (UNIJUÍ) sobre a acessibilidade das páginas iniciais dos portais oficiais das prefeituras dos 497 municípios do Rio Grande do Sul. Ele descobre o portal de cada município, executa o Lighthouse (categoria accessibility) com contagem do DOM na mesma navegação, guarda o JSON bruto de cada execução, gera tabelas para análise e produz as medidas, associações, figuras e tabelas usadas no artigo.
 
 O protocolo metodológico (decisões, regras e limitações) está em [`docs/protocolo-coleta.md`](docs/protocolo-coleta.md).
 
@@ -114,6 +114,17 @@ A coleta pode ser interrompida (Ctrl+C, queda de energia) e retomada com o mesmo
 
 O piloto e o censo só começam com a fila de revisão vazia e sem municípios `inconclusivo`.
 
+### 6. Variáveis municipais e análise
+
+A análise usa três variáveis municipais: a população do Censo 2022 (baixada pelo próprio código, da API de agregados do IBGE), a receita corrente per capita de 2024 (Siconfi, DCA) e o Idese 2024. O Idese é baixado manualmente do IdeseVis (https://idesevis.dee.rs.gov.br) e salvo como `data/fontes/base_idese.csv`, conforme `fontes.idese` em `config.yaml`.
+
+```powershell
+.venv\Scripts\python.exe -m tcc_a11y fontes-receita          # DCA 2024 do Siconfi para os 497 municípios
+.venv\Scripts\python.exe -m tcc_a11y analisar --fase censo   # medidas, associações, plataforma, subamostra, figuras e tabelas
+```
+
+As saídas vão para `data/processed/censo/analise/` (CSV, `resumo.md`, figuras em PDF e PNG e tabelas em LaTeX). A identificação dos portais da plataforma atende.net, com a evidência de cada um, está em `data/fornecedores.csv`; o registro da inspeção da subamostra, em `data/inspecao_manual.csv`.
+
 ## Onde fica cada arquivo
 
 | Caminho | Conteúdo | No git |
@@ -125,10 +136,13 @@ O piloto e o censo só começam com a fila de revisão vazia e sem municípios `
 | `data/piloto.csv` | municípios do piloto | sim |
 | `data/manifest.csv` | uma linha por execução do Lighthouse (versões, User-Agent, flags, resultado, hashes) | sim |
 | `data/mappings/` | regras executadas, inventário de cobertura e mapeamento WCAG (e eMAG) | sim |
-| `data/fontes/` | respostas brutas do IBGE, do Wikidata e do SIDRA | não |
+| `data/fornecedores.csv` | portais identificados na plataforma atende.net, com a evidência | sim |
+| `data/inspecao_manual.csv` | registro da inspeção da subamostra (uma linha por página) | sim |
+| `data/fontes/` | respostas brutas do IBGE, do Wikidata, do SIDRA e do Siconfi, e a base do Idese | não |
 | `data/raw/descoberta/<ibge>/` | sondagens por município e HTML das respostas (gzip) | não |
 | `data/raw/<fase>/<ibge>/` | JSON completo de cada execução (`<timestamp>_run<r>_t<t>.json`) e pacote do axe (`..._axe.json.gz`) | não |
 | `data/processed/` | tabelas de análise (CSV e Parquet), fila de revisão, indícios e relatório do piloto | não |
+| `data/processed/censo/analise/` | saídas da análise: CSV, `resumo.md`, figuras e tabelas | não |
 
 Os dados brutos não vão para o git por causa do tamanho. Ao fim do censo, eles serão publicados como pacote datado, com checksums.
 
@@ -143,3 +157,9 @@ Os CSV estão em UTF-8, com vírgula como separador. No Excel, use **Dados → D
 .venv\Scripts\python.exe -m pytest tests -m integracao                      # com Chrome e servidores locais
 .venv\Scripts\python.exe -m pytest tests -m rede                            # com IBGE e SIDRA reais
 ```
+
+## Licença e citação
+
+O código (`src/`, `tests/`, `scripts/`, `lighthouse/` e a configuração) está sob a licença MIT (`LICENSE`). Os dados de `data/` (inventário dos portais, sondagens, decisões da revisão, piloto, manifesto, inspeção, fornecedores e mapeamentos) estão sob a licença Creative Commons Atribuição 4.0 Internacional (`data/LICENSE`) e podem ser reutilizados com atribuição a este trabalho.
+
+A versão usada no artigo é a etiqueta `censo-2026-10-29`. Para citar o trabalho: PISONI, Felipe Augusto. *Acessibilidade web nos portais municipais do Rio Grande do Sul: um censo das páginas iniciais das 497 prefeituras com avaliação automatizada*. Trabalho de Conclusão de Curso (Bacharelado em Engenharia de Software) – Universidade Regional do Noroeste do Estado do Rio Grande do Sul, Santa Rosa, 2026.
