@@ -9,7 +9,7 @@ O estudo observa as **páginas iniciais** dos portais oficiais das prefeituras d
 Três delimitações decorrem dessa escolha:
 
 - **Detecção automática não é conformidade.** Ferramentas automáticas verificam só parte dos critérios, e só parte de cada critério (por exemplo, que um `alt` existe, mas não que ele descreve a imagem). Os resultados são "problemas detectados pela ferramenta", nunca "o portal não cumpre a WCAG".
-- **O eMAG não é avaliado diretamente.** O eMAG 3.1 entra por mapeamento indireto: as violações WCAG detectadas são relacionadas às recomendações do eMAG (`data/mappings/emag_wcag.csv`, preenchido a partir do texto do eMAG 3.1 e validado antes da análise).
+- **O eMAG não é avaliado diretamente.** Nesta versão, as violações WCAG detectadas não foram relacionadas às recomendações do eMAG 3.1: `data/mappings/emag_wcag.csv` ficou só com o cabeçalho. Essa relação, assim como uma avaliação pelo ASES, fica como trabalho futuro.
 - **Só a página inicial.** As conclusões não se estendem ao portal inteiro nem aos serviços online.
 
 ## 2. Universo e fontes externas
@@ -203,7 +203,7 @@ A identificação de fornecedores, quando houver, será feita por critérios aud
 **Do escopo**
 - Só a página inicial é avaliada.
 - Só desktop, numa viewport fixa de 1350×940.
-- O eMAG entra só por mapeamento indireto (sem ASES).
+- O eMAG não entra nesta versão: não houve avaliação pelo ASES nem mapeamento das violações para as recomendações do eMAG.
 - Os resultados são um retrato datado.
 
 **Da medição do DOM**
@@ -233,4 +233,4 @@ A identificação de fornecedores, quando houver, será feita por critérios aud
 | Node.js | 24.18 |
 | Python | 3.14.6 |
 
-Cada linha de `data/manifest.csv` registra as versões efetivas, o User-Agent, as flags, os hashes da configuração, dos arquivos e da cópia congelada dos portais, a semente da rodada e o estado TLS. As versões efetivas da coleta serão conferidas no manifesto e registradas aqui depois do piloto e do censo.
+Cada linha de `data/manifest.csv` registra as versões efetivas, o User-Agent, as flags, os hashes da configuração, dos arquivos e da cópia congelada dos portais, a semente da rodada e o estado TLS. As versões efetivas foram conferidas no manifesto depois do piloto e do censo: todas as execuções com sucesso ou divergência registram o Lighthouse 13.5.0, o axe-core 4.14.0 e o Chrome 156 (o User-Agent informa 156.0.0.0, porque o Chrome reduz a versão nele); nas execuções com falha, esses campos podem ficar vazios.

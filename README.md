@@ -135,7 +135,7 @@ As saídas vão para `data/processed/censo/analise/` (CSV, `resumo.md`, figuras 
 | `data/revisao_manual.csv` | decisões da revisão manual | sim |
 | `data/piloto.csv` | municípios do piloto | sim |
 | `data/manifest.csv` | uma linha por execução do Lighthouse (versões, User-Agent, flags, resultado, hashes) | sim |
-| `data/mappings/` | regras executadas, inventário de cobertura e mapeamento WCAG (e eMAG) | sim |
+| `data/mappings/` | regras executadas, inventário de cobertura e mapeamento WCAG (o do eMAG, `emag_wcag.csv`, ficou só com o cabeçalho) | sim |
 | `data/fornecedores.csv` | portais identificados na plataforma atende.net, com a evidência | sim |
 | `data/inspecao_manual.csv` | registro da inspeção da subamostra (uma linha por página) | sim |
 | `data/fontes/` | respostas brutas do IBGE, do Wikidata, do SIDRA e do Siconfi, e a base do Idese | não |
