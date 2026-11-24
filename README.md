@@ -116,7 +116,7 @@ O piloto e o censo só começam com a fila de revisão vazia e sem municípios `
 
 ### 6. Variáveis municipais e análise
 
-A análise usa três variáveis municipais: a população do Censo 2022 (baixada pelo próprio código, da API de agregados do IBGE), a receita corrente per capita de 2024 (Siconfi, DCA) e o Idese 2024. O Idese é baixado manualmente do IdeseVis (https://idesevis.dee.rs.gov.br) e salvo como `data/fontes/base_idese.csv`, conforme `fontes.idese` em `config.yaml`.
+A análise usa três variáveis municipais: a população do Censo 2022 (baixada pelo próprio código, da API de agregados do IBGE), a receita corrente per capita de 2024 (Siconfi, DCA) e o Idese 2024. O Idese é baixado manualmente do IdeseVis (https://idesevis.dee.rs.gov.br) e salvo como `data/fontes/base_idese.csv`, conforme `fontes.idese` em `config.yaml`. As bases usadas no artigo estão no pacote `data-fontes` (ver Pacotes de dados).
 
 ```powershell
 .venv\Scripts\python.exe -m tcc_a11y fontes-receita          # DCA 2024 do Siconfi para os 497 municípios
@@ -144,7 +144,32 @@ As saídas vão para `data/processed/censo/analise/` (CSV, `resumo.md`, figuras 
 | `data/processed/` | tabelas de análise (CSV e Parquet), fila de revisão, indícios e relatório do piloto | não |
 | `data/processed/censo/analise/` | saídas da análise: CSV, `resumo.md`, figuras e tabelas | não |
 
-Os dados brutos não vão para o git por causa do tamanho. Ao fim do censo, eles serão publicados como pacote datado, com checksums.
+Os arquivos marcados com "não" ficam fora do git por causa do tamanho e estão publicados nos pacotes de dados descritos a seguir.
+
+## Pacotes de dados
+
+Os dados que ficam fora do git estão publicados, com datas e SHA-256, na versão [`censo-2026-10-29`](https://github.com/Felipe-Pisoni/tcc-acessibilidade-rs/releases/tag/censo-2026-10-29) da página de versões (Releases) do repositório:
+
+| Pacote | Conteúdo |
+|---|---|
+| `censo-2026-10-29_data-raw.zip` | `data/raw/`: sondagens e HTML da descoberta, relatório do Lighthouse e pacote do axe de cada execução do piloto e do censo, e evidências da inspeção da subamostra |
+| `censo-2026-10-29_data-fontes.zip` | `data/fontes/`: respostas do IBGE, do Wikidata e do Siconfi e a base do Idese, como foram obtidas em 28 e 29/10/2026 |
+| `censo-2026-10-29_data-processed.zip` | `data/processed/`: tabelas extraídas e agregadas, relatório do piloto e saídas da análise usadas no artigo |
+
+`SHA256SUMS.txt`, publicado com os pacotes, traz o SHA-256 de cada um. Cada pacote traz um `LEIA-ME.md` e o SHA-256 de cada arquivo em `data/<pasta>/SHA256SUMS.txt`; os relatórios do Lighthouse e os pacotes do axe também conferem com os hashes registrados em `data/manifest.csv`.
+
+Para usar, extraia os pacotes na raiz de um clone desta versão (`git clone --branch censo-2026-10-29 https://github.com/Felipe-Pisoni/tcc-acessibilidade-rs.git`):
+
+```powershell
+Get-FileHash .\censo-2026-10-29_data-raw.zip -Algorithm SHA256    # compare com SHA256SUMS.txt
+Expand-Archive .\censo-2026-10-29_data-raw.zip -DestinationPath .
+Expand-Archive .\censo-2026-10-29_data-fontes.zip -DestinationPath .
+Expand-Archive .\censo-2026-10-29_data-processed.zip -DestinationPath .
+```
+
+Com `data/raw/` e `data/fontes/` no lugar, os comandos `descobrir --reavaliar`, `indicios`, `extrair`, `agregar`, `piloto-relatorio` e `analisar` funcionam sem acesso à rede e refazem `data/processed/`. Para obter exatamente as saídas do artigo, rode `analisar` com o `indicios.csv` do pacote `data-processed`, sem gerá-lo de novo: ele foi gerado em 29/10/2026, antes de os 17 últimos portais serem confirmados na revisão manual. Gerado de novo, o arquivo inclui esses municípios, e só mudam as informações de tradutor de Libras e de ferramentas de sobreposição deles: passam a ser 247 os portais com o VLibras, em vez de 243, com as mesmas notas medianas.
+
+Em 30 arquivos HTML da descoberta, o endereço IP da máquina de coleta, que as páginas exibiam ao visitante, foi substituído por `[IP removido]`; a lista está em `data/raw/LEIA-ME.md`. O conteúdo das páginas capturadas (HTML, trechos de código e capturas de tela) pertence aos respectivos portais e está nos pacotes apenas como registro da avaliação, e os arquivos de `data/fontes/` são de terceiros e seguem os termos das fontes originais. Os demais dados seguem a licença de `data/` (CC BY 4.0).
 
 ## Abrir os CSV no Excel
 

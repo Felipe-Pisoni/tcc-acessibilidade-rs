@@ -1,6 +1,6 @@
 # Protocolo de coleta
 
-Este documento registra como os dados da pesquisa foram coletados: as fontes, as decisões e suas justificativas, as regras de cálculo e as limitações. Ele acompanha o código deste repositório, que é parte da metodologia. O artigo resume esses procedimentos na seção Metodologia; os detalhes de execução e de implementação ficam aqui.
+Este documento registra como os dados da pesquisa foram coletados: as fontes, as decisões e suas justificativas, as regras de cálculo e as limitações. Ele acompanha o código deste repositório, que é parte da metodologia. O artigo resume esses procedimentos na seção Metodologia; os detalhes de execução e de implementação ficam aqui. Os dados que ficam fora do git (brutos, fontes externas e tabelas derivadas) estão nos pacotes de dados da versão `censo-2026-10-29`, descritos no README.
 
 ## 1. Objeto e delimitação
 
@@ -256,7 +256,7 @@ A inspeção compara a avaliação automatizada com a verificação de uma subam
 - **Ampliação:** exibição com 675 px de largura, metade da largura usada na coleta, o que equivale a uma ampliação de 200%, observando a rolagem horizontal.
 - **Carrosséis:** observação por 9 s, para verificar a troca automática e a existência de controle de pausa.
 
-**Evidências.** As capturas de tela (página inicial, foco nas tabulações e largura reduzida) e o relatório de cada página ficam em `data/raw/inspecao/`, fora do git, como os demais dados brutos.
+**Evidências.** As capturas de tela (página inicial, foco nas tabulações e largura reduzida) e o relatório de cada página ficam em `data/raw/inspecao/`, fora do git, como os demais dados brutos, e estão no pacote `data-raw`.
 
 **Limites.**
 - Não se usa leitor de tela real: a estrutura é examinada como o navegador a expõe.
