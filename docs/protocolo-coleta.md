@@ -1,6 +1,6 @@
 # Protocolo de coleta
 
-Este documento registra como os dados da pesquisa foram coletados: as fontes, as decisões e suas justificativas, as regras de cálculo e as limitações. Ele acompanha o código deste repositório, que é parte da metodologia.
+Este documento registra como os dados da pesquisa foram coletados: as fontes, as decisões e suas justificativas, as regras de cálculo e as limitações. Ele acompanha o código deste repositório, que é parte da metodologia. O artigo resume esses procedimentos na seção Metodologia; os detalhes de execução e de implementação ficam aqui.
 
 ## 1. Objeto e delimitação
 
@@ -21,6 +21,8 @@ Três delimitações decorrem dessa escolha:
 | População | Censo 2022, SIDRA/IBGE, tabela 4709, variável 93 ("População residente"), período 2022, municípios do RS (`N6[N3[43]]`) | `data/fontes/ibge_populacao_2022_<data>.json`; 497 municípios, senão a resposta é guardada como `.invalido.json` |
 
 Os municípios são identificados sempre pelo código IBGE de 7 dígitos, o que permite cruzar os resultados com outros indicadores do IBGE.
+
+Na consulta de 28/10/2026, o Wikidata trouxe um site para cada um dos 497 municípios. Parte desses endereços estava desatualizada, e em 53 municípios o endereço estava num domínio `.com.br`, fora do domínio governamental; por isso a descoberta gera também candidatos em `rs.gov.br` (§3).
 
 ## 3. Descoberta dos portais
 
@@ -68,7 +70,7 @@ Os municípios são identificados sempre pelo código IBGE de 7 dígitos, o que 
 
 - **Versões fixas:** Lighthouse **13.5.0** (versão exata, com `package-lock.json`), axe-core **4.14.0** (pelo lock), Chrome for Testing **156.0.8078.73** (baixado para o projeto, em vez do Chrome do sistema, que se atualiza sozinho) e Python com dependências em versões exatas (`requirements.lock`).
 - **Prova de configuração:** cada execução registra as versões efetivas, o User-Agent e o SHA-256 dos arquivos de configuração. Isso permite provar que duas execuções usaram exatamente as mesmas regras.
-- **Ambiente desktop:** viewport 1350×940, escala 1, User-Agent desktop do próprio Lighthouse, sem throttling (a categoria de acessibilidade não o usa). Justificativa:
+- **Ambiente desktop:** Chrome sem interface gráfica (`--headless=new`), viewport 1350×940, escala 1, User-Agent desktop do próprio Lighthouse, sem throttling (a categoria de acessibilidade não o usa). Justificativa:
   1. no desktop, o menu e a navegação completos ficam visíveis; no celular eles costumam ficar recolhidos, e o axe não avalia conteúdo oculto, o que subestimaria problemas de navegação;
   2. uma viewport única e fixa favorece a reprodutibilidade;
   3. permite comparação metodológica com estudos anteriores.
@@ -122,6 +124,8 @@ Na partida seguinte, uma reconciliação classifica cada execução interrompida
 - **corrompida.**
 
 Nenhuma execução válida é repetida, e nenhum identificador se repete.
+
+**Registro do censo.** O censo foi coletado em 29/10/2026, das 2h25 às 15h01 (horário de Brasília), com três repetições por município. Foram cinco rodadas, três regulares e duas de reposição, e 1 532 execuções: 1 482 com sucesso, 30 divergentes e 20 com falha. O horário, a rodada, a tentativa e o desfecho de cada execução estão em `data/manifest.csv`.
 
 ## 6. Contagem do DOM e densidade
 
@@ -234,3 +238,27 @@ A identificação de fornecedores, quando houver, será feita por critérios aud
 | Python | 3.14.6 |
 
 Cada linha de `data/manifest.csv` registra as versões efetivas, o User-Agent, as flags, os hashes da configuração, dos arquivos e da cópia congelada dos portais, a semente da rodada e o estado TLS. As versões efetivas foram conferidas no manifesto depois do piloto e do censo: todas as execuções com sucesso ou divergência registram o Lighthouse 13.5.0, o axe-core 4.14.0 e o Chrome 156 (o User-Agent informa 156.0.0.0, porque o Chrome reduz a versão nele); nas execuções com falha, esses campos podem ficar vazios.
+
+## 13. Inspeção da subamostra
+
+A inspeção compara a avaliação automatizada com a verificação de uma subamostra de páginas. Ela foi feita em 29/10/2026, e o registro, com uma linha por página, está em `data/inspecao_manual.csv`.
+
+**Sorteio.** A subamostra tem 12 páginas (`analise.subamostra_manual`): 4 por tercil da nota, entre os municípios analisados. O sorteio usa a semente da análise e só é aceito se trouxer ao menos 2 portais da plataforma atende.net e 2 com tradutor de Libras; caso contrário, a semente é incrementada e o sorteio se repete, até 101 tentativas. A semente usada fica em `subamostra_manual.csv`, nas saídas da análise.
+
+**Acesso.** Cada página é aberta primeiro num navegador comum, sem ignorar erros de certificado, para registrar se o cidadão chega ao portal (`abre_no_navegador` e `observacao_acesso`).
+
+**Roteiro.** As páginas que abrem passam pelo mesmo roteiro, aplicado com o Chrome for Testing da coleta controlado por script:
+- **Teclado:** as 15 primeiras tabulações, observando o indicador de foco, a ordem e a existência de link de salto.
+- **Estrutura para leitor de tela:** título, idioma, títulos de seção, regiões e nomes acessíveis de links, botões e imagens, lidos do DOM e dos atributos ARIA.
+- **Contraste:** razão de contraste calculada nos elementos apontados pela ferramenta.
+- **Textos alternativos:** presença e qualidade (descritivo, genérico, repetido ou nome de arquivo).
+- **Regras apontadas:** um elemento de exemplo de cada regra WCAG violada na página, para confirmar ou não o problema.
+- **Ampliação:** exibição com 675 px de largura, metade da largura usada na coleta, o que equivale a uma ampliação de 200%, observando a rolagem horizontal.
+- **Carrosséis:** observação por 9 s, para verificar a troca automática e a existência de controle de pausa.
+
+**Evidências.** As capturas de tela (página inicial, foco nas tabulações e largura reduzida) e o relatório de cada página ficam em `data/raw/inspecao/`, fora do git, como os demais dados brutos.
+
+**Limites.**
+- Não se usa leitor de tela real: a estrutura é examinada como o navegador a expõe.
+- Quando o servidor recusa o navegador controlado por script, o bloqueio não é contornado, e a página é verificada manualmente, só quanto à navegação por teclado. A coluna `forma_de_inspecao` registra como cada página foi inspecionada.
+- A inspeção é uma verificação qualitativa, e não uma estimativa da taxa de falsos positivos ou de barreiras não detectadas no censo.
